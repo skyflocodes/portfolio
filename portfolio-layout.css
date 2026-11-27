@@ -755,3 +755,8 @@
     scroll-margin-top: 164px;
   }
 }
+
+.role-achievements p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
