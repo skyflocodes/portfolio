@@ -13,9 +13,12 @@ const MOTION_EASING = 'cubic-bezier(.28,.65,.35,1)';
 const HEADLINE_ERASE_DELAY = 9;
 const HEADLINE_TYPE_DELAY = 20;
 
+// One shared query object; matchMedia() allocates a new list on every call.
+export const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 function allowsMotion(element) {
   return !element.closest('[data-motion-paused="true"]')
-    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    && !reducedMotionQuery.matches;
 }
 
 function observeInteraction(region, onChange) {
@@ -25,8 +28,15 @@ function observeInteraction(region, onChange) {
   let hovered = hover.matches && region.matches(':hover');
   let tapped = false;
   let keyboardFocused = hasKeyboardFocus(document.activeElement);
+  let held = null;
 
-  const notify = () => onChange(Boolean(hovered || tapped || keyboardFocused));
+  // Only report real changes; scroll events fire many times per second.
+  function notify() {
+    const next = Boolean(hovered || tapped || keyboardFocused);
+    if (next === held) return;
+    held = next;
+    onChange(next);
+  }
 
   function handleHover(event) {
     if (event.pointerType !== 'mouse') return;
@@ -110,14 +120,13 @@ export function createPortfolioMotion(React, useInView, motionContext) {
   }
 
   function useReducedMotion(enabled) {
-    const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const [reduced, setReduced] = useState(() => reducedMotionQuery.matches);
     useEffect(() => {
       if (!enabled) return;
-      const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const update = () => setReduced(preference.matches);
-      preference.addEventListener('change', update);
+      const update = () => setReduced(reducedMotionQuery.matches);
+      reducedMotionQuery.addEventListener('change', update);
       update();
-      return () => preference.removeEventListener('change', update);
+      return () => reducedMotionQuery.removeEventListener('change', update);
     }, [enabled]);
     return reduced;
   }

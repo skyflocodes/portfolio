@@ -2,6 +2,7 @@ const EDGE_SLIDES = 3;
 const SLIDE_DURATION = 320;
 const DRAG_THRESHOLD = 8;
 const SWIPE_THRESHOLD = 36;
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function wrapIndex(index, count) {
   return ((index % count) + count) % count;
@@ -60,7 +61,7 @@ export function createFeatureCarousel(React, useInView) {
     useEffect(() => {
       if (!atEdgeCopy) return;
       const globallyPaused = windowRef.current?.closest('[data-motion-paused="true"]');
-      const shouldAnimate = !globallyPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldAnimate = !globallyPaused && !reducedMotionQuery.matches;
       // Settle even if a transition is interrupted before its end event.
       const timeout = window.setTimeout(() => {
         setPlacement({ active, index: center, instant: true });
