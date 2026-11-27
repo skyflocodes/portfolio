@@ -35,6 +35,7 @@ export function createFeatureCarousel(React, useInView) {
     showStepLabels = false
   }) {
     const id = useId();
+    const navigationRef = useRef(null);
     const gesture = useRef(null);
     const suppressClick = useRef(false);
     const { ref, inView } = useInView({ enabled: !rotation });
@@ -67,8 +68,8 @@ export function createFeatureCarousel(React, useInView) {
       return () => window.clearTimeout(timeout);
     }, [active, atEdgeCopy, center, windowRef]);
 
-    function settleTrack(event) {
-      if (atEdgeCopy && event.target === event.currentTarget && event.propertyName === 'transform') {
+    function settlePlacement(event) {
+      if (atEdgeCopy && event.target.dataset.position === 'current' && event.propertyName === 'transform') {
         setPlacement({ active, index: center, instant: true });
       }
     }
@@ -104,7 +105,7 @@ export function createFeatureCarousel(React, useInView) {
         setPlacement(current => ({ ...current, instant: false }));
       }
       event.preventDefault();
-      const limit = event.currentTarget.clientWidth * 0.75;
+      const limit = event.currentTarget.clientWidth * 0.17;
       setDragOffset(Math.max(-limit, Math.min(offset, limit)));
     }
 
@@ -143,8 +144,17 @@ export function createFeatureCarousel(React, useInView) {
       event.currentTarget.querySelectorAll('.feature-carousel-step')[destination].focus();
     }
 
+    function selectPreview(event, itemIndex) {
+      onSelect(itemIndex);
+      if (event.detail === 0) {
+        const buttons = navigationRef.current?.querySelectorAll('.feature-carousel-step');
+        buttons?.[itemIndex]?.focus({ preventScroll: true });
+      }
+    }
+
     const navigation = element('div', {
       className: 'feature-carousel-nav',
+      ref: navigationRef,
       role: 'group',
       'aria-label': `Browse ${label}`,
       onKeyDown: handleControlKey
@@ -167,7 +177,7 @@ export function createFeatureCarousel(React, useInView) {
         onClick: () => onSelect(index)
       },
       showStepLabels && element('span', null, getLabel(item)),
-      element('span', { className: 'rotation-progress', 'aria-hidden': 'true' })
+      (!showStepLabels || rotation) && element('span', { className: 'rotation-progress', 'aria-hidden': 'true' })
     ))),
     element('button', {
       type: 'button',
@@ -183,18 +193,36 @@ export function createFeatureCarousel(React, useInView) {
       const item = items[itemIndex];
       const copy = original !== itemIndex;
       const inactive = copy || itemIndex !== active;
+      const distance = index - placement.index;
+      const position = ({ '-1': 'previous', 0: 'current', 1: 'next' })[distance];
+      const isNeighbor = count > 1 && Math.abs(distance) === 1;
+      const slideId = `${id}-${item.id}`;
 
       return element('div', {
         key: copy ? `copy-${original}` : item.id,
+        className: 'feature-carousel-slot',
+        'data-position': position,
+        style: { '--feature-distance': distance }
+      },
+      element('div', {
         className: 'feature-carousel-slide',
-        id: copy ? undefined : `${id}-${item.id}`,
+        id: copy ? undefined : slideId,
         role: 'group',
         'aria-roledescription': 'slide',
         'aria-label': `${getLabel(item)}, ${itemIndex + 1} of ${count}`,
         'aria-hidden': inactive || undefined,
         inert: inactive,
-        'data-current': index === placement.index || undefined
-      }, children(item, itemIndex, copy));
+        'data-current': position === 'current' || undefined
+      }, children(item, itemIndex, copy)),
+      isNeighbor && element('button', {
+        type: 'button',
+        className: 'feature-carousel-preview',
+        'aria-label': `Show ${position} card: ${getLabel(item)}`,
+        'aria-controls': slideId,
+        onClick: event => selectPreview(event, itemIndex)
+      }, element('span', { className: 'feature-carousel-preview-content', 'aria-hidden': 'true' },
+        element('span', { className: 'feature-carousel-preview-arrow' }, position === 'previous' ? '‹' : '›'),
+        element('span', { className: 'feature-carousel-preview-label' }, getLabel(item)))));
     });
 
     return element('div', {
@@ -210,7 +238,6 @@ export function createFeatureCarousel(React, useInView) {
       'data-instant': placement.instant || undefined,
       'data-dragging': dragOffset !== null || undefined,
       style: {
-        '--feature-index': placement.index,
         '--feature-drag': `${dragOffset ?? 0}px`,
         '--feature-transition-duration': `${SLIDE_DURATION}ms`,
         '--rotation-duration': rotation && `${rotation.duration}ms`
@@ -228,7 +255,7 @@ export function createFeatureCarousel(React, useInView) {
       onLostPointerCapture: handleLostCapture
     }, element('div', {
       className: 'feature-carousel-track',
-      onTransitionEnd: settleTrack
+      onTransitionEnd: settlePlacement
     }, slides)),
     !showStepLabels && navigation);
   };
