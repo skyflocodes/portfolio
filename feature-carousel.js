@@ -1,4 +1,4 @@
-const EDGE_SLIDES = 3;
+const EDGE_SLIDES = 2;
 const SLIDE_DURATION = 320;
 const DRAG_THRESHOLD = 8;
 const SWIPE_THRESHOLD = 36;
@@ -21,7 +21,7 @@ function getPlacement(previous, active, count) {
   return { active, index, instant: false };
 }
 
-export function createFeatureCarousel(React, useInView) {
+export function createFeatureCarousel(React) {
   const { createElement: element, useEffect, useId, useRef, useState } = React;
 
   return function FeatureCarousel({
@@ -30,17 +30,15 @@ export function createFeatureCarousel(React, useInView) {
     onSelect,
     label,
     getLabel,
+    getTab,
     className = '',
-    children,
-    rotation,
-    showStepLabels = false
+    children
   }) {
     const id = useId();
     const navigationRef = useRef(null);
     const gesture = useRef(null);
     const suppressClick = useRef(false);
-    const { ref, inView } = useInView({ enabled: !rotation });
-    const [dragOffset, setDragOffset] = useState(null);
+    const windowRef = useRef(null);
     const [placement, setPlacement] = useState(() => ({
       active,
       index: active + EDGE_SLIDES,
@@ -50,9 +48,7 @@ export function createFeatureCarousel(React, useInView) {
     const center = active + EDGE_SLIDES;
     const previous = wrapIndex(active - 1, count);
     const next = wrapIndex(active + 1, count);
-    const visible = rotation?.inView ?? inView;
     const atEdgeCopy = placement.index !== center;
-    const windowRef = rotation?.panelRef ?? ref;
 
     if (placement.active !== active) {
       setPlacement(getPlacement(placement, active, count));
@@ -60,8 +56,7 @@ export function createFeatureCarousel(React, useInView) {
 
     useEffect(() => {
       if (!atEdgeCopy) return;
-      const globallyPaused = windowRef.current?.closest('[data-motion-paused="true"]');
-      const shouldAnimate = !globallyPaused && !reducedMotionQuery.matches;
+      const shouldAnimate = !reducedMotionQuery.matches;
       // Settle even if a transition is interrupted before its end event.
       const timeout = window.setTimeout(() => {
         setPlacement({ active, index: center, instant: true });
@@ -82,6 +77,7 @@ export function createFeatureCarousel(React, useInView) {
 
       gesture.current = {
         pointerId: event.pointerId,
+        limit: event.currentTarget.clientWidth * 0.17,
         startX: event.clientX,
         startY: event.clientY,
         dragging: false
@@ -103,18 +99,21 @@ export function createFeatureCarousel(React, useInView) {
 
         start.dragging = true;
         event.currentTarget.setPointerCapture(event.pointerId);
+        event.currentTarget.parentElement.setAttribute('data-dragging', '');
         setPlacement(current => ({ ...current, instant: false }));
       }
       event.preventDefault();
-      const limit = event.currentTarget.clientWidth * 0.17;
-      setDragOffset(Math.max(-limit, Math.min(offset, limit)));
+      // Only move the track during a drag. No per-pixel layout reads or React renders.
+      const distance = Math.max(-start.limit, Math.min(offset, start.limit));
+      event.currentTarget.style.setProperty('--feature-drag', distance + 'px');
     }
 
     function endDrag(event) {
       const start = gesture.current;
       if (start?.pointerId !== event.pointerId) return;
       gesture.current = null;
-      setDragOffset(null);
+      event.currentTarget.parentElement.removeAttribute('data-dragging');
+      event.currentTarget.style.removeProperty('--feature-drag');
       if (!start.dragging || event.type !== 'pointerup') return;
 
       suppressClick.current = true;
@@ -153,39 +152,29 @@ export function createFeatureCarousel(React, useInView) {
       }
     }
 
+    // One card per slide. The line in graphics.css joins the active card to the slide.
     const navigation = element('div', {
       className: 'feature-carousel-nav',
       ref: navigationRef,
       role: 'group',
       'aria-label': `Browse ${label}`,
+      style: { '--active': active, '--count': count },
       onKeyDown: handleControlKey
-    },
-    element('button', {
-      type: 'button',
-      className: 'feature-carousel-direction',
-      onClick: () => onSelect(previous),
-      'aria-label': `Previous: ${getLabel(items[previous])}`
-    }, 'Previous'),
-    element('div', { className: 'feature-carousel-index' }, items.map((item, index) =>
-      element('button', {
+    }, items.map((item, index) => {
+      const { icon, title, proof } = getTab(item);
+      return element('button', {
         type: 'button',
         key: item.id,
         className: 'feature-carousel-step',
-        'aria-label': getLabel(item),
-        title: showStepLabels ? undefined : getLabel(item),
+        'aria-label': `${getLabel(item)}: ${title}, ${proof}`,
         'aria-controls': `${id}-${item.id}`,
         'aria-pressed': active === index,
         onClick: () => onSelect(index)
       },
-      showStepLabels && element('span', null, getLabel(item)),
-      (!showStepLabels || rotation) && element('span', { className: 'rotation-progress', 'aria-hidden': 'true' })
-    ))),
-    element('button', {
-      type: 'button',
-      className: 'feature-carousel-direction',
-      onClick: () => onSelect(next),
-      'aria-label': `Next: ${getLabel(items[next])}`
-    }, 'Next'));
+      element('svg', { className: 'icon' }, element('use', { href: './icons.svg#' + icon })),
+      element('strong', null, title),
+      element('span', null, proof));
+    }));
 
     // Keep both neighboring cards visible while a wrap animates through an edge copy.
     const slides = Array.from({ length: count + 2 * EDGE_SLIDES }, (_, index) => {
@@ -214,7 +203,7 @@ export function createFeatureCarousel(React, useInView) {
         'aria-hidden': inactive || undefined,
         inert: inactive,
         'data-current': position === 'current' || undefined
-      }, children(item, itemIndex, copy)),
+      }, (!copy || Math.abs(distance) <= 1) && children(item, itemIndex, copy)),
       isNeighbor && element('button', {
         type: 'button',
         className: 'feature-carousel-preview',
@@ -222,29 +211,23 @@ export function createFeatureCarousel(React, useInView) {
         'aria-controls': slideId,
         onClick: event => selectPreview(event, itemIndex)
       }, element('span', { className: 'feature-carousel-preview-content', 'aria-hidden': 'true' },
-        element('span', { className: 'feature-carousel-preview-arrow' }, position === 'previous' ? '‹' : '›'),
+        element('svg', { className: 'icon feature-carousel-preview-icon' }, element('use', { href: './icons.svg#' + getTab(item).icon })),
+        element('span', { className: 'feature-carousel-preview-arrow' },
+          element('svg', { className: 'icon' }, element('use', { href: './icons.svg#' + position }))),
         element('span', { className: 'feature-carousel-preview-label' }, getLabel(item)))));
     });
 
     return element('div', {
       className: `feature-carousel ${className}`.trim(),
-      ref: rotation?.regionRef,
       role: 'region',
       'aria-roledescription': 'carousel',
       'aria-label': label,
-      'data-in-view': visible,
-      'data-counting-down': rotation?.countingDown,
-      'data-motion-held': rotation?.held,
-      'data-step-labels': showStepLabels || undefined,
       'data-instant': placement.instant || undefined,
-      'data-dragging': dragOffset !== null || undefined,
       style: {
-        '--feature-drag': `${dragOffset ?? 0}px`,
-        '--feature-transition-duration': `${SLIDE_DURATION}ms`,
-        '--rotation-duration': rotation && `${rotation.duration}ms`
+        '--feature-transition-duration': `${SLIDE_DURATION}ms`
       }
     },
-    showStepLabels && navigation,
+    navigation,
     element('div', {
       className: 'feature-carousel-window',
       ref: windowRef,
@@ -257,7 +240,6 @@ export function createFeatureCarousel(React, useInView) {
     }, element('div', {
       className: 'feature-carousel-track',
       onTransitionEnd: settlePlacement
-    }, slides)),
-    !showStepLabels && navigation);
+    }, slides)));
   };
 }

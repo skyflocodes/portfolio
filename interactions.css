@@ -1,0 +1,69 @@
+/* Small hover and press effects. They only move, scale and recolour, so they stay
+   cheap, and they are off for touch screens and for anyone who prefers less motion.
+   translate, scale and rotate are separate from transform, so they never fight the
+   looping graphics. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root { --spring: .35s cubic-bezier(.3, 1.5, .5, 1); --ease: .25s ease; }
+  a, button { transition: color var(--ease), background-color var(--ease), border-color var(--ease); }
+
+  /* Header */
+  .site-name span, .site-name .icon { transition: scale var(--spring), translate var(--spring), background-color var(--ease), border-color var(--ease); }
+  .site-name:hover span { border-color: #c1d0ff; }
+  .site-name:hover .icon { translate: 0 -2px; scale: 1.12; }
+  .site-header nav a { transition: color var(--ease); }
+  .site-header nav a:not([aria-current])::after { position: absolute; inset: auto 0 0; height: 2px; content: ""; background: var(--sky); scale: 0 1; transform-origin: left; transition: scale var(--ease); }
+  .site-header nav a:hover::after { scale: 1; }
+
+  /* Buttons and links */
+  .action, .connect-link, .case-card-trigger { transition: translate var(--ease), scale var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
+  :is(.action, .connect-link, .case-card-trigger):hover { translate: 0 -2px; box-shadow: 0 8px 20px #03071880; }
+  .profile-options .button { transition: translate var(--ease), scale var(--ease); }
+  .profile-options .button:hover { translate: 0 -2px; }
+  :is(.action, .connect-link, .case-card-trigger, .feature-carousel-step, .interest-options .button, .profile-options .button):active { scale: .97; }
+  :is(.action, .connect-link, .more, .site-end a, .examples a, .directory a, .match, .result h3, .strength li) .icon { transition: translate var(--spring), scale var(--spring), rotate var(--spring); }
+  :is(.more, .examples a, .directory a, .match, .result, .strength button):hover .icon { translate: 5px 0; }
+  .site-end a[href="#home"]:hover .icon { translate: 0 -4px; }
+  .site-end a[href="./"]:hover .icon { translate: -4px 0; }
+  .action[href="#work"]:hover .icon { translate: 0 3px; }
+  .connect-link:hover .icon { translate: 3px -3px; }
+  .action:is([download], [href*="linkedin"]):hover .icon { scale: 1.14; }
+
+  /* Photos */
+  .cutout { transform-origin: 50% 100%; transition: scale .5s ease; }
+  .cutout:hover { scale: 1.025; }
+  .about-story:hover .cutout { scale: 1.025; }
+  .connect img { transition: scale .5s ease, rotate .5s ease; }
+  .connect:hover img { scale: 1.05; rotate: -1.5deg; }
+  :is(.campus-photo img, .interest-photos img) { transition: scale .8s ease; }
+  :is(.campus-photo:hover img, .interest-photos figure:hover img) { scale: 1.035; }
+  .interest-photos figure { overflow: hidden; }
+
+  /* Cards */
+  .result, .strength { transition: background-color var(--ease), border-color var(--ease); }
+  .feature-carousel-step { transition: translate var(--ease), scale var(--ease), border-color var(--ease), box-shadow var(--ease); }
+  :is(.result, .strength):hover { border-color: var(--ink); }
+  .shelf.shelf > :hover { background-color: color-mix(in srgb, var(--ink) 11%, transparent); }
+  /* Keeps the pointer on a card that has just lifted off it. */
+  .feature-carousel-step::before { position: absolute; inset: 100% 0 -6px; content: ""; }
+  .feature-carousel-step:not([aria-pressed="true"]):hover { translate: 0 -4px; }
+  .result-art { transition: scale var(--spring), rotate var(--spring); }
+  .result:hover .result-art { scale: 1.14; rotate: -7deg; }
+  .feature-carousel-step .icon, .interest-options .glyph, .feature-carousel-preview .icon { transition: scale var(--spring), rotate var(--spring), translate var(--spring); }
+  .feature-carousel-step:hover .icon, .interest-options .button:hover .glyph { scale: 1.16; rotate: -6deg; }
+  .feature-carousel-preview:hover .feature-carousel-preview-icon { scale: 1.12; }
+  [data-position="previous"] .feature-carousel-preview:hover .feature-carousel-preview-arrow .icon { translate: -3px 0; }
+  [data-position="next"] .feature-carousel-preview:hover .feature-carousel-preview-arrow .icon { translate: 3px 0; }
+
+  /* Steps, rows and lists */
+  .step-art { transition: scale var(--spring); }
+  .steps li:hover .step-art { scale: 1.07; }
+  .expertise dt, .results strong, .results h4, .skill-rows h3 { transition: translate var(--ease), color var(--ease); }
+  .expertise dl > div:hover dt, .results li:hover strong, .skill-rows summary:hover h3 { translate: 6px 0; }
+  .expertise dl > div:hover dt { color: white; }
+  .disclosure summary::after { transition: rotate var(--spring), scale var(--spring), transform var(--ease), background-color var(--ease); }
+  .disclosure:not([open]) > summary:hover::after { rotate: 90deg; scale: 1.1; }
+  .proof strong { transition: translate var(--ease); }
+  .proof a:hover strong { translate: 0 -3px; }
+  #filters button { transition: translate var(--ease), background-color var(--ease), border-color var(--ease); }
+  #filters button:hover { translate: 0 -2px; }
+}

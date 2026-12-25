@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { findMatches, sectionFor } from '../search-index.js';
+import { projects } from '../case-studies.js';
+import { profiles, roles, creativeWork, leadership } from '../portfolio-content.js';
+
+const links = query => findMatches(query).map(result => result.href);
+
+test('UI/UX finds the same skills, projects and roles across spelling variants', () => {
+  const results = findMatches('UI/UX');
+  assert.equal(results[0].href, './work.html?case=billing-portal');
+  assert.match(results[0].snippet, /113,000 active accounts/);
+  assert.match(results[0].snippet, /30–50% fewer clicks/);
+  assert.equal(results[1].href, './work.html?case=mobile');
+  for (const group of ['Skills', 'Work', 'Experience', 'Creative work']) {
+    assert.ok(results.some(hit => hit.group === group), group);
+  }
+  const all = links('UI/UX');
+  assert.equal(new Set(all).size, all.length);
+  for (const term of ['UI', 'ux/ui', 'user interface', 'user experience', 'uiux', 'UX design']) {
+    assert.deepEqual(links(term), all);
+  }
+  assert.deepEqual(links('ui/ux skills'), results.filter(r => r.group === 'Skills').map(r => r.href));
+  assert.equal(links('UI skills')[0], './experience.html#skill-panel-design');
+  assert.equal(links('mobile UI')[0], './work.html?case=mobile');
+});
+
+test('photography leads with the SHSM awards and links to each destination once', () => {
+  const results = findMatches('photography');
+  assert.equal(results[0].href, './about.html?item=shsm#education');
+  assert.match(results[0].title, /SHSM/);
+  assert.match(results[0].snippet, /Two awards/);
+  assert.equal(results[1].href, './about.html?item=photography#creative');
+  assert.deepEqual(links('photos'), links('photography'));
+  assert.deepEqual(links('photography work'), links('photography'));
+});
+
+test('page defaults and topic searches lead with the same accomplishments', () => {
+  assert.deepEqual(projects.slice(0, 3).map(p => p.id), ['billing-portal', 'mobile', 'legal']);
+  assert.equal(profiles[0].evidence[0].projectId, projects[0].id);
+  assert.equal(creativeWork[0].projectId, projects[0].id);
+  assert.ok(creativeWork.findIndex(item => item.id === 'photo-credential') < creativeWork.findIndex(item => item.id === 'photography'));
+  assert.equal(roles[0].id, 'london-hydro');
+  assert.equal(leadership[0].id, 'delivery-leadership');
+  for (const [term, id] of [['analytics', 'billing-portal'], ['React', 'monitoring'], ['web development', 'legal']]) {
+    assert.equal(links(term)[0], './work.html?case=' + id);
+  }
+});
+
+test('internships include both co-ops and distinguish related summer positions', () => {
+  const results = findMatches('intern');
+  assert.deepEqual(results.map(r => r.group), ['Co-ops', 'Co-ops', 'Summer roles', 'Summer roles']);
+  assert.equal(results[0].href, './experience.html#career');
+  assert.equal(results[1].href, './about.html?item=bear-creek#creative');
+  for (const term of ['co-op', 'coop', 'internships', 'intern roles']) {
+    assert.deepEqual(links(term), links('intern'));
+  }
+  assert.equal(findMatches('internal tools')[0].title, 'Build it and support it');
+});
+
+test('only whole section names go directly to a section', () => {
+  assert.equal(sectionFor(' EDUCATION ').href, './about.html#education');
+  assert.equal(sectionFor('Skills & Tools').href, './experience.html#skills');
+  assert.equal(sectionFor('résumé').href, './sky-florence-resume-BXrjxTmg.pdf');
+  assert.equal(sectionFor('Western education'), undefined);
+  assert.deepEqual(links('Western education'), ['./about.html?item=western#education']);
+});
+
+test('specific keywords lead to the right example, case study and skill', () => {
+  assert.ok(links('SQL').includes('./work.html?focus=development&example=3#profile'));
+  assert.ok(links('Google Analytics').includes('./work.html?case=billing-portal'));
+  assert.ok(links('Google Analytics').includes('./experience.html#skill-panel-analytics'));
+  assert.equal(links('Green Button')[0], './experience.html#roles-panel-london-hydro');
+  assert.deepEqual(links('missingxyz'), []);
+  assert.deepEqual(links('   '), []);
+});
