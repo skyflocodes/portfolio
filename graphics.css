@@ -155,7 +155,6 @@
 .strength li span { grid-column: 1; color: #d4daed; font-size: .97rem; line-height: 1.45; }
 .strength li .icon { grid-area: 1 / 2 / 3; align-self: center; color: var(--ink); }
 .strength li button:hover span { color: white; }
-.strength [data-found] { box-shadow: -14px 0 0 -10px var(--ink); }
 
 /* The three scenes: search the dots, lay out a screen, write the code. */
 .art.find .scene { position: relative; width: 252px; }

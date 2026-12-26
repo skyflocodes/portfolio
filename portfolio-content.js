@@ -1,38 +1,38 @@
 export const profiles = [
   {
     "id": "analyst",
-    "label": "Analysis & product",
-    "title": "Find the real problem",
+    "label": "Analysis & Product",
+    "title": "Find the Real Problem",
     "scene": "find",
-    "description": "I dig into usage data, talk to customers and staff, and turn what I learn into clear requirements.",
+    "description": "I look past the symptom to the root cause, using data and conversations with customers and staff, then write clear requirements.",
     "evidence": [
-      { "value": "30–50%", "text": "fewer clicks on high-traffic billing workflows", "projectId": "billing-portal" },
-      { "value": "10 utilities", "text": "reached by the partner program I helped deliver", "projectId": "forms" },
-      { "value": "6 initiatives", "text": "as the primary UX designer and business analyst" }
+      { "value": "30-50%", "text": "fewer clicks on the billing portal’s high-traffic workflows", "projectId": "billing-portal" },
+      { "value": "Modernized", "text": "a client utility’s forms, from PDF to portal", "projectId": "forms" },
+      { "value": "2 for 2", "text": "utilities signed on after my platform pitch", "projectId": "platform-pitch" }
     ]
   },
   {
     "id": "design",
-    "label": "UX & creative",
-    "title": "Design the fix",
+    "label": "UX & Creative",
+    "title": "Design the Fix",
     "scene": "sketch",
     "description": "I map user flows and build Figma prototypes early, so people can react before anything gets built.",
     "evidence": [
-      { "value": "30,000", "text": "app users, approximately, on the app I redesigned", "projectId": "mobile" },
-      { "value": "3 into 1", "text": "customer service portals combined in one design" },
-      { "value": "3 websites", "text": "co-designed, built and launched for local clients" }
+      { "value": "~30,000", "text": "people use the mobile app I redesigned", "projectId": "mobile" },
+      { "value": "3 into 1", "text": "customer service systems brought into one portal", "projectId": "service-portal" },
+      { "value": "Concept to Launch", "text": "websites co-designed and built for local clients", "projectId": "client-websites" }
     ]
   },
   {
     "id": "development",
-    "label": "Development & data",
-    "title": "Build it and support it",
+    "label": "Development & Data",
+    "title": "Build It and Support It",
     "scene": "build",
     "description": "I build internal tools that save staff time, and use SQL to track down production issues.",
     "evidence": [
       { "value": "4.75 hrs", "text": "saved per person, every week, for a legal team", "projectId": "legal" },
-      { "value": "~2 weeks", "text": "to build a React dashboard for an 18-person team", "projectId": "monitoring" },
-      { "value": "SQL", "text": "traced a missing billing estimator and helped ship the fix" }
+      { "value": "~2 Weeks", "text": "to design and build a React monitoring dashboard", "projectId": "monitoring" },
+      { "value": "SQL", "text": "used to trace a missing billing estimator to a portal update", "projectId": "billing-estimator" }
     ]
   }
 ];
@@ -43,17 +43,17 @@ export const roles = [
     "company": "London Hydro",
     "role": "Business Systems Analyst II",
     "dates": "May 2024–Present",
-    "summary": "As the primary UX designer and business analyst on six customer-facing initiatives, I ran discovery workshops, mapped workflows and helped teams release changes.",
+    "summary": "I’m the primary UX designer and business analyst on customer-facing projects for London Hydro and its utility clients, from the first workshop through release.",
     "progression": [
       {
         "title": "Co-op",
         "dates": "May–Aug 2024",
-        "icon": "graduation"
+        "icon": "student"
       },
       {
         "title": "Analyst I",
         "dates": "Sep 2024–Dec 2025",
-        "icon": "checklist"
+        "icon": "id-badge"
       },
       {
         "title": "Analyst II",
@@ -65,52 +65,64 @@ export const roles = [
     ],
     "results": [
       {
-        "value": "30–50%",
+        "value": "30-50%",
         "label": "fewer clicks on busy tasks",
-        "title": "Billing and payment portal",
-        "detail": "I used Google Analytics and Firebase to find friction across roughly 46 workflows on a portal with about 113,000 active accounts. After the redesign, clicks fell 11% overall and 30–50% on high-traffic workflows."
+        "title": "Billing and Payment Portal",
+        "projectId": "billing-portal",
+        "detail": "I led the UX redesign of a portal with about 113,000 active accounts. I used Google Analytics and Firebase to find where customers got stuck across roughly 46 workflows, then designed simpler ones."
       },
       {
-        "value": "30,000",
-        "label": "app users, approximately",
-        "title": "Mobile app redesign",
-        "detail": "I redesigned the interface, then created the App Store images, digital banners and posters and worked with Corporate Communications, developers and vendors on the release."
+        "value": "~30,000",
+        "label": "mobile app users",
+        "title": "Mobile App Redesign",
+        "projectId": "mobile",
+        "detail": "I led the interface redesign and created all the App Store images, digital banners and posters for launch. Usage went up, and the app picked up new five-star reviews."
       },
       {
-        "value": "10 utilities",
-        "label": "reached by the program",
-        "title": "Partner projects",
-        "detail": ["I worked with a Nova Scotia utility’s UI designers to refresh its ", {"href": "https://greenbuttonalliance.org/about", "text": "Green Button"}, " energy-data portal, built a mini portal for a municipality in Ontario and updated partner app interfaces. I also coordinated client testing, vendor fixes and rollout of online forms for an Ontario utility."]
+        "value": "10 Utilities",
+        "label": "in a shared-services program",
+        "title": "Client Utility Projects",
+        "detail": ["I ran day-to-day delivery on projects for client utilities in Ontario and the Maritimes, from requirements to release. My work included a Nova Scotia utility’s ", {"href": "https://greenbuttonalliance.org/about", "text": "Green Button"}, " energy-data portal, a mini portal for an Ontario municipality and an ", {"projectId": "forms", "text": "online forms portal"}, " that replaced PDFs."]
       },
       {
-        "value": "6 initiatives",
-        "label": "all customer-facing",
-        "title": "Primary UX designer and business analyst",
-        "detail": "I led workshops and turned input from operations, Corporate Communications and leadership into requirements, process maps, prototypes and acceptance criteria."
+        "value": "2 for 2",
+        "label": "utilities signed on after my pitch",
+        "title": "Platform Pitches and Demos",
+        "projectId": "platform-pitch",
+        "detail": "I pitched and demoed London Hydro’s customer portal platform to utility leaders and staff, walking them through features, options and rollout. Both utilities signed on."
       },
       {
-        "value": "~2 weeks",
-        "label": "to design and build",
-        "title": "Service monitoring dashboard",
-        "detail": "I built a React dashboard so an 18-person team could see service status and production issues in one view."
+        "value": "300+",
+        "label": "field staff use the app",
+        "title": "Field Work App Upgrades",
+        "projectId": "field-app",
+        "detail": "I gathered requirements from line crews, then designed and tested upgrades to the app they use for work orders. Crews can now warn each other about a site before a visit, from aggressive animals to hard-to-find meters."
       },
       {
         "value": "3 into 1",
-        "label": "systems in one design",
-        "title": "Customer service portal",
-        "detail": "I designed a portal that brings customer service workflows from three systems into one place. I also helped set up move-in rules that reuse customer information and drop redundant questions and outdated ID requirements."
+        "label": "three systems, one portal",
+        "title": "Customer Service Portal",
+        "projectId": "service-portal",
+        "detail": "I designed the portal that brings workflows from three separate systems together, so customer service staff work from a single, consistent interface. It has now launched."
       },
       {
-        "value": "35 accounts",
-        "label": "validated end to end",
-        "title": "Testing and production support",
-        "detail": "I wrote test scripts and supported releases through QA, alpha and beta. I also used SQL to trace a missing billing estimator to a portal update, then helped validate and roll out the fix."
+        "value": "~2 Weeks",
+        "label": "from idea to working tool",
+        "title": "Service Monitoring Dashboard",
+        "projectId": "monitoring",
+        "detail": "I designed the interface and built the React front end for a live dashboard of our systems and our client utilities’ systems. It checks database connections and uses Selenium to spot failed logins and graphs that don’t load. It went up on TV screens in our office."
       },
       {
-        "value": "5 analysts",
+        "value": "End to End",
+        "label": "testing and production support",
+        "title": "Quality and Releases",
+        "detail": ["I planned release testing across contractors, analysts and client staff, wrote test scripts and automated checks with Selenium and Playwright. I also used SQL to ", {"projectId": "billing-estimator", "text": "trace a missing billing estimator"}, " to a portal update, then helped validate and roll out the fix."]
+      },
+      {
+        "value": "5 Analysts",
         "label": "mentored on the team",
-        "title": "Product delivery and prioritization",
-        "detail": "I directed and reviewed work from junior analysts, presented options to leadership and clients, and helped prioritize Jira and Azure DevOps backlogs by business value, contractor effort and scope."
+        "title": "Mentoring and Prioritization",
+        "detail": "I mentored junior analysts, assigning and reviewing their work. I also presented options to leadership and clients, and helped prioritize Jira and Azure DevOps backlogs by business value, contractor effort and scope."
       }
     ]
   },
@@ -124,25 +136,26 @@ export const roles = [
       {
         "value": "4.75 hrs",
         "label": "saved per person, every week",
-        "title": "Legal workflow automation",
-        "detail": "I investigated a ticket about a slow workflow and found the software uploaded to the cloud after every action. I built an app that uploads once at the end, cutting roughly an hour a day to 15 minutes a week for each person on a team of 5–10. When I left, they gave me a handwritten thank-you certificate for the time it saved them."
+        "title": "Legal Workflow Automation",
+        "projectId": "legal",
+        "detail": "I was asked to fix a laggy upload. Instead of patching it, I looked for the root cause and found the software uploaded to the cloud after every action. I built an app that uploads once at the end, cutting roughly an hour a day to 15 minutes a week for everyone on the Legal team. When I left, they gave me a handwritten thank-you certificate for the time it saved them."
       },
       {
-        "value": "3 apps",
-        "label": "for Legal, HR and long-term care",
-        "title": "Tools built from scratch",
+        "value": "3 Apps",
+        "label": "built in five months",
+        "title": "Tools Built from Scratch",
         "detail": "Beyond the Legal app, I built a booking app so families could schedule long-term care visits during COVID, and an internal tool that matched remote employees and set up meetings around their shared availability."
       },
       {
         "value": "Excel to SQL",
         "label": "for prescription records",
-        "title": "Long-term care data migration",
-        "detail": "I contributed to moving residents’ prescription records from Excel workbooks stored in SharePoint into a SQL database."
+        "title": "Long-Term Care Data Migration",
+        "detail": "I contributed to moving residents’ prescription records from Excel workbooks stored in SharePoint into a SQL database, and cleaned up the data along the way."
       },
       {
         "value": "SharePoint",
         "label": "for townships and the County",
-        "title": "Web and technical support",
+        "title": "Web and Technical Support",
         "detail": "I maintained sites for townships and County-owned companies on a web team working in Scrum, and resolved access and technical tickets."
       }
     ]
@@ -154,22 +167,23 @@ export const roles = [
     "dates": "During Studies at Western University",
     "summary": "I took London-area clients in real estate, community and faith-based settings from a first conversation to a live website, then showed them how to run it themselves.",
     "steps": [
-      { "title": "Scope the job", "note": "Met each client and wrote the brief", "icon": "people", "badge": "bubble" },
-      { "title": "Design and build", "note": "Shared drafts and worked in their feedback", "icon": "ux", "badge": "code" },
-      { "title": "Launch and hand over", "note": "Fixed issues and taught them to make updates", "icon": "rocket", "badge": "check" }
+      { "title": "Scope the Job", "note": "Met each client and wrote the brief", "icon": "handshake", "badge": "pencil" },
+      { "title": "Design and Build", "note": "Shared drafts and worked in their feedback", "icon": "ux", "badge": "code" },
+      { "title": "Launch and Hand Over", "note": "Fixed issues and taught them to make updates", "icon": "rocket", "badge": "key" }
     ],
     "results": [
       {
-        "value": "3 websites",
-        "label": "designed, built and launched",
-        "title": "Client work in London",
-        "detail": "I co-designed and developed responsive sites for clients in real estate, community and faith-based settings."
+        "value": "Concept to Launch",
+        "label": "for London-area clients",
+        "title": "Client Websites",
+        "projectId": "client-websites",
+        "detail": "I met with clients, wrote their requirements, then co-designed, built and launched responsive sites using Squarespace and custom code."
       },
       {
-        "value": "2-person team",
-        "label": "from design to code",
-        "title": "Shared design and development",
-        "detail": "My partner and I shared the design and full-stack development, splitting the pages roughly evenly."
+        "value": "Full Stack",
+        "label": "design and development",
+        "title": "Built to Hand Over",
+        "detail": "I worked with a partner on both the design and the code. We built each site so the client could run it, then I showed them how."
       }
     ]
   },
@@ -180,22 +194,22 @@ export const roles = [
     "dates": "May–Sep 2022 and 2023",
     "summary": "I worked on the line building Civic doors. It gave me an in-depth look at manufacturing and industrial processes, and a real respect for high-quality craftsmanship.",
     "steps": [
-      { "title": "Worked on the line", "note": "Learned how each station really runs", "icon": "conveyor", "badge": "gears" },
-      { "title": "Spotted the small things", "note": "Moving where a part is delivered can noticeably speed up a station", "icon": "eye", "badge": "bulb" },
-      { "title": "Made the fix", "note": "Repositioned part holders and improved automated stock rotation", "icon": "box", "badge": "check" }
+      { "title": "Worked on the Line", "note": "Learned how the work really gets done", "icon": "conveyor", "badge": "gears" },
+      { "title": "Spotted the Small Things", "note": "Moving where a part is delivered can noticeably speed up a station", "icon": "eye", "badge": "bulb" },
+      { "title": "Made the Fix", "note": "Repositioned part holders and improved automated stock rotation", "icon": "tools", "badge": "check" }
     ],
     "results": [
       {
-        "value": "2 summers",
+        "value": "2 Summers",
         "label": "on the Civic door line",
-        "title": "Hands-on assembly work",
-        "detail": "I worked on the line itself and saw how small things, like where a part is delivered, set the pace for everyone."
+        "title": "Hands-On Assembly Work",
+        "detail": "I spent two summers building Civic doors as part of the line team, and learned to spot what slows a station down."
       },
       {
-        "value": "20–30 people",
-        "label": "adopted my changes",
-        "title": "Kaizen improvements that stuck",
-        "detail": "I repositioned part holders and improved automated stock rotation to make the work smoother and easier on the body. The changes became a permanent part of daily operations."
+        "value": "Permanent",
+        "label": "changes to daily operations",
+        "title": "Kaizen Improvements That Stuck",
+        "detail": "I repositioned part holders and improved automated stock rotation to make the work smoother and easier on the body. The team adopted the changes for good, across multiple stations."
       }
     ]
   }
@@ -205,88 +219,102 @@ export const skills = [
   {
     "id": "analysis",
     "title": "Business & Systems Analysis",
+    "icon": "process",
+    "lead": "Find the Root Cause First",
     "methods": [
-      "Workflow mapping",
-      "Functional specifications",
-      "Acceptance criteria"
+      "Root-Cause Analysis",
+      "Workflow Mapping",
+      "Functional Specifications",
+      "Acceptance Criteria"
     ],
-    "story": "On a billing portal with roughly 113,000 active accounts, I translated usage data into requirements and acceptance criteria for the redesign. Clicks fell 30–50% on high-traffic workflows.",
-    "practice": "At London Hydro, customers moving into a new home were asked for details they had already given us. I mapped the workflow and helped configure rules to reuse that information and remove duplicate questions and outdated ID requirements. I document business rules and functional specifications so developers and testers agree on what to build."
+    "story": "Customers moving into a new home were asked for details we already had. I mapped the workflow and helped set up rules to reuse them.",
+    "result": "Fewer repeat questions, and no more outdated ID requirements."
   },
   {
     "id": "design",
     "title": "UX & Visual Design",
+    "icon": "ux",
+    "lead": "Ideas People Can React To",
     "methods": [
       "Figma",
-      "Adobe creative tools",
+      "Adobe Creative Tools",
       "Prototyping"
     ],
-    "story": "I helped redesign a billing portal serving roughly 113,000 active accounts and redesigned the app interface for about 30,000 users. I also designed a single portal to bring customer service workflows from three systems into one place.",
-    "practice": "I map customer journeys and user flows, then use Figma to turn them into wireframes, prototypes, and interface designs. My background with Adobe creative tools also helps me design for launches, including App Store images, digital banners, and posters for London Hydro."
+    "story": "I led UX for London Hydro’s billing portal and mobile app, then designed one portal to bring three customer service systems together.",
+    "result": "Designs used across roughly 113,000 accounts and 30,000 app users."
   },
   {
     "id": "analytics",
     "title": "Digital Analytics",
+    "icon": "chart",
+    "lead": "Let Real Usage Decide",
     "methods": [
       "Google Analytics",
       "Firebase",
-      "Operational reporting"
+      "Operational Reporting"
     ],
-    "story": "Navigation clicks fell 11% overall and 30–50% on high-traffic workflows. I used Google Analytics and Firebase to find where customers got stuck paying bills or managing service on web and mobile.",
-    "practice": "I use usage analysis to decide which workflows deserve closer review. For operational reporting, I visualized service status, performance, and active issues into one view so the delivery team can see where and when to investigate."
+    "story": "I used Google Analytics and Firebase to find where customers got stuck paying bills, then helped simplify those paths.",
+    "result": "30-50% fewer clicks on high-traffic workflows."
   },
   {
     "id": "development",
     "title": "Web Development",
+    "icon": "code",
+    "lead": "Tools That Save Time",
     "methods": [
       "React",
       "REST APIs",
       "SQL",
       "SharePoint"
     ],
-    "story": "I saved each person on a County of Simcoe Legal workflow an estimated 4.75 hours every week by rebuilding it to upload once instead of after every action. I also built a long-term care visitor booking app and an HR tool that matched employees for meetings.",
-    "practice": "I contributed to a migration from Excel workbooks in SharePoint to a SQL database. At London Hydro, I built a React dashboard for service monitoring and production support. My full-stack work also includes REST APIs, deployment, and helping freelance clients maintain their own websites."
+    "story": "A Legal team was losing an hour a day to slow uploads. I built a web app that uploads once, not after every action.",
+    "result": "4.75 hours saved per person, every week."
   },
   {
     "id": "delivery",
     "title": "Product Delivery",
+    "icon": "rocket",
+    "lead": "From Backlog to Release",
     "methods": [
       "Jira",
       "Azure DevOps",
-      "Release coordination"
+      "Release Coordination"
     ],
-    "story": "In a program that reached 10 utilities, I helped an Ontario partner switch from PDFs to online forms. I led demos, verified fixes with developers and coordinated approvals through release.",
-    "practice": "In Agile and Scrum teams, I use Jira and Azure DevOps to help refine backlogs for sprint planning. I weigh business value, scope, and contractor effort with stakeholders, then coordinate vendors and document changes in release notes."
+    "story": "A client utility was still using PDF forms. I ran the demos, worked through fixes with developers and coordinated approvals.",
+    "result": "Online forms, tested, approved and released."
   },
   {
     "id": "testing",
     "title": "Testing & Production Support",
+    "icon": "bug",
+    "lead": "Catch It, Then Trace It",
     "methods": [
-      "Test scripts",
-      "User acceptance testing",
+      "Test Planning",
+      "Selenium & Playwright",
+      "User Acceptance Testing",
       "SQL"
     ],
-    "story": "I used SQL to trace a missing billing estimator to a portal update and helped verify the fix. During a London Hydro release, I also validated 35 accounts end to end in a test group of roughly 500.",
-    "practice": "I write test scripts from acceptance criteria and help triage issues through QA, alpha and beta testing. For an Ontario utility’s forms portal, I used Codex to check each form against field specifications before user acceptance testing."
+    "story": "A billing estimator was missing. I used SQL to trace it to a portal update, then helped validate the fix.",
+    "result": "The real cause found, and the fix rolled out."
   }
 ];
 
 // These entries share their order and wording with the search results.
 export const shsm = {
   title: 'Specialist High Skills Major (SHSM) · Arts & Culture',
-  award: 'Two awards for the highest program average',
+  award: 'Two Awards for the Highest Program Average',
   focus: 'Photography, digital media and graphic design'
 };
 
 export const creativeWork = [
   {
     id: 'portal-design', org: 'London Hydro', title: 'Billing Portal UX Design',
-    summary: 'I turned usage data into user flows and prototypes that helped cut clicks on high-traffic workflows.',
+    summary: 'I led the redesign, turning usage data into user flows and prototypes that cut clicks on high-traffic workflows.',
     projectId: 'billing-portal', link: 'View billing portal case study'
   },
   {
     id: 'app-launch', org: 'London Hydro', title: 'Mobile App Launch Creative',
-    summary: 'I redesigned the interface and created the App Store images, digital ads and posters for launch.',
+    summary: 'I led the interface redesign and created all the App Store images, digital ads and posters for launch.',
     projectId: 'mobile', link: 'View mobile app case study'
   },
   {
@@ -311,7 +339,7 @@ export const creativeWork = [
 export const leadership = [
   {
     id: 'delivery-leadership', org: 'London Hydro', title: 'Cross-Functional Delivery',
-    summary: 'I led workshops, vendor meetings and demos to help teams agree on what to build.'
+    summary: 'I led workshops, vendor meetings and client demos, and mentored junior analysts on the team.'
   },
   {
     id: 'alumni-board', org: 'Delta Upsilon Alumni Board', title: 'Director',
@@ -345,11 +373,11 @@ export const interests = [
   },
   {
     "id": "builds",
-    "label": "PCs & cars",
+    "label": "PCs & Cars",
     "title": "Cars, Computers, & LEGO",
     "icon": "computer",
     "layout": "triptych",
-    "description": "I think LEGO is the reason I became an engineer. I’ve always loved creative problem-solving, and as I got older I found my version of “adult LEGO” in PC building. I love tuning, overclocking, and debugging my builds. I’m into cars too, and I’m always up for a summer Sunday morning at a local Cars and Coffee.",
+    "description": "I think LEGO is the reason I went into engineering. I’ve always loved creative problem-solving, and as I got older I found my version of “adult LEGO” in PC building. I love tuning, overclocking, and debugging my builds. I’m into cars too, and I’m always up for a summer Sunday morning at a local Cars and Coffee.",
     "photos": [
       {
         "src": "./pc-build-B9PfsL6i.webp",
@@ -370,7 +398,7 @@ export const interests = [
   },
   {
     "id": "style",
-    "label": "Style & watches",
+    "label": "Style & Watches",
     "title": "Sneakers, Clothes, & Watches",
     "icon": "shirt",
     "layout": "triptych",
@@ -395,7 +423,7 @@ export const interests = [
   },
   {
     "id": "pop-culture",
-    "label": "Pop culture",
+    "label": "Pop Culture",
     "title": "Pop Culture",
     "icon": "gamepad",
     "layout": "pair",

@@ -1,4 +1,4 @@
-import { projects, openCase } from './case-studies.js';
+import { projects, openCase } from './case-studies.js?v=2';
 
 // Honour links shared before the portfolio was split into separate pages.
 const destinations = {

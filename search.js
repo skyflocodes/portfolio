@@ -1,6 +1,6 @@
-import { findMatches, sectionFor } from './search-index.js';
+import { findMatches, sectionFor } from './search-index.js?v=2';
 
-const form = document.querySelector('.find');
+const form = document.querySelector('.search-bar');
 const input = form.elements.q;
 const status = document.getElementById('search-status');
 const filters = document.getElementById('filters');
@@ -34,10 +34,10 @@ function showGroup(group) {
     button.setAttribute('aria-pressed', String(button.value === group));
   }
   const count = visible.length;
-  const label = count === 1 ? 'result' : 'results';
+  const label = count === 1 ? 'Result' : 'Results';
   status.textContent = count
     ? count + ' ' + label + ' for “' + query + '”'
-    : 'No results for “' + query + '”';
+    : 'No Results for “' + query + '”';
   results.replaceChildren(...visible.map(row));
   if (!count) {
     results.append(element('p', 'Try a shorter term, a tool name or one of the sections below.'));
@@ -60,7 +60,7 @@ function render(group = '') {
   if (!query || section) {
     browse.hidden = !!section;
     if (section) {
-      status.textContent = 'Go straight to this section';
+      status.textContent = 'Go Straight to This Section';
       results.append(row({ ...section, group: 'Shortcut' }));
     }
     if (location.search) history.replaceState(null, '', location.pathname);

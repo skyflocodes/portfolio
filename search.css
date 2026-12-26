@@ -7,32 +7,7 @@
 .search-page h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.1; letter-spacing: -.062em; }
 .search-page h1 span { color: var(--sky); }
 #search-help { max-width: 61ch; margin-block: 16px 25px; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.65; color: var(--copy); }
-.find {
-  display: flex;
-  scroll-margin-top: 14px;
-  align-items: center;
-  gap: 15px;
-  max-width: 740px;
-  padding: 7px 7px 7px 22px;
-  background: #111c33;
-  border: 1px solid #788ab5;
-  border-radius: 18px;
-}
-.find:focus-within { border-color: var(--sky); box-shadow: 0 0 0 3px #9eb9ff25; }
-.find .icon { color: var(--sky); }
-.find input { min-width: 0; flex: 1; font: inherit; font-size: 1.11rem; padding: 10px 0; color: var(--paper); border: none; outline: none; background: transparent; }
-.find input::-webkit-search-cancel-button {
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  margin-inline: 8px;
-  background: var(--copy);
-  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 6Q17.68 5.68 17.28 5.68Q16.88 5.68 16.56 6L12 10.56L7.44 6Q7.12 5.68 6.72 5.68Q6.32 5.68 6 6Q5.68 6.32 5.68 6.72Q5.68 7.12 6 7.44L10.56 12L6 16.56Q5.68 16.88 5.68 17.28Q5.68 17.68 6 18Q6.32 18.32 6.72 18.32Q7.12 18.32 7.44 18L12 13.44L16.56 18Q16.88 18.32 17.28 18.32Q17.68 18.32 18 18Q18.32 17.68 18.32 17.28Q18.32 16.88 18 16.56L13.44 12L18 7.44Q18.32 7.12 18.32 6.72Q18.32 6.32 18 6Z"/></svg>');
-  cursor: pointer;
-}
-.find input::placeholder { color: #a3afcd; }
 .search-page button { cursor: pointer; font: inherit; font-weight: 600; }
-.find .action { border-radius: 12px; min-height: 46px; padding-block: 9px; }
 .examples, #filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .examples { margin-top: 12px; font-size: .94rem; color: var(--copy); }
 .examples > span { margin-right: 4px; }
@@ -54,22 +29,16 @@
 #filters button:hover { border-color: var(--sky); }
 #filters button[aria-pressed="true"] { background: #c1d0ff; color: #0c1531; }
 #matches:not(:empty) { display: grid; gap: 12px; margin-top: 22px; }
-.directory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin-top: 18px; }
 #browse .proof { column-gap: clamp(24px, 4vw, 56px); margin: 22px 0 clamp(44px, 5vw, 72px); }
-.directory a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--edge); color: var(--copy); font-weight: 600; }
 .match {
   display: flex;
-  align-items: center;
-  gap: 16px;
   border-radius: 16px;
-  background: linear-gradient(105deg, #1b2740, #111b2f);
   border: 1px solid var(--edge);
   padding: 20px 24px;
   font-size: 1.05rem;
   font-weight: 600;
 }
-.directory .icon, .match .icon { margin-left: auto; color: var(--sky); }
-.directory a:hover { color: white; }
+.match .icon { margin-left: auto; color: var(--sky); }
 .match:hover { background: #1a2947; border-color: #acc3ff; }
 .match { gap: 26px; align-items: baseline; background: #121d32ed; }
 .match-type { flex: 0 0 8rem; font-size: .93rem; color: #9be6d9; }
@@ -79,20 +48,14 @@
 .match .icon { align-self: center; }
 .search-page .site-end { padding-inline: 0; border-top: 1px solid var(--edge); }
 @media (max-width: 820px) {
-  .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .match { gap: 12px; }
   .match-type { flex-basis: 6.5rem; }
 }
 @media (max-width: 620px) {
   .search-page main { padding-block: 34px; }
   #search-help { margin-block: 12px 20px; }
-  .find { gap: 8px; padding: 5px 5px 5px 13px; }
-  .find input { font-size: 1rem; }
-  .find .icon { width: 18px; height: 18px; }
-  .find .action { padding-inline: 15px; }
   .examples { gap: 0; justify-content: space-between; font-size: .87rem; }
   .examples a { padding-inline: 3px; }
-  .directory { grid-template-columns: 1fr; }
   .match { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 16px 18px; }
   .match-type { font-size: .87rem; }
   .match div { grid-column: 1/-1; }

@@ -15,13 +15,12 @@
   .site-header nav a:hover::after { scale: 1; }
 
   /* Buttons and links */
-  .action, .connect-link, .case-card-trigger { transition: translate var(--ease), scale var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
+  .action, .connect-link { transition: translate var(--ease), scale var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
   :is(.action, .connect-link, .case-card-trigger):hover { translate: 0 -2px; box-shadow: 0 8px 20px #03071880; }
-  .profile-options .button { transition: translate var(--ease), scale var(--ease); }
   .profile-options .button:hover { translate: 0 -2px; }
   :is(.action, .connect-link, .case-card-trigger, .feature-carousel-step, .interest-options .button, .profile-options .button):active { scale: .97; }
-  :is(.action, .connect-link, .more, .site-end a, .examples a, .directory a, .match, .result h3, .strength li) .icon { transition: translate var(--spring), scale var(--spring), rotate var(--spring); }
-  :is(.more, .examples a, .directory a, .match, .result, .strength button):hover .icon { translate: 5px 0; }
+  :is(.action, .connect-link, .more, .site-end a, .examples a, .directory a, .match, .result h3, .strength li, .case-link) .icon { transition: translate var(--spring), scale var(--spring), rotate var(--spring); }
+  :is(.more, .examples a, .directory a, .match, .result, .strength button, .case-link):hover .icon { translate: 5px 0; }
   .site-end a[href="#home"]:hover .icon { translate: 0 -4px; }
   .site-end a[href="./"]:hover .icon { translate: -4px 0; }
   .action[href="#work"]:hover .icon { translate: 0 3px; }
@@ -46,6 +45,8 @@
   /* Keeps the pointer on a card that has just lifted off it. */
   .feature-carousel-step::before { position: absolute; inset: 100% 0 -6px; content: ""; }
   .feature-carousel-step:not([aria-pressed="true"]):hover { translate: 0 -4px; }
+  .tag { transition: translate var(--ease), background-color var(--ease), border-color var(--ease); }
+  .tag:hover { translate: 0 -2px; }
   .result-art { transition: scale var(--spring), rotate var(--spring); }
   .result:hover .result-art { scale: 1.14; rotate: -7deg; }
   .feature-carousel-step .icon, .interest-options .glyph, .feature-carousel-preview .icon { transition: scale var(--spring), rotate var(--spring), translate var(--spring); }
@@ -57,9 +58,12 @@
   /* Steps, rows and lists */
   .step-art { transition: scale var(--spring); }
   .steps li:hover .step-art { scale: 1.07; }
-  .expertise dt, .results strong, .results h4, .skill-rows h3 { transition: translate var(--ease), color var(--ease); }
-  .expertise dl > div:hover dt, .results li:hover strong, .skill-rows summary:hover h3 { translate: 6px 0; }
-  .expertise dl > div:hover dt { color: white; }
+  .skill-icon { transition: scale var(--spring), rotate var(--spring); }
+  .skill:hover .skill-icon { scale: 1.08; rotate: -6deg; }
+  .skill-link h3 { transition: translate var(--ease), color var(--ease); }
+  .skill-link:hover h3 { translate: 5px 0; }
+  .results strong, .results h4 { transition: translate var(--ease), color var(--ease); }
+  .results li:hover strong { translate: 6px 0; }
   .disclosure summary::after { transition: rotate var(--spring), scale var(--spring), transform var(--ease), background-color var(--ease); }
   .disclosure:not([open]) > summary:hover::after { rotate: 90deg; scale: 1.1; }
   .proof strong { transition: translate var(--ease); }

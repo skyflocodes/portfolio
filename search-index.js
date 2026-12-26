@@ -1,18 +1,18 @@
-import { projects } from './case-studies.js';
-import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js';
+import { projects, stories } from './case-studies.js?v=2';
+import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=2';
 
 const sections = [
   ['Work', './work.html', 'case studies', 'case study', 'projects', 'selected work', 'portfolio'],
   ['Experience', './experience.html', 'work experience', 'employment', 'career', 'experience skills', 'experience and skills'],
-  ['Skills and tools', './experience.html#skills', 'skills', 'tools', 'skills tools'],
-  ['What I bring', './#expertise-title', 'expertise'],
+  ['Skills and Tools', './experience.html#skills', 'skills', 'tools', 'skills tools'],
+  ['What I Bring', './#expertise-title', 'expertise'],
   ['Education', './about.html#education', 'school', 'schools', 'schooling', 'academic background'],
-  ['Where I can contribute', './work.html#profile', 'contributions', 'profile'],
-  ['About me', './about.html', 'about'],
-  ['How I work', './#approach', 'approach'],
-  ['Creative work', './about.html#creative'],
+  ['Where I Can Contribute', './work.html#profile', 'contributions', 'profile'],
+  ['About Me', './about.html', 'about'],
+  ['How I Work', './#approach', 'approach'],
+  ['Creative Work', './about.html#creative'],
   ['Leadership', './about.html#leadership'],
-  ['Outside of work', './about.html#interests', 'interests', 'hobbies'],
+  ['Outside of Work', './about.html#interests', 'interests', 'hobbies'],
   ['Contact', './#contact', 'connect', 'linkedin', 'let s connect'],
   ['Resume', './sky-florence-resume-BXrjxTmg.pdf', 'cv']
 ];
@@ -68,16 +68,16 @@ function add(group, title, href, summary, keywords = '', passages = [], featured
 }
 
 const skillTags = {
-  analysis: 'business analyst discovery process mapping requirements gathering onboarding UX',
-  analytics: 'GA4 product analytics data usage analysis UX',
-  delivery: 'product management stakeholder management UAT',
-  testing: 'QA support regression testing troubleshooting',
-  design: 'UI/UX usability product design wireframes mobile',
-  development: 'frontend backend fullstack javascript database programming'
+  analysis: 'business analyst discovery process mapping process improvement lean requirements gathering onboarding business rules UX',
+  analytics: 'GA4 product analytics data usage analysis service status UX',
+  delivery: 'product management stakeholder management agile scrum backlog vendors release notes UAT',
+  testing: 'QA support regression testing troubleshooting test scripts forms specifications codex',
+  design: 'UI/UX usability product design wireframes mobile user flows journey mapping interface app store banners posters',
+  development: 'frontend backend fullstack javascript database programming dashboard automation'
 };
 for (const skill of skills) {
   add('Skills', skill.title, './experience.html#skill-panel-' + skill.id,
-    skill.story, skillTags[skill.id], [skill.methods.join(' · '), skill.practice]);
+    skill.story, skillTags[skill.id], [skill.methods.join(' · '), skill.result]);
 }
 
 // Prefer concrete outcomes for the topics they demonstrate. Equally strong
@@ -86,7 +86,7 @@ const projectTopics = {
   'billing-portal': 'UI/UX portal redesign design self service usability data analytics firebase business analysis workflows payment wireframes prototypes',
   mobile: 'UI/UX mobile app design redesign marketing campaign launch',
   legal: 'automation savings hours legal development web efficiency workflow',
-  monitoring: 'React dashboard monitoring operational reporting web development',
+  monitoring: 'React dashboard monitoring operational reporting web development UI/UX live production support service status automated testing',
   forms: 'forms PDF stakeholder management requirements QA product delivery UAT'
 };
 for (const project of projects) {
@@ -103,11 +103,11 @@ for (const project of projects) {
 for (const profile of profiles) {
   const link = './work.html?focus=' + profile.id;
   add('Work', profile.title, link + '#profile', profile.description, profile.label);
-  profile.evidence.forEach((example, index) => {
-    if (example.projectId) return;
-    add('Work', example.value + ' ' + example.text, link + '&example=' + (index + 1) + '#profile',
-      profile.title, profile.label);
-  });
+  for (const { value, text, projectId } of profile.evidence) {
+    const story = stories.find(item => item.id === projectId);
+    if (story) add('Work', story.name, './work.html?case=' + story.id, value + ' ' + text,
+      story.category, [story.challenge, story.contribution, story.outcome, story.deliverables.join(' · ')]);
+  }
 }
 
 const roleTags = {
@@ -134,8 +134,11 @@ add('Education', 'Western University · Software Engineering', './about.html?ite
   'Capstone graded 95% · Bachelor of Engineering Science, 2021–2025.',
   'degree graduate university requirements interface design implementation testing leadership engineering student representative Delta Upsilon London Hydro',
   [], 'engineering degree university software capstone');
+add('Education', 'Lean Six Sigma Green Belt Coursework', './about.html?item=lean#education',
+  'Completed December 2026 through Six Sigma Academy Amsterdam (SSAA), via Udemy.',
+  'course training DMAIC process improvement root cause statistical process control SPC');
 add('Education', 'Lakehead University & Georgian College', './about.html?item=lakehead#education',
-  'Dean’s List with a GPA above 90% · Computer Programming & Computer Science in Barrie.',
+  'Dean’s List with an average above 90% · Computer Programming & Computer Science in Barrie.',
   'honours bsc programmer diploma pathway', [], 'computer science programming college');
 add('Education', shsm.title, './about.html?item=shsm#education',
   shsm.award + ' · ' + shsm.focus,
@@ -150,7 +153,7 @@ const backgroundTags = {
   'delivery-leadership': 'stakeholder management leadership'
 };
 for (const item of creativeWork) {
-  add('Creative work', item.org + ' · ' + item.title, item.href || './about.html?item=' + item.id + '#creative',
+  add('Creative Work', item.org + ' · ' + item.title, item.href || './about.html?item=' + item.id + '#creative',
     item.summary, backgroundTags[item.id], [], item.id === 'photo-credential' ? 'photography digital media' : '');
 }
 for (const item of leadership) {
@@ -161,12 +164,12 @@ for (const topic of interests) {
   add('Interests', topic.title, './about.html#interest-panel-' + topic.id,
     topic.description, topic.label, topic.photos.map(photo => photo.alt));
 }
-add('About', 'How I work', './#approach',
-  'I start with people, share prototypes early and stay through testing and release.',
+add('About', 'How I Work', './#approach',
+  'I start with people, look for the root cause, share prototypes early and stay through testing and release.',
   'feedback demos process');
-add('About', 'From Honda to London Hydro', './about.html',
-  'How small changes on the assembly line shaped my approach to simplifying customer move-in forms.',
-  'onboarding');
+add('About', 'How My Brain Works', './about.html#brain',
+  'I’m a natural Lean thinker who grew up in Montessori and saw the value of small changes on Honda’s assembly line.',
+  'problem solving root cause');
 
 function hasTerm(set, term) {
   if (set.has(term)) return true;
@@ -179,7 +182,7 @@ const ignored = new Set(['a', 'and', 'an', 'at', 'for', 'in', 'of', 'on', 'the',
 const summerRoles = new Set(['./experience.html#roles-panel-honda-canada', './experience.html#roles-panel-county-of-simcoe']);
 const scopes = new Map([
   ['skill', ['Skills']], ['project', ['Work']],
-  ['work', ['Work', 'Creative work']], ['experience', ['Experience']],
+  ['work', ['Work', 'Creative Work']], ['experience', ['Experience']],
   ['role', ['Experience']], ['job', ['Experience']], ['education', ['Education']]
 ]);
 
@@ -190,7 +193,7 @@ export function findMatches(query) {
   const terms = requested.filter(word => !scopes.has(word));
   const internships = terms.includes('intern');
   // The design co-op is documented under Creative work, but it is also a role.
-  if (internships && groups.has('Experience')) groups.add('Creative work');
+  if (internships && groups.has('Experience')) groups.add('Creative Work');
   const hits = [];
   for (const item of catalog) {
     if (groups.size && !groups.has(item.group)) continue;
@@ -214,7 +217,7 @@ export function findMatches(query) {
     // keyword match in a list of tools or deliverables.
     const showOutcome = terms.every(term => item.featured.has(term) || item.headline.has(term));
     const snippet = item.snippets[showOutcome ? 0 : counts.indexOf(Math.max(...counts))].text;
-    const group = related ? 'Summer roles' : internships ? 'Co-ops' : item.group;
+    const group = related ? 'Summer Roles' : internships ? 'Co-ops' : item.group;
     hits.push({ title: item.title, href: item.href, group, snippet, score: related ? -1 : score });
   }
   // A credential may be linked from both Education and Creative work.

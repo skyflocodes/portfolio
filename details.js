@@ -1,43 +1,40 @@
-import {
-  React, ReactDOM,
-  Carousel, Tabs,
-  renderAchievement, Background, Interests
-} from './index-Ig3D2LWM.js?v=33';
-import { createGraphics } from './graphics.js';
-import { projects, openCase } from './case-studies.js';
-import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js';
+import { createElement as el, Fragment, render, useState, useEffect } from './preact.js';
+import { Icon, Tabs, Background, Interests } from './components.js?v=1';
+import { Carousel } from './feature-carousel.js?v=13';
+import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=2';
+import { projects, stories, openCase, searchLink } from './case-studies.js?v=2';
+import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=2';
 
-const { createElement: el, Fragment, useState, useEffect } = React;
-const { StepPath, TimeSaved, Traits, Scene } = createGraphics(React);
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
 const caseId = params.get('case');
+const findCase = id => [...projects, ...stories].find(item => item.id === id);
 // Each case study tab says what changed first, then backs it up.
 const projectTabs = {
-  'billing-portal': { name: 'Billing portal', icon: 'click', title: 'Billing made easier', proof: '30–50% fewer clicks' },
-  mobile: { name: 'Mobile app', icon: 'phone', title: 'Refreshed mobile app', proof: 'About 30,000 users' },
-  legal: { name: 'Automation', icon: 'stopwatch', title: 'Hours saved weekly', proof: '4.75 hrs per person' },
-  monitoring: { name: 'Dashboard', icon: 'computer', title: 'Problems in one view', proof: 'Built in about 2 weeks' },
-  forms: { name: 'Online forms', icon: 'checklist', title: 'No more PDF forms', proof: 'Moved online for a utility' }
+  'billing-portal': { name: 'Billing Portal', icon: 'cursor', title: 'Billing Made Easier', proof: '30-50% Fewer Clicks' },
+  mobile: { name: 'Mobile App', icon: 'phone', title: 'Refreshed Mobile App', proof: 'About 30,000 Users' },
+  legal: { name: 'Automation', icon: 'stopwatch', title: 'Hours Saved Weekly', proof: '4.75 Hrs per Person' },
+  monitoring: { name: 'Dashboard', icon: 'dashboard', title: 'Problems in One View', proof: 'Live on Our Office TVs' },
+  forms: { name: 'Online Forms', icon: 'form', title: 'Forms, Modernized', proof: 'From PDF to Portal' }
 };
 
 function Rows({ items }) {
   return el('ul', { className: 'rows' }, items.map(item => {
-    const project = projects.find(({ id }) => id === item.projectId);
+    const project = findCase(item.projectId);
     return el('li', { key: item.id, id: item.id },
       el('div', null, el('h3', null, item.title), el('small', null, item.org)),
       el('p', null, item.summary),
       project && el('button', {
         type: 'button', className: 'row-link', 'aria-haspopup': 'dialog',
         'aria-label': item.link, onClick: () => openCase(project)
-      }, 'Case study'),
+      }, 'Case Study'),
       item.href && el('a', { className: 'row-link', href: item.href, 'aria-label': item.link }, 'Details')
     );
   }));
 }
 
 function Heading({ level = 'h2', id, intro, children }) {
-  return el('div', { className: 'section-heading' }, el(level, { id }, children), intro && el('p', null, intro));
+  return el('div', { className: 'section-heading' }, el(level, { id }, children), [].concat(intro || []).map(text => el('p', { key: text }, text)));
 }
 
 function Project({ project }) {
@@ -56,7 +53,7 @@ function Project({ project }) {
       el('button', {
         type: 'button', className: 'button glass case-card-trigger',
         'aria-haspopup': 'dialog', 'aria-label': 'Read case study: ' + project.name
-      }, 'Read case study')
+      }, 'Read Case Study')
     ),
     el(Scene, { type: project.art })
   );
@@ -64,12 +61,9 @@ function Project({ project }) {
 
 // Three strengths side by side, each with the results behind it.
 function Contributions() {
-  const focus = params.get('focus');
-  const example = Number(params.get('example')) - 1;
-
   return el('section', { className: 'wrap resume-section', id: 'profile', 'aria-labelledby': 'profile-title' },
     el('div', { className: 'cutout-row' },
-      el(Heading, { id: 'profile-title', intro: 'I can help from the first question to the finished fix.' }, 'Where I can contribute'),
+      el(Heading, { id: 'profile-title', intro: 'I can help from the first question to the finished fix.' }, 'Where I Can Contribute'),
       el('img', { className: 'cutout', src: './sky-florence-laptop.webp', width: 960, height: 524, alt: 'Sky working on an earlier version of this website', loading: 'lazy' })),
     el('div', { className: 'strengths shelf' }, profiles.map(profile =>
       el('article', { className: 'strength', id: 'strength-' + profile.id, key: profile.id },
@@ -78,14 +72,11 @@ function Contributions() {
           el('p', null, profile.label),
           el('h3', null, profile.title),
           el('p', null, profile.description)),
-        el('ul', null, profile.evidence.map(({ value, text, projectId }, index) => {
-          const project = projects.find(({ id }) => id === projectId);
-          const proof = [el('strong', { key: 'value' }, value), ' ', el('span', { key: 'text' }, text)];
-          return el('li', { key: value, 'data-found': (profile.id === focus && index === example) || undefined },
-            project ? el('button', { type: 'button', 'aria-haspopup': 'dialog', onClick: () => openCase(project) },
-              ...proof, el('svg', { className: 'icon', 'aria-hidden': 'true' }, el('use', { href: './icons.svg#arrow-right' })))
-              : el('div', null, ...proof));
-        })))))
+        el('ul', null, profile.evidence.map(({ value, text, projectId }) =>
+          el('li', { key: value },
+            el('button', { type: 'button', 'aria-haspopup': 'dialog', onClick: () => openCase(findCase(projectId)) },
+              el('strong', null, value), ' ', el('span', null, text),
+              el(Icon, { name: 'arrow-right' }))))))))
   );
 }
 
@@ -93,7 +84,7 @@ function Work() {
   const [selected, select] = useState(() => Math.max(0, projects.findIndex(p => p.id === caseId)));
 
   useEffect(() => {
-    const project = projects.find(item => item.id === caseId);
+    const project = findCase(caseId);
     if (project) {
       const url = new URL(location.href);
       url.searchParams.delete('case');
@@ -104,10 +95,10 @@ function Work() {
 
   return el(Fragment, null,
     el('section', { className: 'wrap work', id: 'work', 'aria-labelledby': 'work-title' },
-      el(Heading, { level: 'h1', id: 'work-title', intro: 'Five real problems, and what got better.' }, 'Case studies'),
+      el(Heading, { level: 'h1', id: 'work-title', intro: 'Five real problems, and what got better.' }, 'Case Studies'),
       el(Carousel, {
         items: projects, active: selected, onSelect: select,
-        label: 'Case studies', getLabel: project => projectTabs[project.id].name,
+        label: 'Case Studies', getLabel: project => projectTabs[project.id].name,
         getTab: project => projectTabs[project.id],
         className: 'case-carousel'
       }, project => el(Project, { project }))
@@ -115,6 +106,14 @@ function Work() {
     el(Contributions)
   );
 }
+
+// Opens the story behind a result without leaving the page.
+const CaseButton = ({ id, children }) =>
+  el('button', { type: 'button', className: 'case-link', 'aria-haspopup': 'dialog', onClick: () => openCase(findCase(id)) }, children);
+
+const Detail = ({ text }) => [].concat(text).map(part =>
+  part.projectId ? el(CaseButton, { key: part.text, id: part.projectId }, part.text)
+    : part.href ? el('a', { key: part.text, href: part.href }, part.text) : part);
 
 function Role({ role }) {
   return el('article', { className: 'experience-card role-card' },
@@ -125,26 +124,31 @@ function Role({ role }) {
     role.progression && el(StepPath, { items: role.progression, id: 'career', 'aria-label': 'London Hydro role progression' }),
     role.steps && el(StepPath, { items: role.steps }),
     el('section', { className: 'results' },
-      el('h3', null, 'Responsibilities and results'),
-      el('ul', null, role.results.map(({ value, label, title, detail }) =>
+      el('h3', null, 'Responsibilities and Results'),
+      el('ul', null, role.results.map(({ value, label, title, detail, projectId }) =>
         el('li', { key: title },
           el('p', { className: 'result-value' }, el('strong', null, value), ' ', label),
-          el('div', null, el('h4', null, title), el('p', null, renderAchievement(detail)))))))
+          el('div', null,
+            el('h4', null, projectId ? el(CaseButton, { id: projectId }, title, el(Icon, { name: 'arrow-right' })) : title),
+            el('p', null, el(Detail, { text: detail })))))))
   );
 }
 
-// The tools are visible without opening anything; each row expands to the proof.
+// The tools are visible without opening anything; each skill expands to the proof.
 function Skills() {
   return el('section', { className: 'wrap resume-section', id: 'skills', 'aria-labelledby': 'skills-title' },
-    el(Heading, { id: 'skills-title' }, 'Skills and tools'),
-    el('div', { className: 'skill-rows' }, skills.map(skill =>
-      el('details', { key: skill.id, id: 'skill-panel-' + skill.id, name: 'skills', className: 'disclosure' },
-        el('summary', null,
-          el('h3', null, skill.title),
-          el('span', null, skill.methods.join(' · '))),
-        el('div', { className: 'disclosure-body' },
-          el('p', null, skill.story),
-          el('p', null, skill.practice)))))
+    el(Heading, { id: 'skills-title', intro: 'Open a skill for a quick story, or pick a tag to see where I’ve used it.' }, 'Skills and Tools'),
+    el('div', { className: 'skill-grid' }, skills.map(skill =>
+      el('article', { key: skill.id, className: 'skill' },
+        el('details', { id: 'skill-panel-' + skill.id, name: 'skills', className: 'disclosure' },
+          el('summary', null,
+            el('span', { className: 'skill-icon' }, el(Icon, { name: skill.icon })),
+            el('h3', null, skill.title, ' ', el('small', null, skill.lead))),
+          el('div', { className: 'disclosure-body' },
+            el('p', null, skill.story),
+            el('p', { className: 'skill-result' }, skill.result))),
+        el('p', { className: 'tags' }, skill.methods.map(method =>
+          el('a', { key: method, className: 'tag', href: searchLink(method), title: 'Find related work' }, method))))))
   );
 }
 
@@ -174,26 +178,32 @@ const traits = [
 function About() {
   return el(Fragment, null,
     el('section', { className: 'wrap about', id: 'about', 'aria-labelledby': 'about-title' },
-      el(Heading, { level: 'h1', id: 'about-title' }, 'About me'),
+      el(Heading, { level: 'h1', id: 'about-title' }, 'About Me'),
       el('div', { className: 'about-story' },
         el('div', { className: 'story-copy' },
-          el('h2', null, 'I notice the little things that make work harder.'),
-          el('p', null, 'On Honda’s assembly line, moving a part a little closer saved effort every time someone reached for it. That stuck with me.'),
-          el('p', null, 'I still look for those small fixes, and I like working with the people who’ll use them.')
+          el('h2', null, 'I was asked to fix a slow upload. I\u00a0fixed the whole workflow.'),
+          el('p', null, 'At my first internship, a lawyer told me one cloud task was eating an hour of her day. My ticket only asked me to fix the lag. I found the real cause, reworked the process and built an app that gave her and her department that time back.'),
+          el('p', null, 'That’s the kind of person I am. I jump into a problem, look for the root cause, then talk through how to fix it.')
         ),
         el('div', { className: 'about-portrait' },
           el('img', { className: 'cutout', src: './sky-florence-about.webp?v=2', width: 900, height: 908, alt: 'Sky Florence' }))
       )
     ),
     el('section', { 'aria-labelledby': 'background-title' },
-      el('div', { className: 'wrap' }, el(Heading, { id: 'background-title' }, 'Education and background')),
+      el('div', { className: 'wrap' }, el(Heading, { id: 'background-title' }, 'Education and Background')),
       el(Background, {
         creative: el(Rows, { items: creativeWork }),
         leadership: el(Rows, { items: leadership })
       })),
     el('section', { className: 'wrap', id: 'brain', 'aria-labelledby': 'brain-title' },
       el('div', { className: 'cutout-row' },
-        el(Heading, { id: 'brain-title' }, 'How my brain works'),
+        el(Heading, {
+          id: 'brain-title',
+          intro: [
+            'I was raised in Montessori, and I’ve been looking for better ways to do things my whole life.',
+            'I’m a natural Lean thinker. On Honda’s assembly line, I saw how moving a part a little closer saves effort every time someone reaches for it.'
+          ]
+        }, 'How My Brain Works'),
         el('img', { className: 'cutout', src: './sky-florence-thinking.webp', width: 960, height: 547, alt: 'Sky thinking something over at his laptop', loading: 'lazy' })),
       el('div', { className: 'process' }, el(Traits, { items: traits }))
     ),
@@ -219,4 +229,5 @@ function DetailPage() {
     el('main', { id: 'main' }, el(pages[page])));
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(el(DetailPage));
+// Wait until the browser has looked for the link's #target, or it would outline the whole panel.
+setTimeout(() => render(el(DetailPage), document.getElementById('root')));
