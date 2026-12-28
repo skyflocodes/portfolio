@@ -1466,6 +1466,7 @@ dialog {
   /* The course spans the row above, its description lined up with the right-hand column. */
   .portfolio-site .education-path .education-course { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-inline: 0; }
   .education-course > * { margin: 0; padding-inline: var(--inset); }
+  .education-course h3 { text-wrap: balance; }
   @media (min-width: 641px) {
     .education-path .education-course { border-bottom: 1px solid var(--line); }
     .education-path .education-course + article { border-left: 0; }

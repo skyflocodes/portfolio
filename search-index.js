@@ -134,9 +134,9 @@ add('Education', 'Western University · Software Engineering', './about.html?ite
   'Capstone graded 95% · Bachelor of Engineering Science, 2021–2025.',
   'degree graduate university requirements interface design implementation testing leadership engineering student representative Delta Upsilon London Hydro',
   [], 'engineering degree university software capstone');
-add('Education', 'Lean Six Sigma Green Belt Coursework', './about.html?item=lean#education',
-  'Completed December 2026 through Six Sigma Academy Amsterdam (SSAA), via Udemy.',
-  'course training DMAIC process improvement root cause statistical process control SPC');
+add('Education', 'Certified Lean Six Sigma Green Belt', './about.html?item=lean#education',
+  'Awarded December 2026 by Six Sigma Academy Amsterdam (SSAA).',
+  'certification certificate certified course training DMAIC process improvement root cause statistical process control SPC');
 add('Education', 'Lakehead University & Georgian College', './about.html?item=lakehead#education',
   'Dean’s List with an average above 90% · Computer Programming & Computer Science in Barrie.',
   'honours bsc programmer diploma pathway', [], 'computer science programming college');

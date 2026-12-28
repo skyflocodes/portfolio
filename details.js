@@ -1,7 +1,7 @@
 import { createElement as el, Fragment, render, useState, useEffect } from './preact.js';
-import { Icon, Tabs, Background, Interests } from './components.js?v=1';
+import { Icon, Tabs, Background, Interests } from './components.js?v=2';
 import { Carousel } from './feature-carousel.js?v=13';
-import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=2';
+import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=3';
 import { projects, stories, openCase, searchLink } from './case-studies.js?v=2';
 import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=2';
 
