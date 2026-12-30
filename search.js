@@ -1,4 +1,4 @@
-import { findMatches, sectionFor } from './search-index.js?v=3';
+import { findMatches, sectionFor } from './search-index.js?v=4';
 
 const form = document.querySelector('.search-bar');
 const input = form.elements.q;

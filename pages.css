@@ -271,15 +271,15 @@ section[id] {
   place-items: center;
   overflow: hidden;
 }
-.portal {
+.portal, .climb.art {
   min-height: 295px;
   background: radial-gradient(ellipse at 56% 75%, #647fc4, #26395f 58%, #141b32);
 }
-.forms,
+.signed,
 .mobile {
   background: radial-gradient(ellipse at 50% 75%, #337d77, #193a3b 59%, #122526);
 }
-.workflow {
+.workflow, .scope {
   background: radial-gradient(ellipse at 50% 75%, #725aad, #382957 58%, #241b39);
 }
 footer {

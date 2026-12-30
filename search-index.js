@@ -1,9 +1,10 @@
-import { projects, stories } from './case-studies.js?v=2';
-import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=2';
+import { projects, stories } from './case-studies.js?v=3';
+import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=3';
 
 const sections = [
   ['Work', './work.html', 'case studies', 'case study', 'projects', 'selected work', 'portfolio'],
   ['Experience', './experience.html', 'work experience', 'employment', 'career', 'experience skills', 'experience and skills'],
+  ['How My Skills Fit Together', './experience.html#shape', 't shaped', 't shape'],
   ['Skills and Tools', './experience.html#skills', 'skills', 'tools', 'skills tools'],
   ['What I Bring', './#expertise-title', 'expertise'],
   ['Education', './about.html#education', 'school', 'schools', 'schooling', 'academic background'],
@@ -54,6 +55,9 @@ function words(text) {
     word.length > 4 && !/(ss|is|ics|ous)$/.test(word) ? word.replace(/s$/, '') : word);
 }
 
+const passages = story =>
+  [story.challenge, story.built, story.moved, story.outcome, story.skills.join(' · ')].filter(Boolean);
+
 const catalog = [];
 function add(group, title, href, summary, keywords = '', passages = [], featuredFor = '') {
   const headline = new Set(words(title));
@@ -70,7 +74,7 @@ function add(group, title, href, summary, keywords = '', passages = [], featured
 const skillTags = {
   analysis: 'business analyst discovery process mapping process improvement lean requirements gathering onboarding business rules UX',
   analytics: 'GA4 product analytics data usage analysis service status UX',
-  delivery: 'product management stakeholder management agile scrum backlog vendors release notes UAT',
+  delivery: 'leading leadership product delivery stakeholder management agile scrum backlog vendors release notes UAT',
   testing: 'QA support regression testing troubleshooting test scripts forms specifications codex',
   design: 'UI/UX usability product design wireframes mobile user flows journey mapping interface app store banners posters',
   development: 'frontend backend fullstack javascript database programming dashboard automation'
@@ -87,6 +91,9 @@ const projectTopics = {
   mobile: 'UI/UX mobile app design redesign marketing campaign launch',
   legal: 'automation savings hours legal development web efficiency workflow',
   monitoring: 'React dashboard monitoring operational reporting web development UI/UX live production support service status automated testing',
+  'stepping-up': 'leading leadership project team people management director',
+  'platform-pitch': 'pitch sales presenting executive leadership demos SaaS',
+  scope: 'scope contract client decision leading',
   forms: 'forms PDF stakeholder management requirements QA product delivery UAT'
 };
 for (const project of projects) {
@@ -94,20 +101,21 @@ for (const project of projects) {
   const evidence = profiles.flatMap(profile => profile.evidence)
     .filter(item => item.projectId === project.id);
   add('Work', project.name, './work.html?case=' + project.id,
-    project.org + ' · ' + project.metrics.join(' · '), project.category + (project.id === 'forms' ? ' UX' : ''),
-    [project.summary, project.challenge, project.contribution,
-      project.outcome, project.deliverables.join(' · '), ...evidence.map(e => e.value + ' ' + e.text)],
+    project.org + ' · ' + project.metrics.join(' · '), project.category,
+    [project.summary, ...passages(project), ...evidence.map(e => e.value + ' ' + e.text)],
     projectTopics[project.id]);
 }
 
 for (const profile of profiles) {
   const link = './work.html?focus=' + profile.id;
   add('Work', profile.title, link + '#profile', profile.description, profile.label);
-  for (const { value, text, projectId } of profile.evidence) {
-    const story = stories.find(item => item.id === projectId);
-    if (story) add('Work', story.name, './work.html?case=' + story.id, value + ' ' + text,
-      story.category, [story.challenge, story.contribution, story.outcome, story.deliverables.join(' · ')]);
-  }
+}
+const highlights = profiles.flatMap(profile => profile.evidence);
+for (const story of stories) {
+  const highlight = highlights.find(item => item.projectId === story.id);
+  add('Work', story.name, './work.html?case=' + story.id,
+    highlight ? highlight.value + ' ' + highlight.text : story.outcome ?? story.moved,
+    story.category + (story.id === 'forms' ? ' UX' : ''), passages(story), projectTopics[story.id]);
 }
 
 const roleTags = {

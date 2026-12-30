@@ -1,6 +1,6 @@
 // Animated graphics for the Work, Experience and About pages. Styles are in graphics.css.
 import { createElement as el, useEffect, useRef } from './preact.js';
-import { Icon } from './components.js?v=2';
+import { Icon } from './components.js?v=3';
 
 const row = (name, ...children) => el('div', { className: name }, ...children);
 
@@ -36,6 +36,9 @@ export function Traits({ items }) {
 }
 
 const dots = count => Array.from({ length: count }, (_, index) => el('i', { key: index, style: { '--n': index } }));
+const checks = items => items.map(([icon, label, note], index) =>
+  el('div', { className: 'check-row' + (note === 'Not Yet' ? ' not-yet' : ''), key: label, style: { '--n': index } },
+    el(Icon, { name: icon }), label, note && el('em', null, note), el('i', null, el(Icon, { name: note === 'Not Yet' ? 'scope' : 'check' }))));
 const scenes = {
   portal: () => [
     row('scene-head', el(Icon, { name: 'cursor' }), 'Clicks per Task'),
@@ -52,11 +55,17 @@ const scenes = {
     row('badge', el(Icon, { name: 'people' })),
     row('badge', el(Icon, { name: 'megaphone' }))
   ],
-  monitor: () => [['database', 'Databases'], ['login', 'Customer Logins'], ['graph', 'Graphs Loading']].map(([icon, label], index) =>
-    el('div', { className: 'check-row', key: icon, style: { '--n': index } }, el(Icon, { name: icon }), label, el('i', null, el(Icon, { name: 'check' })))),
-  find: () => [
-    row('dots', dots(18)),
-    row('lens')
+  climb: () => [
+    row('stairs', dots(4)),
+    el(Icon, { name: 'flag', key: 'flag' })
+  ],
+  signed: () => [
+    row('scene-head', el(Icon, { name: 'present' }), 'After the Pitch'),
+    ...checks([['handshake', 'First Utility'], ['handshake', 'Second Utility']])
+  ],
+  scope: () => [
+    row('scene-head', el(Icon, { name: 'scope' }), 'In the Contract?'),
+    ...checks([['form', 'First Form'], ['form', 'Second Form', 'Not Yet'], ['pencil', 'Small Changes', 'Easy Yes']])
   ],
   sketch: () => [
     row('window sketch', dots(4)),
@@ -65,16 +74,28 @@ const scenes = {
   build: () => [
     row('window code', dots(6)),
     row('badge', el(Icon, { name: 'check' }))
-  ],
-  forms: () => [
-    row('paper', el(Icon, { name: 'pdf' })),
-    el(Icon, { name: 'arrow-right', key: 'arrow' }),
-    row('form', [0, 1, 2].map(index => el('div', { key: index, style: { '--n': index } }, el('i', null, el(Icon, { name: 'check' })))))
   ]
 };
 export function Scene({ type }) {
   return el('div', { className: 'art ' + type, ref: usePauseAway(), 'aria-hidden': 'true' },
     el('div', { className: 'scene' }, ...scenes[type]()));
+}
+
+// A T of skills: people skills across the top, technical skills down the stem.
+export function SkillShape({ across, deep, onOpen }) {
+  const list = (name, items) => el('ul', { className: name }, items.map(({ title, short, note, icon, story }) =>
+    el('li', { key: title },
+      el('button', { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': title, onClick: () => onOpen(story) },
+        el('div', { className: 'step-art', 'aria-hidden': 'true' }, el(Icon, { name: icon })),
+        el('strong', null, short ? [el('span', null, title), el('span', null, short)] : title),
+        note && el('small', null, note)))));
+
+  return el('div', { className: 'process skill-shape', ref: usePauseAway() },
+    el('p', null, el('strong', null, 'Wide'), ' People and leadership skills'),
+    list('across', across),
+    el('div', null,
+      el('p', null, el('strong', null, 'Deep'), ' Technical skills, rooted in problem solving'),
+      list('deep', deep)));
 }
 
 // The Legal result again, across the full width of the Simcoe card.

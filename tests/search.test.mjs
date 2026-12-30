@@ -37,9 +37,9 @@ test('photography leads with the SHSM awards and links to each destination once'
 });
 
 test('page defaults and topic searches lead with the same accomplishments', () => {
-  assert.deepEqual(projects.slice(0, 3).map(p => p.id), ['billing-portal', 'mobile', 'legal']);
+  assert.deepEqual(projects.map(p => p.id), ['stepping-up', 'platform-pitch', 'scope', 'billing-portal', 'mobile', 'legal']);
   assert.equal(profiles[0].evidence[0].projectId, projects[0].id);
-  assert.equal(creativeWork[0].projectId, projects[0].id);
+  assert.equal(creativeWork[0].projectId, 'billing-portal');
   assert.ok(creativeWork.findIndex(item => item.id === 'photo-credential') < creativeWork.findIndex(item => item.id === 'photography'));
   assert.equal(roles[0].id, 'london-hydro');
   assert.equal(leadership[0].id, 'delivery-leadership');
@@ -78,7 +78,7 @@ test('specific keywords lead to the right example, case study and skill', () => 
 
 test('every case study tag leads to more than its own story', () => {
   for (const study of [...projects, ...stories]) {
-    for (const tag of study.deliverables) {
+    for (const tag of study.skills) {
       const query = searchFor(tag);
       assert.equal(sectionFor(query), undefined, tag);
       const found = links(query).filter(href => href !== './work.html?case=' + study.id);

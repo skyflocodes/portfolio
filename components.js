@@ -1,5 +1,5 @@
 import { createElement as el, useCallback, useEffect, useLayoutEffect, useRef, useState } from './preact.js';
-import { interests, shsm } from './portfolio-content.js?v=2';
+import { interests, shsm } from './portfolio-content.js?v=3';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 

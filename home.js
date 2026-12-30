@@ -1,4 +1,4 @@
-import { projects, openCase } from './case-studies.js?v=2';
+import { projects, stories, openCase } from './case-studies.js?v=3';
 
 // Honour links shared before the portfolio was split into separate pages.
 const destinations = {
@@ -19,9 +19,9 @@ function followSectionLink() {
 followSectionLink();
 window.addEventListener('hashchange', followSectionLink);
 
-document.querySelectorAll('.result').forEach(link => {
+document.querySelectorAll('.result, .craft a').forEach(link => {
   const id = new URL(link.href).searchParams.get('case');
-  const project = projects.find(item => item.id === id);
+  const project = [...projects, ...stories].find(item => item.id === id);
   if (!project) return;
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;

@@ -1,14 +1,14 @@
 export const profiles = [
   {
-    "id": "analyst",
-    "label": "Analysis & Product",
-    "title": "Find the Real Problem",
-    "scene": "find",
-    "description": "I look past the symptom to the root cause, using data and conversations with customers and staff, then write clear requirements.",
+    "id": "leadership",
+    "label": "People & Projects",
+    "title": "Move It Forward",
+    "scene": "climb",
+    "description": "I ask the questions that change the plan, then keep the people, the priorities and the scope moving.",
     "evidence": [
-      { "value": "30-50%", "text": "fewer clicks on the billing portal’s high-traffic workflows", "projectId": "billing-portal" },
-      { "value": "Modernized", "text": "a client utility’s forms, from PDF to portal", "projectId": "forms" },
-      { "value": "2 for 2", "text": "utilities signed on after my platform pitch", "projectId": "platform-pitch" }
+      { "value": "Stepped Up", "text": "to lead a client utility’s project day to day", "projectId": "stepping-up" },
+      { "value": "2 for 2", "text": "utilities signed on after my platform pitch", "projectId": "platform-pitch" },
+      { "value": "Modernized", "text": "a client utility’s forms, from PDF to portal", "projectId": "forms" }
     ]
   },
   {
@@ -18,9 +18,9 @@ export const profiles = [
     "scene": "sketch",
     "description": "I map user flows and build Figma prototypes early, so people can react before anything gets built.",
     "evidence": [
+      { "value": "30-50%", "text": "fewer clicks on the billing portal’s high-traffic workflows", "projectId": "billing-portal" },
       { "value": "~30,000", "text": "people use the mobile app I redesigned", "projectId": "mobile" },
-      { "value": "3 into 1", "text": "customer service systems brought into one portal", "projectId": "service-portal" },
-      { "value": "Concept to Launch", "text": "websites co-designed and built for local clients", "projectId": "client-websites" }
+      { "value": "3 into 1", "text": "customer service systems brought into one portal", "projectId": "service-portal" }
     ]
   },
   {
@@ -43,7 +43,7 @@ export const roles = [
     "company": "London Hydro",
     "role": "Business Systems Analyst II",
     "dates": "May 2024–Present",
-    "summary": "I’m the primary UX designer and business analyst on customer-facing projects for London Hydro and its utility clients, from the first workshop through release.",
+    "summary": "I’m the primary UX designer on customer-facing projects for London Hydro and its utility clients, and I help run them from the first workshop through release.",
     "progression": [
       {
         "title": "Co-op",
@@ -65,6 +65,26 @@ export const roles = [
     ],
     "results": [
       {
+        "value": "10 Utilities",
+        "label": "in a shared-services program",
+        "title": "Client Utility Projects",
+        "detail": ["I ran day-to-day delivery on projects for client utilities in Ontario and the Maritimes, from requirements to release. My work included a Nova Scotia utility’s ", {"href": "https://greenbuttonalliance.org/about", "text": "Green Button"}, " energy-data portal, a mini portal for an Ontario municipality and an ", {"projectId": "forms", "text": "online forms portal"}, " that replaced PDFs. When a manager came off one client’s project, I ", {"projectId": "stepping-up", "text": "stepped up to lead it"}, "."]
+      },
+      {
+        "value": "2 for 2",
+        "label": "utilities signed on after my pitch",
+        "title": "Platform Pitches and Demos",
+        "projectId": "platform-pitch",
+        "detail": "I pitched and demoed London Hydro’s customer portal platform to utility leaders and staff, walking them through features, options and rollout. Both utilities signed on."
+      },
+      {
+        "value": "5 Analysts",
+        "label": "mentored on the team",
+        "title": "Mentoring and Prioritization",
+        "projectId": "mentoring",
+        "detail": "I mentored junior analysts, assigning and reviewing their work. I also presented options to leadership and clients, and helped prioritize Jira and Azure DevOps backlogs by business value, contractor effort and scope."
+      },
+      {
         "value": "30-50%",
         "label": "fewer clicks on busy tasks",
         "title": "Billing and Payment Portal",
@@ -77,19 +97,6 @@ export const roles = [
         "title": "Mobile App Redesign",
         "projectId": "mobile",
         "detail": "I led the interface redesign and created all the App Store images, digital banners and posters for launch. Usage went up, and the app picked up new five-star reviews."
-      },
-      {
-        "value": "10 Utilities",
-        "label": "in a shared-services program",
-        "title": "Client Utility Projects",
-        "detail": ["I ran day-to-day delivery on projects for client utilities in Ontario and the Maritimes, from requirements to release. My work included a Nova Scotia utility’s ", {"href": "https://greenbuttonalliance.org/about", "text": "Green Button"}, " energy-data portal, a mini portal for an Ontario municipality and an ", {"projectId": "forms", "text": "online forms portal"}, " that replaced PDFs."]
-      },
-      {
-        "value": "2 for 2",
-        "label": "utilities signed on after my pitch",
-        "title": "Platform Pitches and Demos",
-        "projectId": "platform-pitch",
-        "detail": "I pitched and demoed London Hydro’s customer portal platform to utility leaders and staff, walking them through features, options and rollout. Both utilities signed on."
       },
       {
         "value": "300+",
@@ -117,12 +124,6 @@ export const roles = [
         "label": "testing and production support",
         "title": "Quality and Releases",
         "detail": ["I planned release testing across contractors, analysts and client staff, wrote test scripts and automated checks with Selenium and Playwright. I also used SQL to ", {"projectId": "billing-estimator", "text": "trace a missing billing estimator"}, " to a portal update, then helped validate and roll out the fix."]
-      },
-      {
-        "value": "5 Analysts",
-        "label": "mentored on the team",
-        "title": "Mentoring and Prioritization",
-        "detail": "I mentored junior analysts, assigning and reviewing their work. I also presented options to leadership and clients, and helped prioritize Jira and Azure DevOps backlogs by business value, contractor effort and scope."
       }
     ]
   },
@@ -217,18 +218,18 @@ export const roles = [
 
 export const skills = [
   {
-    "id": "analysis",
-    "title": "Business & Systems Analysis",
-    "icon": "process",
-    "lead": "Find the Root Cause First",
+    "id": "delivery",
+    "title": "Leading People & Projects",
+    "icon": "flag",
+    "lead": "I step in, then see it through",
     "methods": [
-      "Root-Cause Analysis",
-      "Workflow Mapping",
-      "Functional Specifications",
-      "Acceptance Criteria"
+      "Client Demos",
+      "Jira",
+      "Azure DevOps",
+      "Release Coordination"
     ],
-    "story": "Customers moving into a new home were asked for details we already had. I mapped the workflow and helped set up rules to reuse them.",
-    "result": "Fewer repeat questions, and no more outdated ID requirements."
+    "story": "When a manager came off a client project, I stepped up, led it day to day and reported to the director.",
+    "result": "Led for about two months, through completion of the contracted scope."
   },
   {
     "id": "design",
@@ -242,6 +243,20 @@ export const skills = [
     ],
     "story": "I led UX for London Hydro’s billing portal and mobile app, then designed one portal to bring three customer service systems together.",
     "result": "Designs used across roughly 113,000 accounts and 30,000 app users."
+  },
+  {
+    "id": "analysis",
+    "title": "Finding the Real Problem",
+    "icon": "process",
+    "lead": "I ask the questions that change the plan",
+    "methods": [
+      "Root-Cause Analysis",
+      "Workflow Mapping",
+      "Functional Specifications",
+      "Acceptance Criteria"
+    ],
+    "story": "Customers moving into a new home were asked for details we already had. I mapped the workflow and helped set up rules to reuse them.",
+    "result": "Fewer repeat questions, and no more outdated ID requirements."
   },
   {
     "id": "analytics",
@@ -271,19 +286,6 @@ export const skills = [
     "result": "4.75 hours saved per person, every week."
   },
   {
-    "id": "delivery",
-    "title": "Product Delivery",
-    "icon": "rocket",
-    "lead": "From Backlog to Release",
-    "methods": [
-      "Jira",
-      "Azure DevOps",
-      "Release Coordination"
-    ],
-    "story": "A client utility was still using PDF forms. I ran the demos, worked through fixes with developers and coordinated approvals.",
-    "result": "Online forms, tested, approved and released."
-  },
-  {
     "id": "testing",
     "title": "Testing & Production Support",
     "icon": "bug",
@@ -298,6 +300,23 @@ export const skills = [
     "result": "The real cause found, and the fix rolled out."
   }
 ];
+
+// The T on the Experience page: people skills across the top, technical skills down the stem.
+export const shape = {
+  across: [
+    { title: 'Leading Projects', short: 'Leading', icon: 'flag', story: 'stepping-up' },
+    { title: 'Presenting to Executives', short: 'Presenting', icon: 'present', story: 'billing-portal' },
+    { title: 'Client Meetings & QA', short: 'Clients & QA', icon: 'handshake', story: 'forms' },
+    { title: 'Scope Decisions', short: 'Scope', icon: 'scope', story: 'scope' },
+    { title: 'Training', short: 'Training', icon: 'training', story: 'mentoring' }
+  ],
+  deep: [
+    { title: 'UX Design', note: 'Redesigned an app used by ~30,000', icon: 'ux', story: 'mobile' },
+    { title: 'Web Development', note: 'Built a live dashboard in React', icon: 'code', story: 'monitoring' },
+    { title: 'SQL', note: 'Traced a missing billing estimator', icon: 'database', story: 'billing-estimator' },
+    { title: 'Creative Problem Solving', note: 'Asked to fix a slow upload. Fixed the whole workflow.', icon: 'bulb', story: 'legal' }
+  ]
+};
 
 // These entries share their order and wording with the search results.
 export const shsm = {

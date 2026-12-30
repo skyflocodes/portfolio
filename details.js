@@ -1,9 +1,9 @@
 import { createElement as el, Fragment, render, useState, useEffect } from './preact.js';
-import { Icon, Tabs, Background, Interests } from './components.js?v=2';
+import { Icon, Tabs, Background, Interests } from './components.js?v=3';
 import { Carousel } from './feature-carousel.js?v=13';
-import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=3';
-import { projects, stories, openCase, searchLink } from './case-studies.js?v=2';
-import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=2';
+import { StepPath, TimeSaved, Traits, Scene, SkillShape } from './graphics.js?v=4';
+import { projects, stories, openCase, searchLink } from './case-studies.js?v=3';
+import { profiles, roles, skills, shape, creativeWork, leadership } from './portfolio-content.js?v=3';
 
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
@@ -11,11 +11,12 @@ const caseId = params.get('case');
 const findCase = id => [...projects, ...stories].find(item => item.id === id);
 // Each case study tab says what changed first, then backs it up.
 const projectTabs = {
+  'stepping-up': { name: 'Stepping Up', icon: 'flag', title: 'Stepped Up to Lead', proof: 'Day to Day, Mid-Project' },
+  'platform-pitch': { name: 'Platform Pitch', icon: 'present', title: 'Won the Room', proof: 'Both Utilities Signed On' },
+  scope: { name: 'Scope Decision', icon: 'scope', title: 'Made the Call', proof: 'What’s In, What’s Not' },
   'billing-portal': { name: 'Billing Portal', icon: 'cursor', title: 'Billing Made Easier', proof: '30-50% Fewer Clicks' },
   mobile: { name: 'Mobile App', icon: 'phone', title: 'Refreshed Mobile App', proof: 'About 30,000 Users' },
-  legal: { name: 'Automation', icon: 'stopwatch', title: 'Hours Saved Weekly', proof: '4.75 Hrs per Person' },
-  monitoring: { name: 'Dashboard', icon: 'dashboard', title: 'Problems in One View', proof: 'Live on Our Office TVs' },
-  forms: { name: 'Online Forms', icon: 'form', title: 'Forms, Modernized', proof: 'From PDF to Portal' }
+  legal: { name: 'Automation', icon: 'stopwatch', title: 'Hours Saved Weekly', proof: '4.75 Hrs per Person' }
 };
 
 function Rows({ items }) {
@@ -95,7 +96,7 @@ function Work() {
 
   return el(Fragment, null,
     el('section', { className: 'wrap work', id: 'work', 'aria-labelledby': 'work-title' },
-      el(Heading, { level: 'h1', id: 'work-title', intro: 'Five real problems, and what got better.' }, 'Case Studies'),
+      el(Heading, { level: 'h1', id: 'work-title', intro: 'Where I stepped up, the calls I made and the craft behind them.' }, 'Case Studies'),
       el(Carousel, {
         items: projects, active: selected, onSelect: select,
         label: 'Case Studies', getLabel: project => projectTabs[project.id].name,
@@ -152,6 +153,13 @@ function Skills() {
   );
 }
 
+function Shape() {
+  return el('section', { className: 'wrap resume-section', id: 'shape', 'aria-labelledby': 'shape-title' },
+    el(Heading, { id: 'shape-title', intro: 'I can lead the people side and still do the technical work. Pick any skill for the story behind it.' }, 'How My Skills Fit Together'),
+    el(SkillShape, { ...shape, onOpen: id => openCase(findCase(id)) })
+  );
+}
+
 function Experience() {
   return el(Fragment, null,
     el('section', { className: 'wrap resume-section', id: 'experience', 'aria-labelledby': 'experience-title' },
@@ -161,6 +169,7 @@ function Experience() {
         renderTab: role => el('span', null, el('strong', null, role.company), el('small', null, role.dates))
       }, role => el(Role, { role }))
     ),
+    el(Shape),
     el(Skills)
   );
 }
