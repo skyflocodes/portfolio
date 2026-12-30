@@ -1,5 +1,5 @@
-import { projects, stories } from './case-studies.js?v=3';
-import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=3';
+import { projects, stories } from './case-studies.js?v=4';
+import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=4';
 
 const sections = [
   ['Work', './work.html', 'case studies', 'case study', 'projects', 'selected work', 'portfolio'],
@@ -11,6 +11,8 @@ const sections = [
   ['Where I Can Contribute', './work.html#profile', 'contributions', 'profile'],
   ['About Me', './about.html', 'about'],
   ['How I Work', './#approach', 'approach'],
+  ['What My Tests Said', './about.html#tests', 'personality', 'personality test', 'personality tests', 'disc', 'enneagram', 'big five', 'enfp'],
+  ['Weekend Reflection', './about.html#reflection', 'reflections', 'posts', 'linkedin posts'],
   ['Creative Work', './about.html#creative'],
   ['Leadership', './about.html#leadership'],
   ['Outside of Work', './about.html#interests', 'interests', 'hobbies'],
@@ -178,6 +180,12 @@ add('About', 'How I Work', './#approach',
 add('About', 'How My Brain Works', './about.html#brain',
   'I’m a natural Lean thinker who grew up in Montessori and saw the value of small changes on Honda’s assembly line.',
   'problem solving root cause');
+add('About', 'What My Tests Said', './about.html#tests',
+  'Six personality and values tests, each next to a real moment from work.',
+  'personality big five disc enneagram 16 types enfp character strengths core values');
+add('About', 'Weekend Reflection', './about.html#reflection',
+  'My LinkedIn posts on careers, education and AI.',
+  'linkedin posts ai career');
 
 function hasTerm(set, term) {
   if (set.has(term)) return true;

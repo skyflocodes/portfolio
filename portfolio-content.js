@@ -4,7 +4,7 @@ export const profiles = [
     "label": "People & Projects",
     "title": "Move It Forward",
     "scene": "climb",
-    "description": "I ask the questions that change the plan, then keep the people, the priorities and the scope moving.",
+    "description": "I find out what’s really needed, then keep the people, the priorities and the scope moving.",
     "evidence": [
       { "value": "Stepped Up", "text": "to lead a client utility’s project day to day", "projectId": "stepping-up" },
       { "value": "2 for 2", "text": "utilities signed on after my platform pitch", "projectId": "platform-pitch" },
@@ -42,8 +42,8 @@ export const roles = [
     "id": "london-hydro",
     "company": "London Hydro",
     "role": "Business Systems Analyst II",
-    "dates": "May 2024–Present",
-    "summary": "I’m the primary UX designer on customer-facing projects for London Hydro and its utility clients, and I help run them from the first workshop through release.",
+    "dates": "May 2024–Jan 2027",
+    "summary": "I was the primary UX designer on customer-facing projects for London Hydro and its utility clients, and I helped run them from the first workshop through release.",
     "progression": [
       {
         "title": "Co-op",
@@ -57,10 +57,9 @@ export const roles = [
       },
       {
         "title": "Analyst II",
-        "dates": "Jan 2026–Present",
+        "dates": "Jan 2026–Jan 2027",
         "icon": "briefcase",
-        "badge": "star",
-        "current": true
+        "badge": "star"
       }
     ],
     "results": [

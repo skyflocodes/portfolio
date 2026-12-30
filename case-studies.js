@@ -35,11 +35,11 @@ export const projects = [
     "org": "London Hydro, for an Ontario utility",
     "category": "Scope Decisions",
     "art": "scope",
-    "summary": "A client asked for a form we hadn’t agreed to. I checked the signed document, told them it needed its own contract and still said yes to the easy fixes.",
-    "metrics": ["Checked against the signed document", "Easy changes still made"],
+    "summary": "A client asked for a form we hadn’t agreed to. I held the line on the contract, then said yes to the small changes that would keep them happy.",
+    "metrics": ["Checked against the signed document", "Small changes made to keep the client happy"],
     "challenge": "A client utility asked us for a form it thought was already part of the project. It was an easy mix-up, because two forms had similar names.",
-    "moved": "I went back to the original signed document and found only one of the two. I told the client the other was outside our scope and would need its own contract. Small requests, like wording changes or swapping a drop-down for radio buttons, were easy, so we said yes.",
-    "outcome": "The project stayed within its contract, and the client still got the small changes it wanted.",
+    "moved": "I went back to the original signed document and found only one of the two. I told the client the other was outside our scope and would need its own contract. Small requests, like wording changes or swapping a drop-down for radio buttons, were a different call. I decided a satisfied client was worth the extra effort, so we said yes.",
+    "outcome": "I protected the contract on the big request and put the client first on the small ones. The project stayed in scope, and the client got the changes it wanted.",
     "skills": ["Scope Management", "Client Communication", "Attention to Detail"]
   },
   {
@@ -210,46 +210,62 @@ const searchTerms = {
 export const searchFor = tag => searchTerms[tag] ?? tag;
 export const searchLink = tag => './search.html?q=' + encodeURIComponent(searchFor(tag));
 
-// Only build the selected study. The browser handles focus, Escape and focus return.
-export function openCase(project) {
+// Only build the pop-up that is opened. The browser handles focus, Escape and focus return.
+// Each part is [heading, text, highlighted], and parts without text are skipped.
+export function openStudy({ context, title, parts, skills = [], link, className = '' }) {
   const dialog = document.createElement('dialog');
-  dialog.className = 'study';
+  dialog.className = 'study ' + className;
   dialog.setAttribute('aria-labelledby', 'study-title');
   dialog.innerHTML = `
-    <div class="study-body" role="region" aria-label="Case study details" tabindex="0" autofocus>
+    <div class="study-body" role="region" aria-label="Details" tabindex="0" autofocus>
       <p class="study-context"></p>
       <h2 id="study-title"></h2>
-      <div class="study-outcome"><h3>Outcome</h3><p></p></div>
-      <h3>The Problem</h3><p class="study-problem"></p>
-      <h3>What I Built</h3><p class="study-built"></p>
-      <h3>How I Moved It Forward</h3><p class="study-moved"></p>
-      <h3>Top Skills</h3><ul class="tags"></ul>
     </div>
     <form method="dialog"><button type="submit" class="action solid">Close</button></form>`;
-  dialog.querySelector('.study-context').textContent = project.org + ' · ' + project.category;
-  dialog.querySelector('h2').textContent = project.name;
-  // A story only shows the parts it has.
-  const parts = { outcome: project.outcome, problem: project.challenge, built: project.built, moved: project.moved };
-  for (const [name, text] of Object.entries(parts)) {
-    const part = dialog.querySelector('.study-' + name);
-    if (text) (part.querySelector('p') ?? part).textContent = text;
-    else {
-      if (part.matches('p')) part.previousElementSibling.remove();
-      part.remove();
+  const body = dialog.querySelector('.study-body');
+  const add = (parent, tag, text) => parent.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
+  dialog.querySelector('.study-context').textContent = context;
+  dialog.querySelector('h2').textContent = title;
+  for (const [heading, text, highlighted] of parts) {
+    if (!text) continue;
+    const part = highlighted ? add(body, 'div', '') : body;
+    if (highlighted) part.className = 'study-outcome';
+    add(part, 'h3', heading);
+    add(part, 'p', text);
+  }
+  if (skills.length) {
+    add(body, 'h3', 'Top Skills');
+    const list = add(body, 'ul', '');
+    list.className = 'tags';
+    for (const item of skills) {
+      const tag = add(add(list, 'li', ''), 'a', '');
+      tag.className = 'tag';
+      tag.href = searchLink(item);
+      tag.title = 'Find related work';
+      tag.innerHTML = '<svg class="icon" aria-hidden="true"><use href="./icons.svg#search"/></svg>';
+      tag.append(item);
     }
   }
-  for (const item of project.skills) {
-    const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.className = 'tag';
-    link.href = searchLink(item);
-    link.title = 'Find related work';
-    link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="./icons.svg#search"/></svg>';
-    link.append(item);
-    li.append(link);
-    dialog.querySelector('ul').append(li);
+  if (link) {
+    const button = add(body, 'button', link.text);
+    button.type = 'button';
+    button.className = 'study-link';
+    button.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="./icons.svg#arrow-right"/></svg>');
+    button.addEventListener('click', () => { dialog.close(); link.open(); });
   }
   dialog.addEventListener('close', () => dialog.remove(), { once: true });
   document.body.append(dialog);
   dialog.showModal();
 }
+
+export const openCase = project => openStudy({
+  context: project.org + ' · ' + project.category,
+  title: project.name,
+  parts: [
+    ['Outcome', project.outcome, true],
+    ['The Problem', project.challenge],
+    ['What I Built', project.built],
+    ['How I Moved It Forward', project.moved]
+  ],
+  skills: project.skills
+});

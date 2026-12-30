@@ -19,11 +19,11 @@ function usePauseAway() {
 // A lit path through three roles or steps.
 export function StepPath({ items, ...props }) {
   return el('ol', { className: 'steps step-path', ref: usePauseAway(), ...props },
-    items.map(item => el('li', { key: item.title, 'aria-current': item.current || undefined },
+    items.map(item => el('li', { key: item.title },
       el('div', { className: 'step-art', 'aria-hidden': 'true' },
         el(Icon, { name: item.icon }), item.badge && el('span', null, el(Icon, { name: item.badge }))),
       el('h3', null, item.title),
-      el('p', null, item.note ?? item.dates, item.current && el('strong', null, 'Current Role')))));
+      el('p', null, item.note ?? item.dates))));
 }
 
 // Each interest turns into the work it led to.
@@ -65,7 +65,7 @@ const scenes = {
   ],
   scope: () => [
     row('scene-head', el(Icon, { name: 'scope' }), 'In the Contract?'),
-    ...checks([['form', 'First Form'], ['form', 'Second Form', 'Not Yet'], ['pencil', 'Small Changes', 'Easy Yes']])
+    ...checks([['form', 'First Form'], ['form', 'Second Form', 'Not Yet'], ['pencil', 'Small Changes', 'Worth It']])
   ],
   sketch: () => [
     row('window sketch', dots(4)),

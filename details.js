@@ -1,9 +1,10 @@
 import { createElement as el, Fragment, render, useState, useEffect } from './preact.js';
 import { Icon, Tabs, Background, Interests } from './components.js?v=3';
 import { Carousel } from './feature-carousel.js?v=13';
-import { StepPath, TimeSaved, Traits, Scene, SkillShape } from './graphics.js?v=4';
-import { projects, stories, openCase, searchLink } from './case-studies.js?v=3';
-import { profiles, roles, skills, shape, creativeWork, leadership } from './portfolio-content.js?v=3';
+import { StepPath, TimeSaved, Traits, Scene, SkillShape } from './graphics.js?v=5';
+import { projects, stories, openCase, searchLink } from './case-studies.js?v=4';
+import { Tests, Reflections } from './reflection.js?v=2';
+import { profiles, roles, skills, shape, creativeWork, leadership } from './portfolio-content.js?v=4';
 
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
@@ -215,6 +216,17 @@ function About() {
         }, 'How My Brain Works'),
         el('img', { className: 'cutout', src: './sky-florence-thinking.webp', width: 960, height: 547, alt: 'Sky thinking something over at his laptop', loading: 'lazy' })),
       el('div', { className: 'process' }, el(Traits, { items: traits }))
+    ),
+    el('section', { className: 'wrap', id: 'tests', 'aria-labelledby': 'tests-title' },
+      el(Heading, {
+        id: 'tests-title',
+        intro: 'In December 2026 I took six personality and values tests as an experiment. They’re a snapshot, not a label. Hover over or tap a card for a real moment from work.'
+      }, 'What My Tests Said'),
+      el(Tests, { onOpenCase: id => openCase(findCase(id)) })
+    ),
+    el('section', { className: 'wrap reflections', id: 'reflection', 'aria-labelledby': 'reflection-title' },
+      el(Heading, { id: 'reflection-title', intro: 'Things I’ve been thinking about, from my LinkedIn.' }, 'Weekend Reflection'),
+      el(Reflections)
     ),
     el(Interests)
   );

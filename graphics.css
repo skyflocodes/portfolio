@@ -39,7 +39,6 @@
 .step-path .step-art { margin-bottom: 14px; }
 .step-path h3 { font-size: 1.14rem; text-wrap: balance; }
 .step-path p { max-width: 30ch; margin: 4px auto 0; font-size: .98rem; }
-.step-path strong { display: block; color: var(--ink); font-weight: 650; }
 .time-saved.scene { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 14px var(--gap); width: 100%; margin-top: var(--row); font-size: 1.05rem; }
 .time-saved .scene-head { margin: 0; font-size: 1.12rem; }
 .time-saved .scene-head .icon { width: 44px; height: 44px; }

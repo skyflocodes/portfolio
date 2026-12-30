@@ -1,0 +1,102 @@
+/* The test cards and sticky notes on the About page. */
+.tests, .notes { margin: 0; padding: 0; list-style: none; }
+.tests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.test-card { --ink: #b1c4ff; --deep: #1a2546; --side: clamp(18px, 2vw, 26px); display: grid; perspective: 1300px; cursor: pointer; }
+.test-card:nth-child(3n + 2) { --ink: #9be6d9; --deep: #112c35; }
+.test-card:nth-child(3n) { --ink: #d6baff; --deep: #261f42; }
+.test-side {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 336px;
+  padding: 24px var(--side);
+  color: var(--paper);
+  font: inherit;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 24px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 14%, transparent), transparent 68%), var(--deep);
+  backface-visibility: hidden;
+}
+.test-front { align-items: center; justify-content: center; text-align: center; cursor: inherit; }
+.test-back { transform: rotateY(180deg); padding-bottom: 14px; }
+[data-flipped] > .test-front { transform: rotateY(-180deg); }
+[data-flipped] > .test-back { transform: none; }
+.test-name { color: var(--ink); font-size: 1rem; font-weight: 660; }
+.test-drawing { width: 112px; height: 112px; margin: 22px 0 20px; fill: color-mix(in srgb, var(--ink) 30%, transparent); }
+.test-drawing .line { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 11; }
+.test-drawing circle.line { stroke-width: 3; }
+.test-drawing .dot { fill: color-mix(in srgb, var(--ink) 55%, var(--deep)); }
+.test-drawing .on { fill: var(--ink); }
+.test-drawing .line.on { fill: none; stroke: var(--ink); }
+.test-front strong { font-size: 1.36rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.22; text-wrap: balance; }
+.test-front small { margin-top: 6px; color: var(--copy); font-size: .95rem; }
+.test-lead { margin: auto 0; padding-block: 18px; color: #dfe5f6; font-size: 1.14rem; line-height: 1.5; text-wrap: pretty; }
+.test-lead strong { display: block; margin-bottom: 9px; color: var(--ink); font-size: clamp(2.1rem, 3.4vw, 2.8rem); font-weight: 720; letter-spacing: -.06em; line-height: 1.05; }
+.test-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-inline: -8px;
+  padding: 13px 14px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.test-pair small { display: block; color: var(--copy); font-size: .92rem; }
+.test-pair strong { font-size: 1.09rem; font-weight: 670; letter-spacing: -.02em; line-height: 1.3; }
+.test-pair .icon { color: var(--ink); }
+.study-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; padding: 0; border: 0; background: none; color: var(--sky); font: inherit; font-weight: 650; cursor: pointer; }
+
+/* Sticky notes. New posts wrap onto the next row. */
+.reflections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.reflections .section-heading { align-items: start; flex-direction: column; justify-content: start; }
+.notes { grid-column: 2 / 4; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 26px; align-items: start; padding-top: 10px; }
+.notes li {
+  --ink: #b1c4ff;
+  position: relative;
+  padding: 32px 24px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  border-radius: 5px 5px 26px 5px;
+  background: linear-gradient(165deg, #2b3866, #171f3a);
+  box-shadow: 0 16px 28px #0006;
+  rotate: -1.4deg;
+}
+.notes li:nth-child(3n + 2) { --ink: #d6baff; background: linear-gradient(165deg, #423569, #231b3c); rotate: 1.1deg; }
+.notes li:nth-child(3n) { --ink: #9be6d9; background: linear-gradient(165deg, #1f4951, #122730); rotate: -.6deg; }
+.notes li::before { position: absolute; top: -10px; left: calc(50% - 11px); width: 22px; height: 22px; content: ""; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--ink) 45%); box-shadow: 0 5px 7px #0008; }
+.note-top { display: flex; align-items: center; justify-content: space-between; color: var(--copy); font-size: .94rem; }
+.note-top .icon { width: 30px; height: 30px; color: var(--ink); }
+.notes h3 { margin: 14px 0 10px; font-size: 1.36rem; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+.notes p { margin: 0; color: #d8def0; font-size: 1.03rem; line-height: 1.55; text-wrap: pretty; }
+.notes .takeaway { margin-top: 16px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent); color: var(--paper); }
+.takeaway b { display: block; margin-bottom: 3px; color: var(--ink); font-weight: 670; }
+.notes a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 8px; color: var(--ink); font-weight: 650; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .tests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reflections { grid-template-columns: minmax(0, 1fr); }
+  .notes { grid-column: auto; }
+}
+@media (max-width: 620px) {
+  .tests, .notes { grid-template-columns: minmax(0, 1fr); }
+  .test-side { min-height: 296px; }
+  .test-drawing { width: 96px; height: 96px; margin-block: 16px 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .test-side { transition: transform .5s cubic-bezier(.3, .7, .25, 1) 60ms; }
+  .notes li { transition: rotate .25s, translate .25s; }
+}
+@media (hover: hover) {
+  .test-pair:hover { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+  .notes li:hover { rotate: 0deg; translate: 0 -4px; }
+}
+@media print {
+  .test-card { break-inside: avoid; }
+  .test-back { display: none; }
+}
