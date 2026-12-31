@@ -1,7 +1,8 @@
 import { createElement as element, useEffect, useId, useRef, useState } from './preact.js';
+import { useGlide } from './components.js?v=15';
 
 const EDGE_SLIDES = 2;
-const SLIDE_DURATION = 320;
+const SLIDE_DURATION = 420;
 const DRAG_THRESHOLD = 8;
 const SWIPE_THRESHOLD = 48;
 // How far a flick carries on after the finger lifts, in milliseconds of travel.
@@ -36,7 +37,8 @@ export function Carousel({
   children
 }) {
   const id = useId();
-  const navigationRef = useRef(null);
+  // The highlight moves between the cards the way it does between employers.
+  const navigationRef = useGlide(active, false);
   const gesture = useRef(null);
   const suppressClick = useRef(false);
   const [placement, setPlacement] = useState(() => ({
@@ -165,7 +167,7 @@ export function Carousel({
     }
   }
 
-  // One card per slide. The line in graphics.css joins the active card to the slide.
+  // One card per slide. The lines in graphics.css join the active card to the slide.
   const navigation = element('div', {
     className: 'feature-carousel-nav',
     ref: navigationRef,
@@ -187,7 +189,7 @@ export function Carousel({
     element('svg', { className: 'icon' }, element('use', { href: './icons.svg#' + icon })),
     element('strong', null, title),
     element('span', null, proof));
-  }));
+  }), element('i', { 'aria-hidden': 'true' }));
 
   // Keep both neighboring cards visible while a wrap animates through an edge copy.
   const slides = Array.from({ length: count + 2 * EDGE_SLIDES }, (_, index) => {

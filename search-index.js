@@ -1,5 +1,5 @@
 import { projects, stories } from './case-studies.js?v=13';
-import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=15';
+import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=16';
 
 const sections = [
   ['Work', './work.html', 'case studies', 'case study', 'projects', 'selected work', 'portfolio'],
@@ -178,8 +178,8 @@ for (const topic of interests) {
     topic.description, topic.label, topic.photos.map(photo => photo.alt));
 }
 add('About', 'How I Work', './#approach',
-  'I start with people, look for the root cause, share prototypes early and stay through testing and release.',
-  'feedback demos process');
+  'I start with stakeholders and user data, walk people through a Figma prototype early and stay through testing and release.',
+  'feedback demos process root cause QA UAT testers triage bugs defects');
 add('About', 'How My Brain Works', './about.html#brain',
   'Montessori schooling wired my brain to look for a better way, and Honda’s assembly line showed me how much a little change can save.',
   'problem solving root cause');

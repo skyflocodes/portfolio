@@ -1,5 +1,5 @@
-import './polish.js?v=2';
-import { findMatches, sectionFor } from './search-index.js?v=18';
+import { rollNumbers } from './polish.js?v=3';
+import { findMatches, sectionFor } from './search-index.js?v=20';
 
 const form = document.querySelector('.search-bar');
 const input = form.elements.q;
@@ -123,6 +123,8 @@ form.addEventListener('submit', event => {
     input.focus();
   }
 });
+
+rollNumbers();
 
 input.value = (initial.get('q') || '').trim().slice(0, input.maxLength);
 const destination = sectionFor(input.value);

@@ -1,11 +1,11 @@
-import { arrive } from './polish.js?v=2';
-import { createElement as el, Fragment, render, useState, useEffect } from './preact.js';
-import { Icon, Tabs, Background, Interests, openSchool, linkTo } from './components.js?v=14';
-import { Carousel } from './feature-carousel.js?v=14';
-import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=16';
+import { arrive, roll } from './polish.js?v=3';
+import { createElement as el, Fragment, render, useRef, useState, useEffect } from './preact.js';
+import { Icon, Tabs, Background, Interests, openSchool, linkTo } from './components.js?v=15';
+import { Carousel } from './feature-carousel.js?v=15';
+import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=17';
 import { projects, stories, openCase, openStudy, searchLink } from './case-studies.js?v=13';
-import { Tests, Reflections } from './reflection.js?v=15';
-import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=15';
+import { Tests, Reflections } from './reflection.js?v=16';
+import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=16';
 
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
@@ -88,6 +88,14 @@ function Contributions() {
 
 function Work() {
   const [selected, select] = useState(() => Math.max(0, projects.findIndex(p => p.id === caseId)));
+  const shown = useRef(selected);
+
+  // The chosen slide's number rolls again. Going round the end shows a copy first, so both roll together.
+  useEffect(() => {
+    if (shown.current === selected) return;
+    shown.current = selected;
+    document.querySelectorAll(`[data-project="${projects[selected].id}"] .project-lead strong`).forEach(roll);
+  }, [selected]);
 
   useEffect(() => {
     const project = findCase(caseId);
@@ -134,10 +142,11 @@ function Moments({ items }) {
   );
 }
 
-// A long list starts as headlines. Each one opens to the detail, one at a time.
+// A long list starts as headlines, and each one opens to the detail. Opening one never closes
+// another, so nothing moves out from under the pointer.
 const ResultPicker = ({ items }) => el('ul', { className: 'result-picker' }, items.map(({ value, label, title, detail, projectId }, index) =>
   el('li', { key: title },
-    el('details', { name: 'results', open: !index, className: 'disclosure' },
+    el('details', { open: !index, className: 'disclosure' },
       el('summary', null,
         el('span', { className: 'result-value' }, el('strong', null, value), ' ', label),
         el('b', null, title)),
@@ -165,13 +174,14 @@ function Role({ role }) {
   );
 }
 
-// The tools are visible without opening anything; each skill expands to the proof.
+// The tools are visible without opening anything; each skill expands to the proof. As above, opening
+// one leaves the others alone.
 function Skills() {
   return el('section', { className: 'wrap resume-section', id: 'skills', 'aria-labelledby': 'skills-title' },
     el(Heading, { id: 'skills-title', intro: 'Open a skill for a quick story, or pick a tag to see where I’ve used it.' }, 'Skills and Tools'),
     el('div', { className: 'skill-grid' }, skills.map(skill =>
       el('article', { key: skill.id, className: 'skill' },
-        el('details', { id: 'skill-panel-' + skill.id, name: 'skills', className: 'disclosure' },
+        el('details', { id: 'skill-panel-' + skill.id, className: 'disclosure' },
           el('summary', null,
             el('span', { className: 'skill-icon' }, el(Icon, { name: skill.icon })),
             el('h3', null, skill.title, ' ', el('small', null, skill.lead))),

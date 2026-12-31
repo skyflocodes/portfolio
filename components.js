@@ -1,6 +1,7 @@
 import { createElement as el, useCallback, useEffect, useLayoutEffect, useRef, useState } from './preact.js';
 import { openCase, openStudy, projects, stories } from './case-studies.js?v=13';
-import { interests, schools } from './portfolio-content.js?v=15';
+import { rollNumbers } from './polish.js?v=3';
+import { interests, schools } from './portfolio-content.js?v=16';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -50,8 +51,8 @@ function usePanelTransition(active, ref) {
 }
 
 // The highlight glides to the chosen tab. It stretches on the way and settles with a small squash.
-// The panel below slides in from the same side.
-function useGlide(active) {
+// The panel below slides in from the same side, unless it has a movement of its own.
+export function useGlide(active, movesPanel = true) {
   const list = useRef(null);
   const last = useRef(null);
   const glide = useRef(null);
@@ -75,12 +76,23 @@ function useGlide(active) {
       { translate: '0 0', scale: '.97 1.05', easing: 'ease-in-out', offset: .78 },
       { translate: '0 0', scale: '1 1' }
     ], { duration: 420, pseudoElement: '::before' });
+    if (!movesPanel) return;
     const side = previous.compareDocumentPosition(tab) & Node.DOCUMENT_POSITION_FOLLOWING ? 1 : -1;
     document.getElementById(tab.getAttribute('aria-controls')).animate(
       [{ translate: side * 36 + 'px' }, { translate: '0' }],
       { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
   }, [active]);
   return list;
+}
+
+// Numbers in a panel roll again each time it is opened. The first time, the page does it.
+function useRolling(active, panel) {
+  const shown = useRef(active);
+  useEffect(() => {
+    if (shown.current === active) return;
+    shown.current = active;
+    rollNumbers(document.getElementById(panel));
+  }, [active]);
 }
 
 // Open the same tab for a shared result URL as for a selection on the page.
@@ -105,6 +117,7 @@ export function Tabs({ id, label, items, className, renderTab, children }) {
   const panels = useRef(null);
   const measure = usePanelTransition(active, panels);
   const glide = useGlide(active);
+  useRolling(active, `${id}-panel-${items[active].id}`);
 
   function select(index) {
     if (index === active) return;
@@ -217,6 +230,7 @@ export function Background({ creative, leadership }) {
   const panels = useRef(null);
   const measure = usePanelTransition(active, panels);
   const glide = useGlide(active);
+  useRolling(active, active);
   const content = { education: el(Education), creative, leadership };
 
   useEffect(() => {

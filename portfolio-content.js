@@ -137,8 +137,8 @@ export const roles = [
     "summary": "I built a web app that gave everyone on the Legal team back almost an hour a day, plus tools for HR and long-term care.",
     "results": [
       {
-        "value": "4.75 hrs",
-        "label": "saved per person, every week",
+        "value": "95%",
+        "label": "less time on the task",
         "title": "Legal Workflow Automation",
         "projectId": "legal",
         "detail": "I was asked to fix a laggy upload. Instead of patching it, I looked for the root cause: the software uploaded to the cloud after every action. I built an app that uploads once, at the end, cutting roughly an hour a day to 15 minutes a week for everyone on the Legal team. When I left, they gave me a handwritten thank-you certificate for the time it saved them."

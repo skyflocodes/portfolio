@@ -1,6 +1,6 @@
 // "What My Tests Said" and "Weekend Reflection" on the About page. Styles are in reflection.css.
 import { createElement as el, render, useEffect, useRef, useState } from './preact.js';
-import { Icon } from './components.js?v=14';
+import { Icon } from './components.js?v=15';
 import { openStudy } from './case-studies.js?v=13';
 
 // To add a post, put it at the top of this list.

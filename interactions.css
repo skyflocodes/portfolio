@@ -44,7 +44,7 @@
   .result:hover { border-color: var(--ink); }
   .shelf.shelf > :hover { background-color: color-mix(in srgb, var(--ink) 11%, transparent); }
   /* Keeps the pointer on a card that has just lifted off it. */
-  .feature-carousel-step::before { position: absolute; inset: 100% 0 -6px; content: ""; }
+  .feature-carousel-step:not([aria-pressed="true"])::before { position: absolute; inset: 100% 0 -6px; content: ""; }
   .feature-carousel-step:not([aria-pressed="true"]):hover { translate: 0 -4px; }
   .role-tabs [aria-selected="false"]:hover { translate: 0 -4px; }
   .tag { transition: translate var(--ease), background-color var(--ease), border-color var(--ease); }
@@ -58,8 +58,8 @@
   [data-position="next"] .feature-carousel-preview:hover .feature-carousel-preview-arrow .icon { translate: 3px 0; }
 
   /* Steps, rows and lists */
-  .step-art { transition: scale var(--spring); }
-  .steps li:hover .step-art { scale: 1.07; }
+  .process .step-art { transition: scale var(--spring); }
+  .process summary:hover .step-art { scale: 1.07; }
   .skill-icon { transition: scale var(--spring), rotate var(--spring); }
   .skill:hover .skill-icon { scale: 1.08; rotate: -6deg; }
   .results strong, .results h4 { transition: translate var(--ease), color var(--ease); }

@@ -1,6 +1,6 @@
 // Animated graphics for the Work, Experience and About pages. Styles are in graphics.css.
 import { createElement as el, useEffect, useRef } from './preact.js';
-import { Icon } from './components.js?v=14';
+import { Icon } from './components.js?v=15';
 
 const row = (name, ...children) => el('div', { className: name }, ...children);
 
@@ -45,8 +45,8 @@ const scenes = {
     row('compare', el('b', null, 'Before'), row('clicks', dots(6))),
     row('compare after', el('b', null, 'After'), row('clicks', dots(4), el(Icon, { name: 'check' })))
   ],
-  workflow: () => [
-    row('scene-head', el(Icon, { name: 'stopwatch' }), 'Per Person, Every Week'),
+  workflow: (heading = 'Per Person, Every Week') => [
+    row('scene-head', el(Icon, { name: 'stopwatch' }), heading),
     row('compare', el('b', null, 'Before'), el('em', null, 'About 5 hrs'), row('bar', el('i'))),
     row('compare after', el('b', null, 'After'), el('em', null, '15 min'), row('bar', el('i')))
   ],
@@ -85,5 +85,6 @@ export function Scene({ type }) {
 // The Legal result again, across the full width of the Simcoe card.
 export function TimeSaved() {
   return el('div', { className: 'scene time-saved', ref: usePauseAway(), role: 'img',
-    'aria-label': 'Each person’s weekly time on the Legal task went from about 5 hours to 15 minutes.' }, ...scenes.workflow());
+    'aria-label': '4.75 hours saved per person, every week. The Legal task went from about 5 hours to 15 minutes.' },
+  ...scenes.workflow(el('span', null, el('strong', null, '4.75 hrs'), ' saved per person, every week')));
 }

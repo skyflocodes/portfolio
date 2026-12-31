@@ -58,18 +58,15 @@ document.addEventListener('click', event => {
   }, 3600);
 });
 
-// Runs once, the first time something is properly on screen.
-function onFirstView(element, action) {
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    action();
-  }, { threshold: .35 }).observe(element);
-}
-
 // Each digit rolls once around, like an odometer, and lands on the number it started from.
-function roll(strong) {
+export function roll(strong) {
+  if (calm.matches) return;
   const text = strong.firstChild;
+  // Already rolling: start this one over.
+  if (text.nodeName === 'BDI') {
+    for (const animation of text.getAnimations({ subtree: true })) animation.currentTime = 0;
+    return;
+  }
   if (!/\d/.test(text.data)) return;
   // bdi, because the lists already style their spans.
   const parts = document.createElement('bdi');
@@ -87,22 +84,42 @@ function roll(strong) {
     .then(() => parts.replaceWith(text));
 }
 
+// Numbers roll as soon as they can be seen: when a page opens, and again whenever a tab brings
+// them back. Scrolling past them does not set them off again.
+const NUMBERS = '.home .results-grid strong, .role-card strong, .strength strong, .education-record strong, .proof strong, [data-current] .project-lead strong';
+const unseen = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    unseen.unobserve(target);
+    roll(target);
+  }
+}, { threshold: .6 });
+export function rollNumbers(root = document) {
+  for (const strong of root.querySelectorAll(NUMBERS)) {
+    unseen.unobserve(strong);
+    unseen.observe(strong);
+  }
+}
+// The browser's Back button can bring a page back without loading it again.
+addEventListener('pageshow', event => { if (event.persisted) rollNumbers(); });
+// Pop-ups count as opening too.
+document.addEventListener('toggle', event => {
+  if (event.newState === 'open') event.target.querySelectorAll('.study-lead strong').forEach(roll);
+}, true);
+
+// Runs once, as soon as the top of something is properly on screen, however tall it is.
+function onFirstView(element, action) {
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    action();
+  }, { rootMargin: '0px 0px -15%' }).observe(element);
+}
+
 // Every page calls this once its content is in place.
 export function arrive() {
   if (calm.matches) return;
-
-  // Numbers only roll on the first look at a page, not every time someone comes back to it.
-  const seen = 'rolled ' + document.title;
-  let again;
-  try {
-    again = sessionStorage.getItem(seen);
-    sessionStorage.setItem(seen, 'yes');
-  } catch { /* Without storage they just roll again. */ }
-  if (!again) {
-    for (const group of document.querySelectorAll('.home .results-grid, .strength ul, .result-picker')) {
-      onFirstView(group, () => group.querySelectorAll('strong').forEach(roll));
-    }
-  }
+  rollNumbers();
 
   // Questions, skills, test cards and notes arrive one after another, unless they are already on screen.
   for (const group of document.querySelectorAll('.home .ask ul, .skill-grid, .tests, .notes')) {
