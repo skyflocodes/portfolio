@@ -139,32 +139,8 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.school-wordmarks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 15px;
-}
-.school-wordmarks span {
-  display: grid;
-  place-items: center;
-  min-height: 55px;
-  padding: 9px;
-  border: 1px solid #d4dafa;
-  border-radius: 10px;
-  background: #f0f2fb;
-}
-.school-wordmarks img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 144px;
-  max-height: 34px;
-  object-fit: contain;
-}
 @media print {
-  .campus-photo,
-  .school-wordmarks {
+  .campus-photo{
     display: none;
   }
 }
@@ -373,25 +349,6 @@ dialog form {
     border-radius: 6pt;
   }
 }
-.profile-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 23px;
-}
-.profile-options .button {
-  font-weight: 550;
-}
-.profile-options [aria-pressed=true] {
-  background: linear-gradient(145deg, #e5ebff, #b9c9ff);
-  color: #15203d;
-  border-color: #e5edff;
-}
-@media (max-width: 680px) {
-  .profile-options {
-    margin-bottom: 18px;
-  }
-}
 .monitor {
   background: radial-gradient(ellipse at 55% 76%, #496184, #22314c 60%, #172033);
 }
@@ -407,56 +364,11 @@ dialog form {
 .education-record {
   padding: 0;
 }
-.education-degree {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: center;
-}
-.education-degree h3 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  margin: 8px 0 6px;
-}
-.degree-record {
-  border-left: 1px solid #b6c8ff3d;
-  padding-left: clamp(16px, 3vw, 30px);
-}
-.degree-year {
-  font-weight: 650;
-  line-height: 1.3;
-}
-.education-path {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.education-path {
-  border-top: 1px solid var(--line);
-}
-.education-path article + article {
-  border-left: 1px solid var(--line);
-}
-.education-path h3 {
-  font-size: clamp(1.35rem, 2.75vw, 2rem);
-  margin: 7px 0 9px;
-}
-@media screen and (max-width: 640px) {
-  .education-degree,
-  .education-path {
-    grid-template-columns: 1fr;
-  }
-  .education-path article + article {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-}
 @media print {
   .background-panel {
     margin-top: 0;
     padding: 0;
     border: 0;
-  }
-  .background-panel .profile-options {
-    display: none;
   }
   .background-panel .background-section[hidden] {
     display: block !important;
@@ -470,28 +382,8 @@ dialog form {
   .background-section {
     padding-top: 12pt;
   }
-  .education-degree {
-    background: #fff;
-    padding: 7pt;
-    gap: 7pt;
-  }
-  .education-degree h3,
-  .education-path h3 {
-    font-size: 11pt;
-    margin: 2pt 0;
-  }
   .education-record {
     padding: 0;
-  }
-  .education-path article {
-    padding: 7pt;
-  }
-  .education-degree,
-  .education-path article {
-    break-inside: avoid;
-  }
-  .degree-year {
-    font-size: 10pt;
   }
 }
 @media screen {
@@ -571,107 +463,9 @@ dialog form {
   .background-panel :is(a,button):focus-visible {
     outline-color: var(--surface-link);
   }
-  .western-story {
-    border-top: 1px solid var(--line);
-  }
-  .western-milestones {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding: 0;
-    margin: 18px 0 0;
-    list-style: none;
-  }
-  .western-milestones li {
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
-  .western-milestones h4 {
-    margin: 9px 0 4px;
-  }
-  .western-milestones p {
-    line-height: 1.5;
-  }
-  .education-path .education-honour {
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
   .background-panel .campus-photo-credit a:focus-visible {
     outline-color: #f4f7ff;
   }
-}
-@media screen and (max-width: 700px) {
-  .western-milestones {
-    grid-template-columns: 1fr;
-  }
-  .western-milestones li {
-    display: flex;
-    gap: 12px;
-    align-items: start;
-  }
-  .western-milestones h4 {
-    margin-top: 1px;
-  }
-}
-@media print {
-  .western-milestones {
-    margin: 4pt 0;
-    padding-left: 11pt;
-  }
-  .western-milestones li {
-    break-inside: avoid;
-  }
-  .western-milestones h4 {
-    margin: 4pt 0 1pt;
-  }
-}
-.content-browser {
-  --choice-accent: #c1cfff;
-  grid-template-columns: minmax(214px, .7fr) minmax(0, 1.95fr);
-  align-items: start;
-  gap: clamp(10px, 1.5vw, 18px);
-}
-.content-choices {
-  gap: 6px;
-  padding: 7px;
-  border: 1px solid #aabcf12b;
-  border-radius: 20px;
-  background: linear-gradient(155deg, #22263e, #171a2a);
-}
-.content-choices button {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-width: 0;
-  min-height: 53px;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 13px;
-  color: #dbe2f7;
-  background: transparent;
-  text-align: left;
-  font-size: .94rem;
-  font-weight: 650;
-  line-height: 1.28;
-  cursor: pointer;
-}
-.content-choices button:hover {
-  border-color: #b8cbff2b;
-  background: #c0d4ff13;
-}
-.content-choices button[aria-selected=true] {
-  color: #fff;
-  border-color: #bccbff75;
-  background: linear-gradient(137deg, #6273ab61, #4c4d775c);
-  box-shadow: inset 3px 0 var(--choice-accent), inset 0 1px #eef4ff29, 0 4px 14px #080b1c30;
-}
-.content-choices small {
-  display: block;
-  margin-top: 4px;
-  color: #b9c4e2;
-  font-size: .8rem;
-  font-weight: 400;
 }
 .content-panes,
 .content-pane-area {
@@ -713,12 +507,6 @@ dialog form {
 .education-record .campus-photo img {
   height: clamp(124px, 17vw, 200px);
 }
-.education-record .western-story {
-  padding: 3px clamp(20px, 3.6vw, 38px);
-}
-.education-record .western-story .disclosure-body {
-  padding-bottom: 20px;
-}
 dialog {
   overscroll-behavior: contain;
 }
@@ -732,26 +520,8 @@ dialog {
     transform: translateY(0);
   }
 }
-@media (max-width: 720px) {
-  .content-browser {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 575px) {
-  .content-choices button {
-    gap: 6px;
-    padding: 8px;
-    font-size: .86rem;
-  }
-  .content-choices small {
-    font-size: .73rem;
-  }
-}
 @media print {
-  .content-browser {
-    display: block;
-  }
-  .content-choices,
+  
   .disclosure > summary {
     display: none;
   }
@@ -809,7 +579,7 @@ dialog {
     --section-dark-rim: radial-gradient(ellipse 68% 16px at 35% 0, #e7eeff89, transparent 100%);
     --section-control-rim: radial-gradient(ellipse 72% 8px at 38% 0, #e9efff98, transparent 100%);
   }
-  .portfolio-site :is(.project-feature,.experience-card,.content-choices,dialog) {
+  .portfolio-site :is(.project-feature,.experience-card,dialog) {
     --glass-start: #252d4adc;
     --glass-end: #111d30e3;
     --glass-edge-color: #6f9dc25e;
@@ -845,23 +615,12 @@ dialog {
     box-shadow: inset 0 1px #f6f3ff42, inset 0 -1px #91c9da30, 0 5px 12px #0a102738;
     background: var(--section-control-rim), linear-gradient(150deg, #566c9d75, #24365364), var(--section-dark-backing, #0a132039);
   }
-  .portfolio-site .interest-options .button,
-  .portfolio-site .background-panel .profile-options .button {
+  .portfolio-site .interest-options .button{
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .portfolio-site .interest-options .button:hover {
     background: var(--section-control-rim), linear-gradient(150deg, #8296c596, #475f8191), var(--section-dark-backing, #0a132039);
-  }
-  .portfolio-site .content-choices button[aria-selected=true] {
-    background: var(--section-control-rim), linear-gradient(145deg, #839ed977, #3f56816b 62%, #49868d66);
-    border-color: #e1e8ffc4 #afc5ee78 #91ccc970 #d8e0ffc4;
-  }
-  .portfolio-site .content-choices button[aria-selected=true] {
-    box-shadow: inset 2px 0 var(--choice-accent), inset 0 1px #eff6ff73, 0 5px 14px #05082056;
-  }
-  .portfolio-site .background-panel .profile-options .button:hover {
-    background: var(--section-light-rim), linear-gradient(145deg, #fffffff5, #f4faffab);
   }
 }
 
@@ -905,8 +664,6 @@ dialog {
   }
   .portfolio-site .project-copy p:not(.eyebrow) { margin-bottom: 10px; }
   .portfolio-site .project-copy .button { margin-top: auto; }
-  .portfolio-site .content-choices button { padding-block: 14px; }
-  .education-degree .education-honour { margin-top: 10px; font-weight: 700; }
 }
 
 @media screen and (max-width: 760px) {
@@ -919,7 +676,7 @@ dialog {
   .feature-carousel-preview-label { display: none; }
 }
 
-.portfolio-site :is(.button, .content-choices button) {
+.portfolio-site :is(.button) {
   transition: background-color var(--motion-control) var(--motion-ease),
     border-color var(--motion-control) var(--motion-ease),
     color var(--motion-control) var(--motion-ease),
@@ -1169,19 +926,6 @@ dialog {
 
 }
 
-@media screen and (max-width: 620px) {
-  .background-panel .profile-options {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .background-panel .profile-options .button {
-    text-align: center;
-  }
-
-}
-
 @media screen and (max-width: 575px) {
   .portfolio-site .feature-carousel {
     --feature-peek: clamp(29px, 8vw, 40px);
@@ -1261,9 +1005,7 @@ dialog {
 
   /* Inset cards inside panels use the same recipe as the career and responsibility tiles. */
   .portfolio-site.portfolio-site .background-panel :is(
-    .education-record,
-    .western-milestones li,
-    .western-milestones li:nth-child(n)) {
+    .education-record) {
     border-color: #c3d1f55c #94acd53d #88add33b #c3d1f559;
     background:
       var(--section-control-rim),
@@ -1274,15 +1016,6 @@ dialog {
   }
 
   .portfolio-site .background-panel .education-record { overflow: hidden; }
-  .portfolio-site.portfolio-site .background-panel .education-degree { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-
-  .portfolio-site.portfolio-site .background-panel :is( .western-milestones li:nth-child(3)) {
-    background: var(--section-control-rim), linear-gradient(149deg, #6a55914d, #1d163157);
-  }
-
-  .portfolio-site.portfolio-site .background-panel :is( .western-milestones li:nth-child(2)) {
-    background: var(--section-control-rim), linear-gradient(149deg, #4a8a874d, #10292a57);
-  }
 
   /* Small text details that were hard-coded for a light background. */
   .portfolio-site :is(.about-story, .background-panel, .interests .interest-feature) .eyebrow { color: #bec6e2; }
@@ -1294,32 +1027,26 @@ dialog {
     line-height: 1.1;
     letter-spacing: -.05em;
   }
-  .portfolio-site .background-panel .degree-name,
-  .portfolio-site .background-panel .degree-year { color: #f3f5ff; }
-  .portfolio-site :is(.education-degree, .education-path) .education-honour { color: #a9e8dc; }
-  .portfolio-site .western-milestones .glyph {
-    color: var(--surface-link);
-    background: linear-gradient(148deg, #9dbbff27, #98a4f311);
-    border-color: #c4d2ff35;
-  }
   .portfolio-site .interest-feature .interest-media { box-shadow: 0 0 0 1px #d9e2ff40, 0 10px 24px #02071450; }
-
-  /* Tabs and toggles in the old light style now use the dark controls. */
-  .portfolio-site .background-panel .profile-options .button {
-    color: #e9eeff;
-    border-color: #d9dfff73 #aec0ed58 #879ac953 #d8e7ff85;
-    background: var(--section-control-rim), linear-gradient(150deg, #566c9d75, #24365364);
-    box-shadow: inset 0 1px #f6f3ff42, inset 0 -1px #91c9da30, 0 5px 12px #0a102738;
-  }
-  .portfolio-site .background-panel .profile-options .button:hover {
-    background: var(--section-control-rim), linear-gradient(150deg, #8296c596, #475f8191);
-  }
-  .portfolio-site .background-panel .profile-options .button[aria-pressed="true"],
-  .portfolio-site .interest-options .button[aria-selected="true"] {
+  /* The highlight is a layer of its own, so it can glide from tab to tab. */
+  .portfolio-site :is( .interest-options .button):is([aria-selected="true"], [aria-pressed="true"]) {
+    position: relative;
+    isolation: isolate;
     color: #fff;
-    border-color: #e1e8ffc4 #afc5ee78 #91ccc970 #d8e0ffc4;
-    background: var(--section-control-rim), linear-gradient(145deg, #839ed977, #3f56816b 62%, #49868d66);
-    box-shadow: inset 0 -2px #b3d4ee, inset 0 1px #eff6ff73, 0 5px 14px #05082056;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    &::before {
+      position: absolute;
+      z-index: -1;
+      inset: -1px;
+      content: "";
+      border: 1px solid;
+      border-color: #e1e8ffc4 #afc5ee78 #91ccc970 #d8e0ffc4;
+      border-radius: inherit;
+      background: var(--section-control-rim), linear-gradient(145deg, #839ed977, #3f56816b 62%, #49868d66);
+      box-shadow: inset 0 -2px #b3d4ee, inset 0 1px #eff6ff73, 0 5px 14px #05082056;
+    }
   }
 
   /* Contribution example picker on a dark panel. */
@@ -1374,17 +1101,6 @@ dialog {
 
   /* Experience: employers across the top, results first in the card. */
   .portfolio-site .role-browser { display: block; }
-  .portfolio-site .role-browser .content-choices {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 14px;
-    padding: 6px;
-    border-radius: 20px;
-  }
-  .portfolio-site .role-browser .content-choices button { min-height: 60px; padding: 10px calc(var(--inset) - 7px); }
-  .role-browser .content-choices button > span { display: grid; gap: 2px; }
-  .role-browser .content-choices small { font-size: .82rem; }
   .portfolio-site .role-card { --row: clamp(30px, 3.4vw, 46px); padding: clamp(24px, 3.4vw, 46px) var(--inset); }
   /* Title, summary, results and details all sit on the same three columns. */
   .role-card header, .results li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px var(--gap); align-items: baseline; }
@@ -1392,6 +1108,14 @@ dialog {
   .role-card h2 small { display: block; margin-top: 6px; color: var(--copy); font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; }
   .role-card .role-summary { margin: 0; color: #e1e6f7; font-size: clamp(1.08rem, 1.5vw, 1.22rem); line-height: 1.6; }
   .role-card header p, .results li > div { grid-column: span 2; }
+  /* A band across the card, so its three columns line up with the rest of the page. */
+  .moments { margin-top: var(--row); }
+  .moments h3 { margin: 0 0 16px; font-size: 1.12rem; font-weight: 650; letter-spacing: -.02em; }
+  :is(.moments, .education-record) .result strong { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
+  :is(.moments, .education-record) .result:nth-child(n) .result-art { width: clamp(32px, 3.3vw, 40px); height: auto; aspect-ratio: 1; }
+  :is(.moments, .education-record) .result { color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 28px; margin-bottom: 14px; }
+  .portfolio-site .title-row .section-heading { margin-bottom: 0; }
   .results { margin-top: var(--row); padding-top: 26px; border-top: 1px solid #d4e5ff33; }
   .results h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 650; letter-spacing: -.02em; }
   .results ul { margin: 0; padding: 0; list-style: none; }
@@ -1408,6 +1132,16 @@ dialog {
   .results li:nth-child(3n + 2) strong { color: #9be6d9; }
   .results li:nth-child(3n) strong { color: #d6baff; }
   .results h4 { margin: 0 0 4px; color: #f5f6ff; font-size: 1.08rem; font-weight: 650; letter-spacing: -.02em; }
+
+  /* London Hydro's results: headlines that open to the detail. */
+  .results .result-picker li { display: block; padding: 0; }
+  .result-picker summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 22px; gap: 4px var(--gap); min-height: 74px; }
+  .result-picker .result-value { color: #d4daed; font-weight: 450; line-height: 1.4; }
+  .result-picker .result-value strong { font-size: clamp(1.45rem, 2.2vw, 1.85rem); }
+  .result-picker summary b { grid-column: 2 / 4; color: #f5f6ff; font-size: 1.12rem; font-weight: 650; letter-spacing: -.02em; }
+  .result-picker .disclosure-body { padding: 0 calc(22px + var(--gap)) 22px calc((100% - 22px) / 3); }
+  .result-picker .disclosure-body > .case-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 4px; color: var(--sky); font-weight: 600; text-decoration: none; }
+  .result-picker .disclosure-body > .case-link .icon { width: 15px; height: 15px; }
 
   /* Skills: six areas in one panel, each opening to the full story. */
   .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #a9b8f04d; border-radius: 24px; background: linear-gradient(100deg, #1a2546, #112b36 50%, #261f42); }
@@ -1451,26 +1185,9 @@ dialog {
     background: none;
     box-shadow: none;
   }
-  .portfolio-site .background-panel .profile-options { margin-bottom: 26px; gap: 10px; }
-  .portfolio-site .background-panel .profile-options .button { min-height: 48px; padding-inline: 22px; font-size: 1.02rem; }
   /* The selected tab already names the section on screen. */
   .background-panel .section-heading { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
   .portfolio-site .education-record { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); border-radius: 25px; }
-  .portfolio-site .education-record > :is(.western-story, .education-path) { grid-column: 1 / -1; }
-  .portfolio-site .education-degree { grid-area: 1 / 1; display: block; align-self: center; padding: clamp(24px, 3.4vw, 46px) var(--inset); }
-  .portfolio-site .education-degree .degree-record { display: flex; align-items: baseline; gap: 10px; margin-top: 16px; padding: 0; border: 0; color: var(--muted); }
-  .portfolio-site .education-degree .degree-year { font-size: 1rem; }
-  .portfolio-site .education-degree .education-honour { font-size: 1.12rem; }
-  .portfolio-site .education-record > .western-story { padding-inline: var(--inset); }
-  .portfolio-site .education-path article { padding: clamp(24px, 3.4vw, 46px) var(--inset); }
-  /* The course spans the row above, its description lined up with the right-hand column. */
-  .portfolio-site .education-path .education-course { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-inline: 0; }
-  .education-course > * { margin: 0; padding-inline: var(--inset); }
-  .education-course h3 { text-wrap: balance; }
-  @media (min-width: 641px) {
-    .education-path .education-course { border-bottom: 1px solid var(--line); }
-    .education-path .education-course + article { border-left: 0; }
-  }
   .portfolio-site .interest-feature .interest-media, .portfolio-site .interest-feature .interest-photos { background: #16203a; }
   .portfolio-site .education-record .campus-photo { grid-area: 1 / 2; min-height: 290px; border: 0; }
   .portfolio-site .education-record .campus-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -1482,11 +1199,13 @@ dialog {
   .feature-carousel-preview .feature-carousel-preview-icon { display: none; }
   .portfolio-site .section-heading { padding-inline: 0; }
   .portfolio-site .project-copy > .button { align-self: flex-start; }
-  .portfolio-site .background-panel .profile-options .button { padding-inline: 8px; font-size: .92rem; overflow-wrap: normal; }
-  .portfolio-site .role-browser .content-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .role-card header, .results li { display: block; }
   .role-card header p { padding-top: 14px; }
   .results li > div { padding-top: 12px; }
+  .result-picker summary { grid-template-columns: minmax(0, 1fr) 22px; padding-block: 14px; }
+  .result-picker summary b { grid-area: 2 / 1; }
+  .result-picker summary::after { grid-area: 1 / 2 / 3; }
+  .result-picker .disclosure-body { padding: 0 0 18px; }
   .skill-grid { grid-template-columns: minmax(0, 1fr); }
   .skill-grid .skill { padding-block: 24px; }
   .skill-grid .skill:nth-child(even) { border-left: 0; }
@@ -1494,6 +1213,60 @@ dialog {
   .skill-grid .skill .tags, .portfolio-site .skill-grid .disclosure-body { margin-left: 0; }
   .portfolio-site .about-story { grid-template-columns: minmax(0, 1fr); }
   .portfolio-site .education-record { grid-template-columns: minmax(0, 1fr); }
-  .portfolio-site .education-degree { grid-area: auto; }
   .portfolio-site .education-record .campus-photo { grid-area: auto; order: -1; min-height: 170px; }
+}
+
+@media screen and (min-width: 761px) {
+  /* Text starts on the same three columns as the rest of the card, with a divider before each one. */
+  .moments .shelf.shelf {
+    --mid: calc(1.05 * var(--gap));
+    --column: calc((100% - 2 * var(--inset) + var(--gap)) / 3);
+    grid-template-columns: calc(var(--inset) + var(--column) - var(--mid)) var(--column) minmax(0, 1fr);
+    margin-inline: calc(-1 * var(--inset));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .moments .shelf.shelf > :nth-child(n) { border-radius: 0; }
+}
+
+/* ------------------------------------------------------------------
+   Education, creative work and leadership: the same cards, panels and
+   tiles as the rest of the site.
+   ------------------------------------------------------------------ */
+@media screen {
+  .background-panel .interest-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .education-record { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); overflow: hidden; border: 1px solid #a9b8f04d; border-radius: 24px; background: linear-gradient(120deg, #1f2c55, #14203c 60%); }
+  .degree { --case-ink: #b1c4ff; position: relative; z-index: 1; align-self: center; padding: clamp(28px, 3.6vw, 50px) 0 clamp(28px, 3.6vw, 50px) var(--inset); }
+  .degree p { margin: 0; }
+  .degree .project-lead strong { font-size: clamp(2.1rem, 4.2vw, 3.5rem); }
+  .degree .project-lead span { display: block; margin-top: 8px; }
+  .degree > p + p { max-width: 44ch; margin-top: 16px; color: #d4daed; font-size: 1.05rem; line-height: 1.65; }
+  .degree .button { margin-top: 22px; }
+  /* The photo fades into the panel. */
+  .portfolio-site .education-record .campus-photo { min-height: 330px; border: 0; background: none; }
+  .portfolio-site .education-record .campus-photo img { position: absolute; inset: 0; width: 100%; height: 100%; mask: linear-gradient(to right, transparent, #000 42%); }
+  .portfolio-site .education-record .shelf.shelf { grid-column: 1 / -1; border-width: 1px 0 0; border-radius: 0; }
+  .portfolio-site .education-record .shelf.shelf > * { border-radius: 0; }
+  .tiles { margin: 0; padding: 0; list-style: none; }
+  .tiles .skill { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .tiles p { max-width: 52ch; margin: 12px 0 0; color: #d4daed; line-height: 1.6; }
+  .tiles .case-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 6px; color: var(--ink); font-weight: 650; text-decoration: none; }
+  .tiles .case-link::after { position: absolute; inset: 0; content: ""; }
+  .tiles .case-link .icon { width: 15px; height: 15px; }
+  .tiles .skill:has(.case-link:hover) { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+  .school-logos { display: flex; gap: 10px; margin-top: 10px; }
+  .school-logos img { box-sizing: content-box; width: auto; height: 34px; padding: 10px 16px; border-radius: 12px; background: #f0f2fb; }
+}
+@media screen and (max-width: 760px) {
+  .background-panel .interest-options .button { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 4px; font-size: .92rem; text-align: center; }
+  .education-record { grid-template-columns: minmax(0, 1fr); }
+  .degree { padding: 6px var(--inset) 26px; }
+  .portfolio-site .education-record .campus-photo { order: -1; min-height: 210px; }
+  .portfolio-site .education-record .campus-photo img { mask: linear-gradient(#000 55%, transparent); }
+  .portfolio-site .education-record .campus-photo-credit { top: 9px; bottom: auto; font-size: .68rem; }
+  .portfolio-site .education-record .shelf.shelf { gap: 10px; padding: 0 var(--inset) var(--inset); border: 0; background: none; }
+  .portfolio-site .education-record .shelf.shelf > * { border-radius: 20px; }
+}
+@media screen and (min-width: 761px) and (max-width: 980px) {
+  .education-record .result strong { font-size: 1.32rem; }
 }

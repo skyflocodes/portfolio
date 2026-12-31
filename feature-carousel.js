@@ -3,7 +3,9 @@ import { createElement as element, useEffect, useId, useRef, useState } from './
 const EDGE_SLIDES = 2;
 const SLIDE_DURATION = 320;
 const DRAG_THRESHOLD = 8;
-const SWIPE_THRESHOLD = 36;
+const SWIPE_THRESHOLD = 48;
+// How far a flick carries on after the finger lifts, in milliseconds of travel.
+const FLICK_GLIDE = 99;
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function wrapIndex(index, count) {
@@ -78,6 +80,9 @@ export function Carousel({
       limit: event.currentTarget.clientWidth * 0.17,
       startX: event.clientX,
       startY: event.clientY,
+      lastX: event.clientX,
+      lastTime: event.timeStamp,
+      speed: 0,
       dragging: false
     };
   }
@@ -101,8 +106,16 @@ export function Carousel({
       setPlacement(current => ({ ...current, instant: false }));
     }
     event.preventDefault();
+    const elapsed = event.timeStamp - start.lastTime;
+    if (elapsed > 0) {
+      start.speed = (event.clientX - start.lastX) / elapsed;
+      start.lastX = event.clientX;
+      start.lastTime = event.timeStamp;
+    }
     // Only move the track during a drag. No per-pixel layout reads or React renders.
-    const distance = Math.max(-start.limit, Math.min(offset, start.limit));
+    // Past the limit it keeps following, with more and more resistance.
+    const extra = Math.max(0, Math.abs(offset) - start.limit);
+    const distance = Math.sign(offset) * (Math.min(Math.abs(offset), start.limit) + extra * start.limit / (extra + 3 * start.limit));
     event.currentTarget.style.setProperty('--feature-drag', distance + 'px');
   }
 
@@ -115,9 +128,11 @@ export function Carousel({
     if (!start.dragging || event.type !== 'pointerup') return;
 
     suppressClick.current = true;
-    const offset = event.clientX - start.startX;
-    if (Math.abs(offset) >= SWIPE_THRESHOLD) {
-      onSelect(offset < 0 ? next : previous);
+    // A quick flick counts as much as a long drag, and flicking back cancels.
+    const speed = event.timeStamp - start.lastTime > 80 ? 0 : start.speed;
+    const landing = event.clientX - start.startX + speed * FLICK_GLIDE;
+    if (Math.abs(landing) >= SWIPE_THRESHOLD && landing < 0 === event.clientX < start.startX) {
+      onSelect(landing < 0 ? next : previous);
     }
   }
 

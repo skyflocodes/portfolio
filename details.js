@@ -1,10 +1,11 @@
+import { arrive } from './polish.js?v=2';
 import { createElement as el, Fragment, render, useState, useEffect } from './preact.js';
-import { Icon, Tabs, Background, Interests } from './components.js?v=3';
-import { Carousel } from './feature-carousel.js?v=13';
-import { StepPath, TimeSaved, Traits, Scene, SkillShape } from './graphics.js?v=5';
-import { projects, stories, openCase, searchLink } from './case-studies.js?v=4';
-import { Tests, Reflections } from './reflection.js?v=2';
-import { profiles, roles, skills, shape, creativeWork, leadership } from './portfolio-content.js?v=4';
+import { Icon, Tabs, Background, Interests, openSchool, linkTo } from './components.js?v=14';
+import { Carousel } from './feature-carousel.js?v=14';
+import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=16';
+import { projects, stories, openCase, openStudy, searchLink } from './case-studies.js?v=13';
+import { Tests, Reflections } from './reflection.js?v=15';
+import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=15';
 
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
@@ -12,27 +13,31 @@ const caseId = params.get('case');
 const findCase = id => [...projects, ...stories].find(item => item.id === id);
 // Each case study tab says what changed first, then backs it up.
 const projectTabs = {
-  'stepping-up': { name: 'Stepping Up', icon: 'flag', title: 'Stepped Up to Lead', proof: 'Day to Day, Mid-Project' },
-  'platform-pitch': { name: 'Platform Pitch', icon: 'present', title: 'Won the Room', proof: 'Both Utilities Signed On' },
+  'stepping-up': { name: 'Stepping Up', icon: 'flag', title: 'Stepped Up to Lead', proof: 'Led It Through Launch' },
+  'platform-pitch': { name: 'Portal Pitch', icon: 'present', title: 'Won the Room', proof: 'Both Utilities Signed On' },
   scope: { name: 'Scope Decision', icon: 'scope', title: 'Made the Call', proof: 'What’s In, What’s Not' },
   'billing-portal': { name: 'Billing Portal', icon: 'cursor', title: 'Billing Made Easier', proof: '30-50% Fewer Clicks' },
   mobile: { name: 'Mobile App', icon: 'phone', title: 'Refreshed Mobile App', proof: 'About 30,000 Users' },
   legal: { name: 'Automation', icon: 'stopwatch', title: 'Hours Saved Weekly', proof: '4.75 Hrs per Person' }
 };
 
-function Rows({ items }) {
-  return el('ul', { className: 'rows' }, items.map(item => {
-    const project = findCase(item.projectId);
-    return el('li', { key: item.id, id: item.id },
-      el('div', null, el('h3', null, item.title), el('small', null, item.org)),
-      el('p', null, item.summary),
-      project && el('button', {
-        type: 'button', className: 'row-link', 'aria-haspopup': 'dialog',
-        'aria-label': item.link, onClick: () => openCase(project)
-      }, 'Case Study'),
-      item.href && el('a', { className: 'row-link', href: item.href, 'aria-label': item.link }, 'Details')
-    );
-  }));
+// Creative work and leadership, laid out like the skills. A click anywhere on a tile opens its story.
+function Tiles({ items }) {
+  function open({ projectId, school, study, icon, org, title }, index) {
+    if (school) openSchool(school);
+    else if (projectId) openCase(findCase(projectId));
+    else openStudy({ context: org, title, icon, tone: ['blue', 'teal', 'purple'][index % 3], ...study, link: linkTo(study.story) });
+  }
+  return el('ul', { className: 'skill-grid tiles' }, items.map((item, index) =>
+    el('li', { key: item.id, id: item.id, className: 'skill' },
+      el('span', { className: 'skill-icon' }, el(Icon, { name: item.icon })),
+      el('div', null,
+        el('h3', null, item.title, ' ', el('small', null, item.org)),
+        el('p', null, item.summary),
+        el('button', {
+          type: 'button', className: 'case-link', 'aria-haspopup': 'dialog', 'aria-label': 'Read the story: ' + item.title,
+          onClick: () => open(item, index)
+        }, 'Read the Story ', el(Icon, { name: 'arrow-right' }))))));
 }
 
 function Heading({ level = 'h2', id, intro, children }) {
@@ -61,25 +66,24 @@ function Project({ project }) {
   );
 }
 
-// Three strengths side by side, each with the results behind it.
+// Three strengths, each with the stories the slides above have not told yet.
 function Contributions() {
   return el('section', { className: 'wrap resume-section', id: 'profile', 'aria-labelledby': 'profile-title' },
     el('div', { className: 'cutout-row' },
-      el(Heading, { id: 'profile-title', intro: 'I can help from the first question to the finished fix.' }, 'Where I Can Contribute'),
+      el(Heading, { id: 'profile-title', intro: 'Seven more stories, from the first question to the finished fix.' }, 'Where I Can Contribute'),
       el('img', { className: 'cutout', src: './sky-florence-laptop.webp', width: 960, height: 524, alt: 'Sky working on an earlier version of this website', loading: 'lazy' })),
-    el('div', { className: 'strengths shelf' }, profiles.map(profile =>
+    el('div', { className: 'strengths' }, profiles.map(profile =>
       el('article', { className: 'strength', id: 'strength-' + profile.id, key: profile.id },
         el(Scene, { type: profile.scene }),
-        el('header', null,
+        el('div', null,
           el('p', null, profile.label),
           el('h3', null, profile.title),
-          el('p', null, profile.description)),
-        el('ul', null, profile.evidence.map(({ value, text, projectId }) =>
-          el('li', { key: value },
-            el('button', { type: 'button', 'aria-haspopup': 'dialog', onClick: () => openCase(findCase(projectId)) },
-              el('strong', null, value), ' ', el('span', null, text),
-              el(Icon, { name: 'arrow-right' }))))))))
-  );
+          el('p', null, profile.description),
+          el('ul', null, profile.evidence.filter(item => !projects.some(project => project.id === item.projectId)).map(({ value, text, projectId }) =>
+            el('li', { key: value },
+              el('button', { type: 'button', 'aria-haspopup': 'dialog', onClick: () => openCase(findCase(projectId)) },
+                el('strong', null, value), ' ', el('span', null, text),
+                el(Icon, { name: 'arrow-right' }))))))))));
 }
 
 function Work() {
@@ -97,7 +101,7 @@ function Work() {
 
   return el(Fragment, null,
     el('section', { className: 'wrap work', id: 'work', 'aria-labelledby': 'work-title' },
-      el(Heading, { level: 'h1', id: 'work-title', intro: 'Where I stepped up, the calls I made and the craft behind them.' }, 'Case Studies'),
+      el(Heading, { level: 'h1', id: 'work-title', intro: 'Told with the STAR method: the situation, my task, the action I took and the result.' }, 'Case Studies'),
       el(Carousel, {
         items: projects, active: selected, onSelect: select,
         label: 'Case Studies', getLabel: project => projectTabs[project.id].name,
@@ -117,17 +121,42 @@ const Detail = ({ text }) => [].concat(text).map(part =>
   part.projectId ? el(CaseButton, { key: part.text, id: part.projectId }, part.text)
     : part.href ? el('a', { key: part.text, href: part.href }, part.text) : part);
 
+// The times I led, as cards that open the full story.
+function Moments({ items }) {
+  return el('section', { className: 'moments' },
+    el('h3', null, 'Where I Took the Lead'),
+    el('div', { className: 'results-grid shelf' }, items.map(({ icon, value, text, title, projectId }) =>
+      el('button', { type: 'button', className: 'result', key: projectId, 'aria-haspopup': 'dialog', onClick: () => openCase(findCase(projectId)) },
+        el('svg', { className: 'result-art', 'aria-hidden': 'true' }, el('use', { href: './icons.svg#' + icon })),
+        el('strong', null, value),
+        el('span', { className: 'result-text' }, text),
+        el('span', { className: 'result-title' }, title, ' ', el(Icon, { name: 'arrow-right' })))))
+  );
+}
+
+// A long list starts as headlines. Each one opens to the detail, one at a time.
+const ResultPicker = ({ items }) => el('ul', { className: 'result-picker' }, items.map(({ value, label, title, detail, projectId }, index) =>
+  el('li', { key: title },
+    el('details', { name: 'results', open: !index, className: 'disclosure' },
+      el('summary', null,
+        el('span', { className: 'result-value' }, el('strong', null, value), ' ', label),
+        el('b', null, title)),
+      el('div', { className: 'disclosure-body' },
+        el('p', null, el(Detail, { text: detail })),
+        projectId && el(CaseButton, { id: projectId }, 'Read the Story ', el(Icon, { name: 'arrow-right' })))))));
+
 function Role({ role }) {
   return el('article', { className: 'experience-card role-card' },
     el('header', null,
       el('h2', null, role.role, ' ', el('small', null, role.company)),
       el('p', { className: 'role-summary' }, role.summary)),
     role.id === 'county-of-simcoe' && el(TimeSaved),
+    role.moments && el(Moments, { items: role.moments }),
     role.progression && el(StepPath, { items: role.progression, id: 'career', 'aria-label': 'London Hydro role progression' }),
     role.steps && el(StepPath, { items: role.steps }),
     el('section', { className: 'results' },
       el('h3', null, 'Responsibilities and Results'),
-      el('ul', null, role.results.map(({ value, label, title, detail, projectId }) =>
+      role.results.length > 5 ? el(ResultPicker, { items: role.results }) : el('ul', null, role.results.map(({ value, label, title, detail, projectId }) =>
         el('li', { key: title },
           el('p', { className: 'result-value' }, el('strong', null, value), ' ', label),
           el('div', null,
@@ -154,35 +183,29 @@ function Skills() {
   );
 }
 
-function Shape() {
-  return el('section', { className: 'wrap resume-section', id: 'shape', 'aria-labelledby': 'shape-title' },
-    el(Heading, { id: 'shape-title', intro: 'I can lead the people side and still do the technical work. Pick any skill for the story behind it.' }, 'How My Skills Fit Together'),
-    el(SkillShape, { ...shape, onOpen: id => openCase(findCase(id)) })
-  );
-}
-
 function Experience() {
   return el(Fragment, null,
     el('section', { className: 'wrap resume-section', id: 'experience', 'aria-labelledby': 'experience-title' },
-      el(Heading, { level: 'h1', id: 'experience-title' }, 'Experience'),
+      el('div', { className: 'title-row' },
+        el(Heading, { level: 'h1', id: 'experience-title' }, 'Experience'),
+        el('a', { className: 'more', href: '#skills' }, 'Skills and Tools ', el(Icon, { name: 'arrow-down' }))),
       el(Tabs, {
         id: 'roles', label: 'Choose an employer', items: roles, className: 'role-browser',
-        renderTab: role => el('span', null, el('strong', null, role.company), el('small', null, role.dates))
+        renderTab: role => el(Fragment, null, el(Icon, { name: role.icon }), el('strong', null, role.company), el('span', null, role.dates))
       }, role => el(Role, { role }))
     ),
-    el(Shape),
     el(Skills)
   );
 }
 
 // About is the person behind the work, so it carries no headline numbers.
 const traits = [
-  { title: 'I build things', icons: ['blocks', 'computer', 'code'],
-    text: 'It started with LEGO. Now I build PCs in my spare time and web apps at work.' },
-  { title: 'I care about design', icons: ['shirt', 'watch', 'ux'],
-    text: 'Clothes came first. I’m still obsessed with sneakers and watches, and at work I design in Figma.' },
-  { title: 'I like being around people', icons: ['baseball', 'bubble', 'people'],
-    text: 'Live games are how I bond with friends, family and coworkers. At work, my projects start with people too.' }
+  { title: 'Still Playing with LEGO', icons: ['blocks', 'computer', 'code'],
+    text: 'The sets just got bigger. Now I build PCs, and tools that make someone’s workday easier.' },
+  { title: 'Fit Is Everything', icons: ['shirt', 'watch', 'ux'],
+    text: 'Fashion got me into design. An outfit and a screen both have to look good and work for the person using them.' },
+  { title: 'Better in a Crowd', icons: ['baseball', 'bubble', 'people'],
+    text: 'I love a live game with friends. On a project, I’d rather ask the room than guess.' }
 ];
 
 function About() {
@@ -193,42 +216,39 @@ function About() {
         el('div', { className: 'story-copy' },
           el('h2', null, 'I was asked to fix a slow upload. I\u00a0fixed the whole workflow.'),
           el('p', null, 'At my first internship, a lawyer told me one cloud task was eating an hour of her day. My ticket only asked me to fix the lag. I found the real cause, reworked the process and built an app that gave her and her department that time back.'),
-          el('p', null, 'That’s the kind of person I am. I jump into a problem, look for the root cause, then talk through how to fix it.')
+          el('p', null, 'That’s the kind of person I am. I jump into a problem, look for the root cause and talk it through with the people dealing with it. Then I fix it.')
         ),
         el('div', { className: 'about-portrait' },
-          el('img', { className: 'cutout', src: './sky-florence-about.webp?v=2', width: 900, height: 908, alt: 'Sky Florence' }))
+          el('img', { className: 'cutout', src: './sky-florence-about.webp?v=3', width: 900, height: 908, alt: 'Sky Florence' }))
       )
-    ),
-    el('section', { 'aria-labelledby': 'background-title' },
-      el('div', { className: 'wrap' }, el(Heading, { id: 'background-title' }, 'Education and Background')),
-      el(Background, {
-        creative: el(Rows, { items: creativeWork }),
-        leadership: el(Rows, { items: leadership })
-      })),
-    el('section', { className: 'wrap', id: 'brain', 'aria-labelledby': 'brain-title' },
-      el('div', { className: 'cutout-row' },
-        el(Heading, {
-          id: 'brain-title',
-          intro: [
-            'I was raised in Montessori, and I’ve been looking for better ways to do things my whole life.',
-            'I’m a natural Lean thinker. On Honda’s assembly line, I saw how moving a part a little closer saves effort every time someone reaches for it.'
-          ]
-        }, 'How My Brain Works'),
-        el('img', { className: 'cutout', src: './sky-florence-thinking.webp', width: 960, height: 547, alt: 'Sky thinking something over at his laptop', loading: 'lazy' })),
-      el('div', { className: 'process' }, el(Traits, { items: traits }))
     ),
     el('section', { className: 'wrap', id: 'tests', 'aria-labelledby': 'tests-title' },
       el(Heading, {
         id: 'tests-title',
-        intro: 'In December 2026 I took six personality and values tests as an experiment. They’re a snapshot, not a label. Hover over or tap a card for a real moment from work.'
-      }, 'What My Tests Said'),
+        intro: 'I took six well-known personality tests, the kind some workplaces use to see how people work together. They’re a snapshot, not a label, so every result comes with a true story from work. Flip a card to see it, then open it for the rest.'
+      }, 'What I’m Like to Work With'),
       el(Tests, { onOpenCase: id => openCase(findCase(id)) })
+    ),
+    el(Interests),
+    el('section', { className: 'wrap', id: 'brain', 'aria-labelledby': 'brain-title' },
+      el('div', { className: 'cutout-row' },
+        el(Heading, {
+          id: 'brain-title',
+          intro: 'Montessori schooling wired my brain to look for a better way to do things, even as a child. Working repetitive tasks on Honda’s assembly line, I noticed how a little change, like moving a part or tool closer, kills inefficiency and saves effort over time. That’s Lean thinking, and it comes naturally to me.'
+        }, 'How My Brain Works'),
+        el('img', { className: 'cutout', src: './sky-florence-thinking.webp', width: 960, height: 547, alt: 'Sky thinking something over at his laptop', loading: 'lazy' })),
+      el('div', { className: 'process' }, el(Traits, { items: traits }))
     ),
     el('section', { className: 'wrap reflections', id: 'reflection', 'aria-labelledby': 'reflection-title' },
       el(Heading, { id: 'reflection-title', intro: 'Things I’ve been thinking about, from my LinkedIn.' }, 'Weekend Reflection'),
       el(Reflections)
     ),
-    el(Interests)
+    el('section', { 'aria-labelledby': 'background-title' },
+      el('div', { className: 'wrap' }, el(Heading, { id: 'background-title' }, 'Education and Background')),
+      el(Background, {
+        creative: el(Tiles, { items: creativeWork }),
+        leadership: el(Tiles, { items: leadership })
+      }))
   );
 }
 
@@ -250,5 +270,10 @@ function DetailPage() {
     el('main', { id: 'main' }, el(pages[page])));
 }
 
-// Wait until the browser has looked for the link's #target, or it would outline the whole panel.
-setTimeout(() => render(el(DetailPage), document.getElementById('root')));
+// With a #link, wait until the browser has looked for its target, or it would outline the whole panel.
+const start = () => {
+  render(el(DetailPage), document.getElementById('root'));
+  arrive();
+};
+if (location.hash) setTimeout(start);
+else start();

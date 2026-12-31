@@ -1,4 +1,5 @@
-import { projects, stories, openCase } from './case-studies.js?v=4';
+import { arrive } from './polish.js?v=2';
+import { projects, stories, openCase } from './case-studies.js?v=13';
 
 // Honour links shared before the portfolio was split into separate pages.
 const destinations = {
@@ -19,7 +20,7 @@ function followSectionLink() {
 followSectionLink();
 window.addEventListener('hashchange', followSectionLink);
 
-document.querySelectorAll('.result, .craft a').forEach(link => {
+document.querySelectorAll('main a[href*="?case="]').forEach(link => {
   const id = new URL(link.href).searchParams.get('case');
   const project = [...projects, ...stories].find(item => item.id === id);
   if (!project) return;
@@ -35,3 +36,5 @@ const process = document.querySelector('.process');
 new IntersectionObserver(([entry]) => {
   process.classList.toggle('paused', !entry.isIntersecting);
 }).observe(process);
+
+arrive();

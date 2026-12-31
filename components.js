@@ -1,5 +1,6 @@
 import { createElement as el, useCallback, useEffect, useLayoutEffect, useRef, useState } from './preact.js';
-import { interests, shsm } from './portfolio-content.js?v=4';
+import { openCase, openStudy, projects, stories } from './case-studies.js?v=13';
+import { interests, schools } from './portfolio-content.js?v=15';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -10,12 +11,6 @@ const Glyph = ({ name }) =>
   el('span', { className: 'glyph', 'aria-hidden': 'true' }, el(Icon, { name }));
 
 const Photo = props => el('img', { loading: 'lazy', decoding: 'async', ...props });
-
-function Disclosure({ label, className = '', children }) {
-  return el('details', { className: ('disclosure ' + className).trim() },
-    el('summary', null, label),
-    el('div', { className: 'disclosure-body' }, children));
-}
 
 // Animates the height of a panel when the tab inside it changes.
 function usePanelTransition(active, ref) {
@@ -54,6 +49,40 @@ function usePanelTransition(active, ref) {
   return measure;
 }
 
+// The highlight glides to the chosen tab. It stretches on the way and settles with a small squash.
+// The panel below slides in from the same side.
+function useGlide(active) {
+  const list = useRef(null);
+  const last = useRef(null);
+  const glide = useRef(null);
+  // Changing tabs again mid-glide carries on from wherever the highlight has got to.
+  const moving = glide.current?.playState === 'running' && getComputedStyle(last.current, '::before');
+  const [offX = 0, offY = 0] = moving ? moving.translate.split(' ').map(parseFloat) : [];
+  const [sizeX = 1, sizeY = sizeX] = moving && moving.scale !== 'none' ? moving.scale.split(' ').map(Number) : [];
+  useLayoutEffect(() => {
+    const tab = list.current.querySelector('[aria-selected="true"], [aria-pressed="true"]');
+    const previous = last.current;
+    last.current = tab;
+    if (!previous || previous === tab || reducedMotion.matches) return;
+    const from = previous.getBoundingClientRect();
+    const to = tab.getBoundingClientRect();
+    const x = from.x + from.width / 2 - to.x - to.width / 2 + (offX || 0);
+    const y = from.y + from.height / 2 - to.y - to.height / 2 + (offY || 0);
+    const stretch = Math.abs(x) > Math.abs(y) ? '1.3 .86' : '.94 1.3';
+    glide.current = tab.animate([
+      { translate: `${x}px ${y}px`, scale: `${from.width / to.width * sizeX} ${from.height / to.height * sizeY}`, easing: 'ease-in' },
+      { translate: `${x * .45}px ${y * .45}px`, scale: stretch, easing: 'ease-out', offset: .4 },
+      { translate: '0 0', scale: '.97 1.05', easing: 'ease-in-out', offset: .78 },
+      { translate: '0 0', scale: '1 1' }
+    ], { duration: 420, pseudoElement: '::before' });
+    const side = previous.compareDocumentPosition(tab) & Node.DOCUMENT_POSITION_FOLLOWING ? 1 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).animate(
+      [{ translate: side * 36 + 'px' }, { translate: '0' }],
+      { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }, [active]);
+  return list;
+}
+
 // Open the same tab for a shared result URL as for a selection on the page.
 const initialPanel = (group, items) =>
   Math.max(0, items.findIndex(item => location.hash === '#' + group + '-panel-' + item.id));
@@ -75,6 +104,7 @@ export function Tabs({ id, label, items, className, renderTab, children }) {
   const [active, setActive] = useState(() => initialPanel(id, items));
   const panels = useRef(null);
   const measure = usePanelTransition(active, panels);
+  const glide = useGlide(active);
 
   function select(index) {
     if (index === active) return;
@@ -82,8 +112,8 @@ export function Tabs({ id, label, items, className, renderTab, children }) {
     setActive(index);
   }
 
-  return el('div', { className: 'content-browser ' + className },
-    el('div', { className: 'content-choices', role: 'tablist', 'aria-label': label }, items.map((item, index) =>
+  return el('div', { className },
+    el('div', { className: 'role-tabs', ref: glide, role: 'tablist', 'aria-label': label, style: { '--active': active } }, items.map((item, index) =>
       el('button', {
         type: 'button', role: 'tab', key: item.id, id: `${id}-tab-${item.id}`,
         'aria-controls': `${id}-panel-${item.id}`, 'aria-selected': active === index,
@@ -102,10 +132,11 @@ export function Tabs({ id, label, items, className, renderTab, children }) {
 
 export function Interests() {
   const [active, setActive] = useState(() => initialPanel('interest', interests));
+  const glide = useGlide(active);
 
   return el('section', { className: 'wrap resume-section interests', id: 'interests', 'aria-labelledby': 'interests-title' },
     el('div', { className: 'section-heading' }, el('h2', { id: 'interests-title' }, 'Outside of Work')),
-    el('div', { className: 'interest-options', role: 'tablist', 'aria-label': 'Outside of work topics' },
+    el('div', { className: 'interest-options', ref: glide, role: 'tablist', 'aria-label': 'Outside of work topics' },
       interests.map(({ id, label, icon }, index) => el('button', {
         type: 'button', className: 'button glass', role: 'tab', key: id, id: 'interest-tab-' + id,
         'aria-controls': 'interest-panel-' + id, 'aria-selected': active === index,
@@ -127,16 +158,30 @@ export function Interests() {
     })));
 }
 
-const Logo = ({ src, width, height }) => el('span', null, el(Photo, { src, width, height, alt: '' }));
+// The button at the end of a pop-up that leads on to a case study: its words, then the story.
+export const linkTo = story => story && {
+  text: story[0],
+  open: () => openCase([...projects, ...stories].find(item => item.id === story[1]), true)
+};
 
-const milestones = [
-  ['people', 'First Year', 'Served as Engineering Student Representative and as class president in Delta Upsilon.'],
-  ['camera', 'Third Year', 'Became VP of Brotherhood, led chapter photography and social media, and started freelancing in web design and development.'],
-  ['graduation', 'Fourth Year', 'Completed my capstone while working roughly 30 hours a week at London Hydro.']
-];
+export function openSchool(id) {
+  const index = schools.findIndex(item => item.id === id);
+  const { logos = [], story, ...school } = schools[index];
+  const row = document.createElement('div');
+  row.className = 'school-logos';
+  for (const [src, width, height] of logos) row.append(Object.assign(new Image(width, height), { src, alt: '' }));
+  openStudy({ ...school, tone: ['blue', 'blue', 'teal', 'purple'][index], link: linkTo(story), extra: logos.length ? [row] : [] });
+}
 
+// The degree on top, then a result from each of the others.
 function Education() {
-  return el('div', { className: 'surface education-record' },
+  const [western, ...others] = schools;
+  return el('div', { className: 'education-record' },
+    el('article', { className: 'degree', id: western.id },
+      el('p', { className: 'project-lead' },
+        el('strong', null, western.title), ' ', el('span', null, 'Bachelor of Engineering Science')),
+      el('p', null, 'Western University, 2021–2025. My capstone, an AI system that predicts how hockey players will do in their next game, was graded 95%.'),
+      el('button', { type: 'button', className: 'button glass case-card-trigger', 'aria-haspopup': 'dialog', onClick: () => openSchool(western.id) }, 'See the Highlights')),
     el('figure', { className: 'campus-photo' },
       el(Photo, {
         src: './western-university-CxCvfOyO.webp', width: 960, height: 720,
@@ -145,56 +190,23 @@ function Education() {
       el('figcaption', { className: 'campus-photo-credit' }, 'Photo by ',
         el('a', { href: 'https://commons.wikimedia.org/wiki/File:University_College,_Western_University.jpg' }, 'R.schneider101'), ' · ',
         el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/' }, 'CC BY-SA 4.0'), ' · Cropped for display')),
-    el('article', { className: 'education-degree', id: 'western' },
-      el('div', null,
-        el('p', { className: 'eyebrow' }, 'Western University'),
-        el('h3', null, 'Software Engineering'),
-        el('p', { className: 'degree-name' }, 'Bachelor of Engineering Science'),
-        el('p', { className: 'education-honour' }, 'Capstone Graded 95%')),
-      el('div', { className: 'degree-record' },
-        el('p', { className: 'degree-year' }, '2021–2025'),
-        el('p', null, 'Degree Completed'))),
-    el(Disclosure, { label: 'Western Highlights', className: 'western-story' },
-      el('p', null, 'At Western, I learned to carry a software project from requirements and interface design through implementation and testing.'),
-      el('ol', { className: 'western-milestones', 'aria-label': 'Western University highlights' }, milestones.map(([icon, year, text]) =>
-        el('li', { key: year }, el(Glyph, { name: icon }), el('div', null, el('h4', null, year), el('p', null, text)))))),
-    el('div', { className: 'education-path' },
-      el('article', { id: 'lean', className: 'education-course' },
-        el('div', null,
-          el('p', { className: 'eyebrow' }, 'Six Sigma Academy Amsterdam (SSAA)'),
-          el('h3', null, 'Certified Lean Six Sigma Green Belt'),
-          el('p', { className: 'education-honour' }, 'Awarded December 2026')),
-        el('p', null, 'Finding the root cause, measuring it and making the fix last. I covered the DMAIC method, process improvement, measurement systems and statistical process control.')),
-      el('article', { id: 'lakehead' },
-        el('div', { className: 'school-wordmarks', 'aria-hidden': 'true' },
-          el(Logo, { src: './lakehead-university-CRixcX_T.webp', width: 500, height: 136 }),
-          el(Logo, { src: './georgian-college-C_cAZtgN.webp', width: 500, height: 122 })),
-        el('p', { className: 'eyebrow' }, 'Lakehead University & Georgian College'),
-        el('h3', null, 'Computer Programming & Computer Science'),
-        el('p', { className: 'education-honour' }, 'Dean’s List · Above 90% GPA'),
-        el(Disclosure, { label: 'About the Program' },
-          el('p', null, 'I studied the first two years in Barrie before continuing at Western. The joint pathway pairs Lakehead’s Honours BSc in Computer Science with Georgian’s Computer Programmer diploma.'))),
-      el('article', { id: 'shsm' },
-        el('div', { className: 'school-wordmarks', 'aria-hidden': 'true' },
-          el(Logo, { src: './shsm-BffqXbuI.webp', width: 456, height: 200 })),
-        el('p', { className: 'eyebrow' }, 'Specialist High Skills Major (SHSM)'),
-        el('h3', null, 'Arts & Culture'),
-        el('p', { className: 'education-honour' }, shsm.award),
-        el('p', null, shsm.focus),
-        el(Disclosure, { label: 'About the Certification' },
-          el('p', null, 'I earned the SHSM seal on my high school diploma through Ontario’s program, combining specialized coursework with co-op experience and industry training.')))));
+    el('div', { className: 'results-grid shelf' }, others.map(({ id, icon, value, text, more }) =>
+      el('button', { type: 'button', className: 'result', key: id, id, 'aria-haspopup': 'dialog', onClick: () => openSchool(id) },
+        el('svg', { className: 'result-art', 'aria-hidden': 'true' }, el('use', { href: './icons.svg#' + icon })),
+        el('strong', null, value),
+        el('span', { className: 'result-text' }, text),
+        el('span', { className: 'result-title' }, more, ' ', el(Icon, { name: 'arrow-right' }))))));
 }
 
-const sections = [['education', 'Education'], ['creative', 'Creative Work'], ['leadership', 'Leadership']];
+const sections = [['education', 'Education', 'graduation'], ['creative', 'Creative Work', 'pencil'], ['leadership', 'Leadership', 'flag']];
 const linkedSection = () => sections.find(([id]) => location.hash === '#' + id)?.[0];
 
 // A search result can point at one entry inside a section.
 function scrollToSection(section) {
   const target = document.getElementById(new URLSearchParams(location.search).get('item'));
   if (target && document.getElementById(section)?.contains(target)) {
-    const detail = target.id === 'western' ? target.nextElementSibling : target.querySelector('details');
-    if (detail) detail.open = true;
     target.scrollIntoView({ behavior: 'instant', block: 'center' });
+    if (section === 'education') openSchool(target.id);
   } else {
     document.getElementById('background-panel')?.scrollIntoView({ behavior: 'instant' });
   }
@@ -204,6 +216,7 @@ export function Background({ creative, leadership }) {
   const [active, setActive] = useState(() => linkedSection() ?? 'education');
   const panels = useRef(null);
   const measure = usePanelTransition(active, panels);
+  const glide = useGlide(active);
   const content = { education: el(Education), creative, leadership };
 
   useEffect(() => {
@@ -234,11 +247,11 @@ export function Background({ creative, leadership }) {
 
   return el('div', { className: 'background-backdrop' },
     el('div', { className: 'wrap surface background-panel', id: 'background-panel' },
-      el('div', { className: 'profile-options', role: 'group', 'aria-label': 'View background' }, sections.map(([id, label]) =>
+      el('div', { className: 'interest-options', ref: glide, role: 'group', 'aria-label': 'View background' }, sections.map(([id, label, icon]) =>
         el('button', {
           type: 'button', key: id, className: 'button glass',
           'aria-pressed': active === id, 'aria-controls': id, onClick: () => select(id)
-        }, label))),
+        }, el(Glyph, { name: icon }), label))),
       el('div', { className: 'motion-panel-stack', ref: panels }, sections.map(([id, label]) =>
         el('section', {
           key: id, className: 'background-section', id, 'aria-labelledby': id + '-title',

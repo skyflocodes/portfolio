@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { findMatches, sectionFor } from '../search-index.js';
 import { projects, stories, searchFor } from '../case-studies.js';
 import { profiles, roles, skills, creativeWork, leadership } from '../portfolio-content.js';
@@ -30,14 +29,14 @@ test('photography leads with the SHSM awards and links to each destination once'
   const results = findMatches('photography');
   assert.equal(results[0].href, './about.html?item=shsm#education');
   assert.match(results[0].title, /SHSM/);
-  assert.match(results[0].snippet, /Two Awards/);
+  assert.match(results[0].snippet, /scholarship/);
   assert.equal(results[1].href, './about.html?item=photography#creative');
   assert.deepEqual(links('photos'), links('photography'));
   assert.deepEqual(links('photography work'), links('photography'));
 });
 
 test('page defaults and topic searches lead with the same accomplishments', () => {
-  assert.deepEqual(projects.map(p => p.id), ['stepping-up', 'platform-pitch', 'scope', 'billing-portal', 'mobile', 'legal']);
+  assert.deepEqual(projects.map(p => p.id), ['stepping-up', 'platform-pitch', 'legal', 'billing-portal', 'mobile', 'scope']);
   assert.equal(profiles[0].evidence[0].projectId, projects[0].id);
   assert.equal(creativeWork[0].projectId, 'billing-portal');
   assert.ok(creativeWork.findIndex(item => item.id === 'photo-credential') < creativeWork.findIndex(item => item.id === 'photography'));
@@ -88,10 +87,7 @@ test('every case study tag leads to more than its own story', () => {
 });
 
 test('every skill tag finds related work', () => {
-  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const queries = [...home.matchAll(/search\.html\?q=([^"]+)/g)].map(match => decodeURIComponent(match[1]));
-  assert.ok(queries.length);
-  for (const query of [...queries, ...skills.flatMap(skill => skill.methods.map(searchFor))]) {
+  for (const query of skills.flatMap(skill => skill.methods.map(searchFor))) {
     assert.equal(sectionFor(query), undefined, query);
     assert.ok(links(query).length > 1, query);
   }

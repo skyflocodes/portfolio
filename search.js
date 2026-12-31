@@ -1,4 +1,5 @@
-import { findMatches, sectionFor } from './search-index.js?v=5';
+import './polish.js?v=2';
+import { findMatches, sectionFor } from './search-index.js?v=18';
 
 const form = document.querySelector('.search-bar');
 const input = form.elements.q;
@@ -25,6 +26,20 @@ function row({ title, group, href, snippet }) {
   link.append(element('span', group, 'match-type'), description);
   link.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="./icons.svg#arrow-right"/></svg>');
   return link;
+}
+
+// Changing the filter: results that stay slide to their new place, and new ones fade in.
+function rearrange(change) {
+  const tops = new Map([...results.children].map(node => [node.textContent, node.getBoundingClientRect().top]));
+  change();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const node of results.children) {
+    const from = tops.get(node.textContent);
+    node.animate(from === undefined
+      ? [{ opacity: 0, scale: .97 }, { opacity: 1, scale: 1 }]
+      : [{ translate: `0 ${from - node.getBoundingClientRect().top}px` }, { translate: '0 0' }],
+    { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }
 }
 
 function showGroup(group) {
@@ -78,7 +93,7 @@ function render(group = '') {
       button.value = name;
       button.setAttribute('aria-label', (name || 'All') + ' (' + count + ')');
       button.append(element('span', String(count)));
-      button.addEventListener('click', () => showGroup(name));
+      button.addEventListener('click', () => rearrange(() => showGroup(name)));
       filters.append(button);
     }
   }

@@ -1,6 +1,6 @@
 // Animated graphics for the Work, Experience and About pages. Styles are in graphics.css.
 import { createElement as el, useEffect, useRef } from './preact.js';
-import { Icon } from './components.js?v=3';
+import { Icon } from './components.js?v=14';
 
 const row = (name, ...children) => el('div', { className: name }, ...children);
 
@@ -82,22 +82,6 @@ export function Scene({ type }) {
 }
 
 // A T of skills: people skills across the top, technical skills down the stem.
-export function SkillShape({ across, deep, onOpen }) {
-  const list = (name, items) => el('ul', { className: name }, items.map(({ title, short, note, icon, story }) =>
-    el('li', { key: title },
-      el('button', { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': title, onClick: () => onOpen(story) },
-        el('div', { className: 'step-art', 'aria-hidden': 'true' }, el(Icon, { name: icon })),
-        el('strong', null, short ? [el('span', null, title), el('span', null, short)] : title),
-        note && el('small', null, note)))));
-
-  return el('div', { className: 'process skill-shape', ref: usePauseAway() },
-    el('p', null, el('strong', null, 'Wide'), ' People and leadership skills'),
-    list('across', across),
-    el('div', null,
-      el('p', null, el('strong', null, 'Deep'), ' Technical skills, rooted in problem solving'),
-      list('deep', deep)));
-}
-
 // The Legal result again, across the full width of the Simcoe card.
 export function TimeSaved() {
   return el('div', { className: 'scene time-saved', ref: usePauseAway(), role: 'img',

@@ -1,17 +1,17 @@
-import { projects, stories } from './case-studies.js?v=4';
-import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=4';
+import { projects, stories } from './case-studies.js?v=13';
+import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=15';
 
 const sections = [
   ['Work', './work.html', 'case studies', 'case study', 'projects', 'selected work', 'portfolio'],
   ['Experience', './experience.html', 'work experience', 'employment', 'career', 'experience skills', 'experience and skills'],
-  ['How My Skills Fit Together', './experience.html#shape', 't shaped', 't shape'],
+  ['How My Skills Fit Together', './#shape', 'skills in words', 'what i bring', 'expertise'],
   ['Skills and Tools', './experience.html#skills', 'skills', 'tools', 'skills tools'],
-  ['What I Bring', './#expertise-title', 'expertise'],
+  ['Interview Me', './#ask', 'interview questions', 'questions'],
   ['Education', './about.html#education', 'school', 'schools', 'schooling', 'academic background'],
   ['Where I Can Contribute', './work.html#profile', 'contributions', 'profile'],
   ['About Me', './about.html', 'about'],
   ['How I Work', './#approach', 'approach'],
-  ['What My Tests Said', './about.html#tests', 'personality', 'personality test', 'personality tests', 'disc', 'enneagram', 'big five', 'enfp'],
+  ['What I’m Like to Work With', './about.html#tests', 'what my tests said', 'personality', 'personality test', 'personality tests', 'disc', 'enneagram', 'big five', 'enfp'],
   ['Weekend Reflection', './about.html#reflection', 'reflections', 'posts', 'linkedin posts'],
   ['Creative Work', './about.html#creative'],
   ['Leadership', './about.html#leadership'],
@@ -58,7 +58,7 @@ function words(text) {
 }
 
 const passages = story =>
-  [story.challenge, story.built, story.moved, story.outcome, story.skills.join(' · ')].filter(Boolean);
+  [story.situation, story.task, ...story.action, story.result, story.skills.join(' · ')];
 
 const catalog = [];
 function add(group, title, href, summary, keywords = '', passages = [], featuredFor = '') {
@@ -116,7 +116,7 @@ const highlights = profiles.flatMap(profile => profile.evidence);
 for (const story of stories) {
   const highlight = highlights.find(item => item.projectId === story.id);
   add('Work', story.name, './work.html?case=' + story.id,
-    highlight ? highlight.value + ' ' + highlight.text : story.outcome ?? story.moved,
+    highlight ? highlight.value + ' ' + highlight.text : story.result,
     story.category + (story.id === 'forms' ? ' UX' : ''), passages(story), projectTopics[story.id]);
 }
 
@@ -127,40 +127,43 @@ const roleTags = {
   'county-of-simcoe': 'web development UI/UX'
 };
 for (const role of roles) {
+  const moments = (role.moments ?? []).map(({ value, text }) => value + ' · ' + text);
   const results = role.results.map(({ value, label, title, detail }) => {
     const text = Array.isArray(detail) ? detail.map(part => part.text ?? part).join('') : detail;
     return title + ' · ' + value + ' ' + label + ' · ' + text;
   });
   add('Experience', role.company + ' · ' + role.role,
     './experience.html#roles-panel-' + role.id, role.dates + ' · ' + role.summary,
-    roleTags[role.id], results);
+    roleTags[role.id], [...results, ...moments]);
 }
 const hydro = roles.find(role => role.id === 'london-hydro');
 add('Experience', 'London Hydro · Business Systems Analyst Co-op', './experience.html#career',
-  hydro.progression[0].dates + ' · I joined the Business Solutions Dev Ops team and progressed from co-op student to Analyst II.',
+  hydro.progression[0].dates + ' · I started as a co-op student and progressed to Analyst II.',
   'BSA internship', hydro.progression.map(role => role.title + ' · ' + role.dates));
 
 add('Education', 'Western University · Software Engineering', './about.html?item=western#education',
   'Capstone graded 95% · Bachelor of Engineering Science, 2021–2025.',
   'degree graduate university requirements interface design implementation testing leadership engineering student representative Delta Upsilon London Hydro',
-  [], 'engineering degree university software capstone');
+  ['My capstone, What The Puck, is an AI system that predicts hockey players’ next-game performance.'], 'engineering degree university software capstone');
 add('Education', 'Certified Lean Six Sigma Green Belt', './about.html?item=lean#education',
   'Awarded December 2026 by Six Sigma Academy Amsterdam (SSAA).',
   'certification certificate certified course training DMAIC process improvement root cause statistical process control SPC');
 add('Education', 'Lakehead University & Georgian College', './about.html?item=lakehead#education',
   'Dean’s List with an average above 90% · Computer Programming & Computer Science in Barrie.',
-  'honours bsc programmer diploma pathway', [], 'computer science programming college');
+  'honours bsc programmer diploma pathway debugging troubleshooting problem solving', [], 'computer science programming college');
 add('Education', shsm.title, './about.html?item=shsm#education',
   shsm.award + ' · ' + shsm.focus,
-  'high school certification Ontario diploma', [], 'photography graphic digital media arts culture certification');
+  'high school certification Ontario diploma award scholarship honour roll Ontario Scholar', [], 'photography graphic digital media arts culture certification');
 
 const backgroundTags = {
+  'alumni-board': 'mentorship board planning renovations construction',
+  'delta-upsilon': 'volunteer volunteering elected fraternity events',
   'portal-design': 'UI/UX',
   'app-launch': 'campaign marketing UI/UX',
   'client-websites': 'UI/UX web design development frontend',
   photography: 'marketing',
-  'bear-creek': 'co-op internship',
-  'delivery-leadership': 'stakeholder management leadership'
+  'bear-creek': 'co-op internship Adobe tools construction site final project CD covers racecar livery uniforms',
+  'delivery-leadership': 'stakeholder management leadership cross-functional delivery stepped up to lead a client project trained junior analysts'
 };
 for (const item of creativeWork) {
   add('Creative Work', item.org + ' · ' + item.title, item.href || './about.html?item=' + item.id + '#creative',
@@ -178,9 +181,9 @@ add('About', 'How I Work', './#approach',
   'I start with people, look for the root cause, share prototypes early and stay through testing and release.',
   'feedback demos process');
 add('About', 'How My Brain Works', './about.html#brain',
-  'I’m a natural Lean thinker who grew up in Montessori and saw the value of small changes on Honda’s assembly line.',
+  'Montessori schooling wired my brain to look for a better way, and Honda’s assembly line showed me how much a little change can save.',
   'problem solving root cause');
-add('About', 'What My Tests Said', './about.html#tests',
+add('About', 'What I’m Like to Work With', './about.html#tests',
   'Six personality and values tests, each next to a real moment from work.',
   'personality big five disc enneagram 16 types enfp character strengths core values');
 add('About', 'Weekend Reflection', './about.html#reflection',

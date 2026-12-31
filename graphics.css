@@ -45,52 +45,6 @@
 .time-saved .compare { padding: 20px 22px 22px; }
 .time-saved .bar { height: 20px; border-radius: 10px; }
 
-/* Experience: a T drawn as lit lines, people skills across and technical skills down. */
-.portfolio-site .skill-shape, .skill-shape { --cycle: 9s; --art: clamp(66px, 7vw, 88px); --ink: #b1c4ff; --fill: #26345c; padding: clamp(26px, 3vw, 38px) 0 clamp(30px, 3.6vw, 46px); }
-.skill-shape p { margin: 0; padding-inline: var(--inset); color: var(--copy); line-height: 1.5; }
-.skill-shape p strong { display: block; color: #f5f6ff; font-size: clamp(1.4rem, 2.1vw, 1.75rem); font-weight: 680; letter-spacing: -.045em; line-height: 1.2; }
-.skill-shape ul { position: relative; margin: 0; padding: 0; list-style: none; }
-.skill-shape ul::before, .skill-shape ul::after { position: absolute; content: ""; border-radius: 4px; background: #b0bde238; }
-.skill-shape button { position: relative; z-index: 1; display: grid; width: 100%; padding: 0; border: 0; border-radius: 16px; background: none; color: inherit; font: inherit; cursor: pointer; }
-.skill-shape button strong { color: #f5f6ff; font-size: 1.08rem; font-weight: 670; letter-spacing: -.03em; line-height: 1.25; text-wrap: balance; }
-.skill-shape button:hover strong { color: var(--ink); }
-.skill-shape button:hover .step-art { background: color-mix(in srgb, var(--ink) 34%, var(--fill)); }
-.skill-shape .step-art { margin: 0; }
-.across { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 18px !important; }
-.across button { grid-template-rows: 2.6em auto; justify-items: center; gap: 12px; text-align: center; }
-.across strong { align-self: end; padding-inline: 8px; }
-.across strong span + span { display: none; }
-.across .step-art { grid-row: 2; }
-.across::before, .across::after { right: 10%; bottom: calc(var(--art) / 2 - 2px); left: 10%; height: 4px; }
-.skill-shape .across::after { background: #b1c4ff; }
-.skill-shape > div { position: relative; }
-.skill-shape > div > p { position: absolute; top: 34px; right: calc(50% + var(--art) / 2); left: 0; max-width: 30ch; }
-.deep { --ink: #9be6d9; --fill: #1d4149; display: grid; gap: 26px; margin-left: calc(50% - var(--art) / 2) !important; padding: 30px var(--inset) 0 0 !important; }
-.deep li:last-child { --ink: #d6baff; --fill: #3c3060; }
-.deep button { grid-template-columns: var(--art) minmax(0, 1fr); align-content: center; column-gap: 20px; text-align: left; }
-.deep .step-art { grid-row: 1 / 3; }
-.deep strong { align-self: end; }
-.deep strong:last-child { align-self: center; }
-.deep small { max-width: 32ch; margin-top: 3px; text-wrap: balance; color: #d4daed; font-size: .97rem; line-height: 1.4; }
-.deep li:last-child .step-art { align-self: end; }
-/* Every other label moves to the left, so both sides of the stem are used. */
-@media (min-width: 661px) {
-  .deep li:nth-child(even) button { grid-template-columns: minmax(0, 1fr) var(--art); margin-left: calc(var(--art) - 100%); text-align: right; }
-  .deep li:nth-child(even) .step-art { grid-area: 1 / 2 / 3; }
-  .deep li:nth-child(even) :is(strong, small) { grid-column: 1; }
-  .deep li:nth-child(even) small { margin-left: auto; }
-}
-.deep::before, .deep::after { top: calc(var(--art) / -2); bottom: calc(var(--art) / 2); left: calc(var(--art) / 2 - 2px); width: 4px; }
-.skill-shape .deep::after { background: linear-gradient(#b1c4ff, #9be6d9 40%, #d6baff); transform-origin: top; }
-/* The stem lights first, then the bar spreads out from it. */
-.deep li:nth-child(1) { --delay: calc(var(--cycle) * .06); }
-.deep li:nth-child(2) { --delay: calc(var(--cycle) * .13); }
-.deep li:nth-child(3) { --delay: calc(var(--cycle) * .2); }
-.deep li:nth-child(4) { --delay: calc(var(--cycle) * .28); }
-.across li { --delay: calc(var(--cycle) * .55); }
-.across li:is(:nth-child(2), :nth-child(4)) { --delay: calc(var(--cycle) * .48); }
-.across li:nth-child(3) { --delay: calc(var(--cycle) * .4); }
-
 /* About: interests turn into the work they led to. */
 .traits::before, .traits::after { content: none; }
 .traits li { padding-inline: var(--inset); }
@@ -117,7 +71,7 @@
 .feature-carousel-nav::before { top: calc(100% + 20px); right: calc(100% - max(var(--from), 50%) - 2px); left: calc(min(var(--from), 50%) - 2px); height: 4px; }
 .feature-carousel-nav::after { top: calc(100% + 20px); left: calc(50% - 2px); width: 4px; height: 24px; }
 .feature-carousel-step[aria-pressed="true"]::after { top: 100%; left: calc(50% - 2px); width: 4px; height: 22px; }
-.feature-carousel-step {
+:is(.feature-carousel-step, .role-tabs button) {
   --ink: #b1c4ff;
   position: relative;
   display: grid;
@@ -134,13 +88,21 @@
   text-wrap: balance;
   cursor: pointer;
 }
-.feature-carousel-step:nth-child(3n + 2) { --ink: #9be6d9; }
-.feature-carousel-step:nth-child(3n) { --ink: #d6baff; }
-.feature-carousel-step:hover { border-color: var(--ink); }
+:is(.feature-carousel-step, .role-tabs button):nth-child(3n + 2) { --ink: #9be6d9; }
+:is(.feature-carousel-step, .role-tabs button):nth-child(3n) { --ink: #d6baff; }
+:is(.feature-carousel-step, .role-tabs button):hover { border-color: var(--ink); }
 .feature-carousel-step[aria-pressed="true"] { border-color: var(--ink); background: linear-gradient(165deg, color-mix(in srgb, var(--ink) 30%, transparent), color-mix(in srgb, var(--ink) 12%, transparent)), #111a30; color: #eef1ff; }
-.feature-carousel-step .icon { width: 28px; height: 28px; margin-bottom: 7px; color: var(--ink); }
-.feature-carousel-step strong { color: #f5f6ff; font-size: 1.02rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
-.feature-carousel-step span { font-size: .87rem; line-height: 1.35; }
+:is(.feature-carousel-step, .role-tabs button) .icon { width: 28px; height: 28px; margin-bottom: 7px; color: var(--ink); }
+:is(.feature-carousel-step, .role-tabs button) strong { color: #f5f6ff; font-size: 1.02rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+:is(.feature-carousel-step, .role-tabs button) span { font-size: .87rem; line-height: 1.35; }
+
+/* Experience: the same cards for each job. The highlight glides and the line follows it to the panel. */
+.role-tabs { --ink: #b1c4ff; --space: clamp(8px, 1.1vw, 14px); position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space); margin-bottom: 26px; }
+.role-tabs:has(:nth-child(3n + 2)[aria-selected="true"]) { --ink: #9be6d9; }
+.role-tabs:has(:nth-child(3n)[aria-selected="true"]) { --ink: #d6baff; }
+.role-tabs::after { position: absolute; top: 100%; left: calc((100% + var(--space)) / 4 * (var(--active) + .5) - var(--space) / 2 - 2px); width: 4px; height: 26px; content: ""; background: var(--ink); }
+.role-tabs button[aria-selected="true"] { isolation: isolate; border-color: transparent; color: #eef1ff; }
+.role-tabs button[aria-selected="true"]::before { position: absolute; z-index: -1; inset: -1px; content: ""; border: 1px solid var(--ink); border-radius: inherit; background: linear-gradient(165deg, color-mix(in srgb, var(--ink) 30%, transparent), color-mix(in srgb, var(--ink) 12%, transparent)), #111a30; }
 
 /* Work: each case study picture shows what changed. */
 .scene { --ink: #b1c4ff; display: grid; gap: 14px; width: min(80%, 330px); color: #eef1ff; font-size: .95rem; font-weight: 600; }
@@ -173,23 +135,22 @@
 .check-row i { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; border-radius: 50%; background: #9be6d9; }
 .scene i .icon { width: 14px; height: 14px; color: #10202c; }
 
-/* Work: three strengths. Rows are shared, so titles and results line up across the cards. */
+/* Work: three strengths, with the picture on alternating sides. */
 .portfolio-site .section-heading > p { margin: 8px 0 0; color: var(--copy); font-size: 1.12rem; }
 .portfolio-site .section-heading:has(> p) { display: block; }
-.strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); }
-.strength { --ink: #b1c4ff; --fill: #1a2646; scroll-margin-top: 24px; display: grid; grid-row: span 5; grid-template-rows: subgrid; overflow: hidden; border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); border-radius: 24px; background: var(--fill); }
-.strength:nth-child(2) { --ink: #9be6d9; --fill: #112c35; }
+.strengths { display: grid; gap: clamp(40px, 5vw, 68px); }
+.strength { --ink: #b1c4ff; --fill: #1a2646; scroll-margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(28px, 5vw, 72px); align-items: stretch; padding-left: var(--inset); }
+.strength:nth-child(2) { --ink: #9be6d9; --fill: #112c35; padding: 0 var(--inset) 0 0; }
 .strength:nth-child(3) { --ink: #d6baff; --fill: #251f3f; }
-.strength .art { min-height: 0; height: 236px; background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--ink) 42%, transparent), transparent 68%), radial-gradient(circle, color-mix(in srgb, var(--ink) 18%, transparent) 1px, transparent 1.4px) 0 0 / 16px 16px, #0b1126b3; }
+.strength:nth-child(odd) .art { order: 1; }
+.strength .art { min-height: clamp(230px, 27vw, 330px); height: auto; border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); border-radius: 24px; background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--ink) 42%, transparent), transparent 68%), radial-gradient(circle, color-mix(in srgb, var(--ink) 18%, transparent) 1px, transparent 1.4px) 0 0 / 16px 16px, var(--fill); }
 .strength .scene { --ink: inherit; }
-.strength header { padding: 26px var(--inset) 22px; }
-.strength header p { margin: 0; color: #d4daed; line-height: 1.6; }
-.strength header p:first-child { color: var(--ink); font-size: .95rem; font-weight: 650; }
-.strength h3 { margin: 4px 0 10px; font-size: clamp(1.4rem, 2.1vw, 1.75rem); font-weight: 680; letter-spacing: -.045em; line-height: 1.15; }
-.strength ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin: 0; padding: 0 var(--inset) 14px; list-style: none; }
+.strength p { margin: 0; color: #d4daed; line-height: 1.6; }
+.strength p:first-child { color: var(--ink); font-size: .95rem; font-weight: 650; }
+.strength h3 { margin: 4px 0 10px; font-size: clamp(1.6rem, 2.7vw, 2.2rem); font-weight: 680; letter-spacing: -.045em; line-height: 1.15; }
+.strength ul { margin: 14px 0 0; padding: 0; list-style: none; }
 .strength li { border-top: 1px solid var(--edge); }
-.strength li > * { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 12px; width: 100%; height: 100%; padding: 15px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
-.strength li button { cursor: pointer; }
+.strength li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 12px; width: 100%; padding: 13px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .strength li strong { color: var(--ink); font-size: 1.45rem; font-weight: 700; letter-spacing: -.045em; line-height: 1.2; }
 .strength li span { grid-column: 1; color: #d4daed; font-size: .97rem; line-height: 1.45; }
 .strength li .icon { grid-area: 1 / 2 / 3; align-self: center; color: var(--ink); }
@@ -230,17 +191,14 @@
   .feature-carousel-step .icon { display: none; }
   .feature-carousel-step strong { font-size: .95rem; }
   .feature-carousel-step span { font-size: .8rem; }
+  .role-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
+  .role-tabs::after { content: none; }
+  .role-tabs button { padding: 13px 8px; }
+  .role-tabs button .icon { width: 24px; height: 24px; margin-bottom: 4px; }
 }
-/* On small tablets the shared panel stacks, with the dividers between rows. */
-@media (min-width: 761px) and (max-width: 860px) {
-  .strengths.shelf.shelf { grid-template-columns: minmax(0, 1fr); }
-  .strengths.shelf.shelf > .strength { --left: var(--inset); --right: var(--inset); border-radius: 0; }
-  .strengths.shelf > * + * { box-shadow: 0 -1px #cbd6ff2e; }
-  .strengths.shelf.shelf > .strength:first-child { border-radius: 23px 23px 0 0; }
-}
-@media (max-width: 860px) {
-  .strengths { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .strength, .strength ul { grid-row: auto; grid-template-rows: auto; }
+@media (max-width: 760px) {
+  .strength:nth-child(n) { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .strength:nth-child(n) .art { order: 0; min-height: 0; height: 236px; }
 }
 @media (max-width: 660px) {
   .steps { --art: 84px; grid-template-columns: 1fr; gap: 30px; padding-inline: var(--inset); }
@@ -254,17 +212,6 @@
   .steps h3 { align-self: end; }
   .steps p { margin-top: 4px; }
   .step-path { --art: 74px; padding-inline: 0; }
-  /* The T keeps its shape on a phone, with shorter labels along the bar. */
-  .portfolio-site .skill-shape, .skill-shape { --art: 52px; }
-  .across button { grid-template-rows: 2.1em auto; gap: 8px; }
-  .across button strong { padding: 0; font-size: .79rem; letter-spacing: -.02em; }
-  .across strong span:first-child { display: none; }
-  .across strong span + span { display: inline; }
-  .skill-shape > div > p { top: 30px; padding-right: 14px; font-size: .93rem; }
-  .deep { gap: 24px; padding-right: 12px !important; }
-  .deep button { column-gap: 11px; }
-  .deep button strong { font-size: 1rem; }
-  .deep small { font-size: .86rem; }
   .traits p, .step-path p { max-width: none; margin-inline: 0; }
   .step-path .step-art { margin: 0; }
   .time-saved.scene { grid-template-columns: 1fr; font-size: .98rem; }
@@ -277,6 +224,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .feature-carousel-nav::before { transition: left .3s ease, right .3s ease; }
+  .role-tabs::after { transition: left .42s cubic-bezier(.3, .8, .25, 1), background-color .3s; }
   .steps::after { animation: step-line var(--cycle) ease-in-out infinite; }
   .step-art, .step-art::before, .step-art span { animation: step-lift var(--cycle) ease-out var(--delay, 0s) infinite both; }
   .step-art::before { animation-name: step-ring; }
@@ -286,8 +234,6 @@
     .steps li::after { animation: step-down var(--cycle) ease-in-out infinite; }
     .steps li:nth-child(2)::after { animation-name: step-down-next; }
   }
-  .deep::after { animation: shape-down var(--cycle) ease-in-out infinite; }
-  .across::after { animation: shape-across var(--cycle) ease-in-out infinite; }
   .traits .step-art { animation: none; }
   .traits .step-art::before { animation-duration: calc(var(--cycle) / 3); animation-delay: -.6s; }
   /* Starts with the first icon already showing, so a circle is never empty. */
@@ -356,20 +302,10 @@
   20%, 36% { transform: none; }
   40%, to { transform: scale(0); }
 }
-@keyframes shape-down {
-  0%, 3% { transform: scaleY(0); opacity: 1; }
-  32%, 92% { transform: none; opacity: 1; }
-  to { transform: none; opacity: 0; }
-}
-@keyframes shape-across {
-  0%, 38% { transform: scaleX(0); opacity: 1; }
-  58%, 92% { transform: none; opacity: 1; }
-  to { transform: none; opacity: 0; }
-}
 @keyframes trait-turn {
-  0% { transform: translateY(70%) scale(.6); opacity: 0; }
-  6%, 29% { transform: none; opacity: 1; }
-  35%, to { transform: translateY(-70%) scale(.6); opacity: 0; }
+  0% { transform: scale(.4); opacity: 0; filter: blur(5px); }
+  5%, 30% { transform: none; opacity: 1; filter: none; }
+  35%, to { transform: scale(.4); opacity: 0; filter: blur(5px); }
 }
 @keyframes scene-pop {
   0% { transform: scale(0); }

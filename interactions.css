@@ -17,14 +17,15 @@
   /* Buttons and links */
   .action, .connect-link { transition: translate var(--ease), scale var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
   :is(.action, .connect-link, .case-card-trigger):hover { translate: 0 -2px; box-shadow: 0 8px 20px #03071880; }
-  .profile-options .button:hover { translate: 0 -2px; }
-  :is(.action, .connect-link, .case-card-trigger, .feature-carousel-step, .interest-options .button, .profile-options .button):active { scale: .97; }
-  :is(.action, .connect-link, .more, .site-end a, .examples a, .directory a, .match, .result h3, .strength li, .case-link) .icon { transition: translate var(--spring), scale var(--spring), rotate var(--spring); }
+  .ask a { transition: translate var(--ease), background-color var(--ease), border-color var(--ease); }
+  .ask a:hover { translate: 0 -3px; }
+  :is(.action, .connect-link, .more, .site-end a, .examples a, .directory a, .match, .result :is(h3, .result-title), .strength li, .case-link) .icon { transition: translate var(--spring), scale var(--spring), rotate var(--spring); }
   :is(.more, .examples a, .directory a, .match, .result, .strength button, .case-link):hover .icon { translate: 5px 0; }
   .site-end a[href="#home"]:hover .icon { translate: 0 -4px; }
   .site-end a[href="./"]:hover .icon { translate: -4px 0; }
   .action[href="#work"]:hover .icon { translate: 0 3px; }
-  .connect-link:hover .icon { translate: 3px -3px; }
+  /* The paper plane swoops off in a curve and glides back in from below. */
+  .connect-link:hover .icon { animation: fly-across .75s, fly-up .75s; }
   .action:is([download], [href*="linkedin"]):hover .icon { scale: 1.14; }
 
   /* Photos */
@@ -38,19 +39,20 @@
   .interest-photos figure { overflow: hidden; }
 
   /* Cards */
-  .result, .strength { transition: background-color var(--ease), border-color var(--ease); }
-  .feature-carousel-step { transition: translate var(--ease), scale var(--ease), border-color var(--ease), box-shadow var(--ease); }
-  :is(.result, .strength):hover { border-color: var(--ink); }
+  .result { transition: background-color var(--ease), border-color var(--ease); }
+  .feature-carousel-step, .role-tabs button { transition: translate var(--ease), scale var(--ease), border-color var(--ease), box-shadow var(--ease); }
+  .result:hover { border-color: var(--ink); }
   .shelf.shelf > :hover { background-color: color-mix(in srgb, var(--ink) 11%, transparent); }
   /* Keeps the pointer on a card that has just lifted off it. */
   .feature-carousel-step::before { position: absolute; inset: 100% 0 -6px; content: ""; }
   .feature-carousel-step:not([aria-pressed="true"]):hover { translate: 0 -4px; }
+  .role-tabs [aria-selected="false"]:hover { translate: 0 -4px; }
   .tag { transition: translate var(--ease), background-color var(--ease), border-color var(--ease); }
   .tag:hover { translate: 0 -2px; }
   .result-art { transition: scale var(--spring), rotate var(--spring); }
   .result:hover .result-art { scale: 1.14; rotate: -7deg; }
-  .feature-carousel-step .icon, .interest-options .glyph, .feature-carousel-preview .icon { transition: scale var(--spring), rotate var(--spring), translate var(--spring); }
-  .feature-carousel-step:hover .icon, .interest-options .button:hover .glyph { scale: 1.16; rotate: -6deg; }
+  .feature-carousel-step .icon, .role-tabs .icon, .interest-options .glyph, .feature-carousel-preview .icon { transition: scale var(--spring), rotate var(--spring), translate var(--spring); }
+  .feature-carousel-step:hover .icon, .role-tabs button:hover .icon, .interest-options .button:hover .glyph { scale: 1.16; rotate: -6deg; }
   .feature-carousel-preview:hover .feature-carousel-preview-icon { scale: 1.12; }
   [data-position="previous"] .feature-carousel-preview:hover .feature-carousel-preview-arrow .icon { translate: -3px 0; }
   [data-position="next"] .feature-carousel-preview:hover .feature-carousel-preview-arrow .icon { translate: 3px 0; }
@@ -60,8 +62,6 @@
   .steps li:hover .step-art { scale: 1.07; }
   .skill-icon { transition: scale var(--spring), rotate var(--spring); }
   .skill:hover .skill-icon { scale: 1.08; rotate: -6deg; }
-  .skill-link h3 { transition: translate var(--ease), color var(--ease); }
-  .skill-link:hover h3 { translate: 5px 0; }
   .results strong, .results h4 { transition: translate var(--ease), color var(--ease); }
   .results li:hover strong { translate: 6px 0; }
   .disclosure summary::after { transition: rotate var(--spring), scale var(--spring), transform var(--ease), background-color var(--ease); }
@@ -70,4 +70,32 @@
   .proof a:hover strong { translate: 0 -3px; }
   #filters button { transition: translate var(--ease), background-color var(--ease), border-color var(--ease); }
   #filters button:hover { translate: 0 -2px; }
+}
+/* Touch screens too: everything you can press gives a little, straight away. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.action, .connect-link, .case-card-trigger, .feature-carousel-step, .role-tabs button, .button, .ask a, .tag, .study-close, .proof a, .result, .strength button, .test-card, summary):active { scale: .97; transition: scale .1s ease-out; }
+}
+/* A soft light under the pointer, with a brighter edge where it is closest. */
+@media (hover: hover) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  :is(.role-card, .shelf, .skill-grid, .process, .connect, .project-feature, .strength .art, .about-story, .interest-feature, .education-record, .match) {
+    position: relative;
+    &::before, &::after { position: absolute; z-index: 1; inset: 0; content: ""; pointer-events: none; border-radius: inherit; background: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), #b9c6ff1f, transparent); opacity: 0; transition: opacity .35s; }
+    &::after { inset: -1px; padding: 1px; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #dfe6ffcc, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    &:hover::before, &:hover::after { opacity: 1; }
+  }
+  /* These cards sit inside a panel that is already lit. */
+  :is(.role-card, .education-record) .shelf::before, :is(.role-card, .education-record) .shelf::after { content: none; }
+  .case-card-trigger { transition: translate var(--ease), scale var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
+}
+@keyframes fly-across {
+  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  45% { transform: translateX(24px) rotate(-18deg); opacity: 0; }
+  46% { transform: translateX(-24px) rotate(24deg); opacity: 0; animation-timing-function: ease-out; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fly-up {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.5, -.6, .8, .5); }
+  45% { translate: 0 -20px; }
+  46% { translate: 0 14px; animation-timing-function: cubic-bezier(.2, .5, .4, 1.5); }
+  to { translate: 0 0; }
 }
