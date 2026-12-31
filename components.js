@@ -1,5 +1,5 @@
 import { createElement as el, useCallback, useEffect, useLayoutEffect, useRef, useState } from './preact.js';
-import { openCase, openStudy, projects, stories } from './case-studies.js?v=13';
+import { openCase, openStudy, projects, stories } from './case-studies.js?v=14';
 import { rollNumbers } from './polish.js?v=3';
 import { interests, schools } from './portfolio-content.js?v=16';
 

@@ -1,10 +1,10 @@
 import { arrive, roll } from './polish.js?v=3';
 import { createElement as el, Fragment, render, useRef, useState, useEffect } from './preact.js';
-import { Icon, Tabs, Background, Interests, openSchool, linkTo } from './components.js?v=15';
-import { Carousel } from './feature-carousel.js?v=15';
-import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=17';
-import { projects, stories, openCase, openStudy, searchLink } from './case-studies.js?v=13';
-import { Tests, Reflections } from './reflection.js?v=16';
+import { Icon, Tabs, Background, Interests, openSchool, linkTo } from './components.js?v=16';
+import { Carousel } from './feature-carousel.js?v=16';
+import { StepPath, TimeSaved, Traits, Scene } from './graphics.js?v=18';
+import { projects, stories, openCase, openStudy, searchLink } from './case-studies.js?v=14';
+import { Tests, Reflections } from './reflection.js?v=17';
 import { profiles, roles, skills, creativeWork, leadership } from './portfolio-content.js?v=16';
 
 const page = document.body.dataset.page;

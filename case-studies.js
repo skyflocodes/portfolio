@@ -331,13 +331,15 @@ export function openStudy({ context, title, intro, lead, icon: symbol, art, tone
       </header>
       <div class="study-story"></div>
     </div>
+    <div class="study-top" aria-hidden="true"><span></span></div>
     <form method="dialog"><button type="submit" class="study-close" aria-label="Close"></button></form>`;
   const head = dialog.querySelector('.study-head > div');
   const story = dialog.querySelector('.study-story');
   const add = (parent, tag, text, className = '') =>
     parent.appendChild(Object.assign(document.createElement(tag), { textContent: text, className }));
   dialog.querySelector('.study-context').textContent = context;
-  dialog.querySelector('h2').textContent = title;
+  const heading = dialog.querySelector('h2');
+  heading.textContent = dialog.querySelector('.study-top span').textContent = title;
   if (art) dialog.querySelector('.study-art').append(art);
   if (lead) {
     const line = add(head, 'p', '', 'study-lead');
@@ -381,6 +383,8 @@ export function openStudy({ context, title, intro, lead, icon: symbol, art, tone
     Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)).then(() => dialog.remove()), { once: true });
   document.body.append(dialog);
   dialog.showModal();
+  new IntersectionObserver(([entry]) => dialog.classList.toggle('scrolled', entry.intersectionRatio < .9),
+    { root: heading.closest('.study-body'), rootMargin: '-60px 0px 0px', threshold: .9 }).observe(heading);
   if (pressed) {
     // offsetLeft and offsetTop ignore the scaling that has just begun.
     const x = pressed.x + pressed.width / 2 - dialog.offsetLeft;

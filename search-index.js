@@ -1,4 +1,4 @@
-import { projects, stories } from './case-studies.js?v=13';
+import { projects, stories } from './case-studies.js?v=14';
 import { skills, roles, profiles, interests, creativeWork, leadership, shsm } from './portfolio-content.js?v=16';
 
 const sections = [

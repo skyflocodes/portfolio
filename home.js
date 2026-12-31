@@ -1,5 +1,5 @@
 import { arrive } from './polish.js?v=3';
-import { projects, stories, openCase } from './case-studies.js?v=13';
+import { projects, stories, openCase } from './case-studies.js?v=14';
 
 // Honour links shared before the portfolio was split into separate pages.
 const destinations = {

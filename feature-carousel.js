@@ -1,5 +1,5 @@
 import { createElement as element, useEffect, useId, useRef, useState } from './preact.js';
-import { useGlide } from './components.js?v=15';
+import { useGlide } from './components.js?v=16';
 
 const EDGE_SLIDES = 2;
 const SLIDE_DURATION = 420;

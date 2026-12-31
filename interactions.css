@@ -7,8 +7,7 @@
   a, button { transition: color var(--ease), background-color var(--ease), border-color var(--ease); }
 
   /* Header */
-  .site-name span, .site-name .icon { transition: scale var(--spring), translate var(--spring), background-color var(--ease), border-color var(--ease); }
-  .site-name:hover span { border-color: #c1d0ff; }
+  .site-name .icon { transition: scale var(--spring), translate var(--spring); }
   .site-name:hover .icon { translate: 0 -2px; scale: 1.12; }
   .site-header nav a { transition: color var(--ease); }
   .site-header nav a:not([aria-current])::after { position: absolute; inset: auto 0 0; height: 2px; content: ""; background: var(--sky); scale: 0 1; transform-origin: left; transition: scale var(--ease); }

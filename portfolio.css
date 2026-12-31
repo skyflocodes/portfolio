@@ -38,23 +38,12 @@ a, button { touch-action: manipulation; }
   align-items: center;
 }
 .site-header .frame { min-height: 78px; gap: clamp(24px, 4vw, 60px); }
-.site-name { margin-right: auto; gap: 12px; font-size: 1.13rem; font-weight: 700; letter-spacing: -.035em; }
-.site-name span .icon { width: 19px; height: 19px; }
-.site-name span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: linear-gradient(140deg, #374362, #191e36);
-  border: 1px solid #94a7d588;
-  border-radius: 12px;
-  color: #edf1ff;
-  font-size: .93rem;
-}
+.site-name { margin-right: auto; min-height: 44px; gap: 10px; font-size: 1.13rem; font-weight: 700; letter-spacing: -.035em; }
 .site-header nav { gap: clamp(20px, 3vw, 46px); }
 .site-header nav a { position: relative; min-height: 44px; color: var(--copy); }
 .site-header .search-link { gap: 7px; color: var(--sky); }
 .site-header .icon { width: 16px; height: 16px; }
+.site-header .site-name .icon { width: 21px; height: 21px; }
 .site-header nav a[aria-current], .site-header nav a:hover, .more:hover { color: white; }
 .site-header nav a[aria-current]::after {
   position: absolute;
@@ -339,9 +328,15 @@ dialog.study::backdrop { background: #030716ce; backdrop-filter: none; }
   overflow: hidden auto;
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
+  scroll-padding-top: 88px;
   touch-action: pan-y pinch-zoom;
 }
-.study-body:focus-visible { outline-offset: -4px; }
+/* It takes the focus so the arrow keys scroll it. The pop-up itself shows that, so it needs no outline. */
+.study-body:focus-visible { outline: none; }
+/* Once the title scrolls away, a small one takes its place, so nothing runs under the Close button. */
+.study-top { position: absolute; inset: 0 0 auto; display: flex; align-items: center; height: 72px; padding: 0 74px 0 clamp(20px, 5vw, 44px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); background: color-mix(in srgb, var(--ink) 10%, #111a2e); font-weight: 680; letter-spacing: -.02em; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.study-top span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.scrolled .study-top { opacity: 1; }
 .study-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

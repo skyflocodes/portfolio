@@ -1,6 +1,6 @@
 // Animated graphics for the Work, Experience and About pages. Styles are in graphics.css.
 import { createElement as el, useEffect, useRef } from './preact.js';
-import { Icon } from './components.js?v=15';
+import { Icon } from './components.js?v=16';
 
 const row = (name, ...children) => el('div', { className: name }, ...children);
 

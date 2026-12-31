@@ -1,5 +1,5 @@
 import { rollNumbers } from './polish.js?v=3';
-import { findMatches, sectionFor } from './search-index.js?v=20';
+import { findMatches, sectionFor } from './search-index.js?v=21';
 
 const form = document.querySelector('.search-bar');
 const input = form.elements.q;
